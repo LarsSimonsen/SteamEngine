@@ -41,9 +41,36 @@ jobs:
           exit 1
 
   validate:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # The accessibility sweep is the slowest step. Skip it only when every
+      # changed file is documentation or agent/translation-review metadata,
+      # none of which reaches a built page. Translations and catalog data do
+      # reach pages (accessible names, lang), so they are scanned.
+      - name: Decide whether the accessibility sweep is needed
+        id: sweep-scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE_SHA" ] || ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            echo "No usable base commit; running the sweep."
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          changed="$(git diff --name-only "$BASE_SHA" HEAD)"
+          relevant="$(printf '%s\n' "$changed" | grep -vE \
+            '(\.md$|^\.agents/|^\.trail/|^plan/|^translation-quality/)' | grep -v '^$' || true)"
+          if [ -z "$relevant" ]; then
+            echo "Only documentation or metadata changed; skipping the sweep."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Files that can affect built pages:"
+            printf '%s\n' "$relevant"
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -53,8 +80,10 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build:cloudflare
-      - run: npx playwright install chromium
+      - if: steps.sweep-scope.outputs.run == 'true'
+        run: npx playwright install --with-deps chromium
       - name: Accessibility sweep of pages that do not call the calculation API
+        if: steps.sweep-scope.outputs.run == 'true'
         run: npm run test:a11y:static
         env:
           PLAYWRIGHT_PUBLIC_ROOT: .build-runs/cloudflare-artifact

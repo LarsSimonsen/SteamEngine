@@ -59,8 +59,9 @@ export const validateFullBuild = (run, environment) => {
         ...environment,
         STEAM_ENGINE_PUBLIC_ROOT: run.outputDirectory,
     };
+    // Windows PowerShell on the maintainer's machine, PowerShell 7 (pwsh) on Linux CI runners.
     const routeResult = runValidationCommand(
-        "powershell.exe",
+        process.platform === "win32" ? "powershell.exe" : "pwsh",
         [
             "-NoProfile",
             "-ExecutionPolicy",
