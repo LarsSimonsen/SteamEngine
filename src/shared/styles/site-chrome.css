@@ -590,6 +590,8 @@ h3 {
     padding: 0.5rem 0.85rem;
     color: var(--se-text);
     border: 1px solid transparent;
+    /* Top corners only, the tab shape: the hover tint and the inset focus ring
+       follow it, so a calculator previews the tab before it is selected. */
     border-radius: var(--se-radius-md) var(--se-radius-md) 0 0;
     text-decoration: none;
     white-space: nowrap;

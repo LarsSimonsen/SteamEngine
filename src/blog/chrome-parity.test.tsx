@@ -18,8 +18,16 @@ const chromeStructure = (root: Element): string[] => [root, ...root.querySelecto
     .filter((classes) => classes.length > 0)
     .map((classes) => classes.sort().join("."));
 
-const linkLabels = (root: Element, selector: string): string[] =>
-    [...root.querySelectorAll(selector)].map((link) => link.textContent?.trim() ?? "");
+const siteOrigin = "https://www.steam-engine.org";
+
+// Label and target of each link, the target resolved to a site path, so the
+// blog's relative links (under its <base href>) and React's root-relative
+// ones compare equal only when they point at the same page.
+const links = (root: Element, selector: string, baseUrl: string): string[] =>
+    [...root.querySelectorAll(selector)].map((link) => {
+        const label = link.getAttribute("aria-label") ?? link.textContent?.trim() ?? "";
+        return `${label} -> ${new URL(link.getAttribute("href") ?? "", baseUrl).pathname}`;
+    });
 
 describe("blog chrome parity", () => {
     beforeEach(() => {
@@ -36,16 +44,20 @@ describe("blog chrome parity", () => {
             </SiteLayout>,
         );
         const reactShell = container.querySelector(".app-shell");
-        const blogShell = new DOMParser()
-            .parseFromString(renderShell("Blog", "Description", "/blog", "<p>Content</p>"), "text/html")
-            .querySelector(".app-shell");
+        const blogDocument = new DOMParser()
+            .parseFromString(renderShell("Blog", "Description", "/blog", "<p>Content</p>"), "text/html");
+        const blogShell = blogDocument.querySelector(".app-shell");
+        const blogBaseUrl = new URL(blogDocument.querySelector("base")?.getAttribute("href") ?? "",
+            `${siteOrigin}/blog`).href;
         expect(reactShell).not.toBeNull();
         expect(blogShell).not.toBeNull();
         if (reactShell === null || blogShell === null) return;
 
         expect(chromeStructure(blogShell)).toEqual(chromeStructure(reactShell));
-        for (const selector of [".site-nav__global > a", ".site-nav__calculator-link", ".site-footer a"]) {
-            expect(linkLabels(blogShell, selector)).toEqual(linkLabels(reactShell, selector));
+        // The React layout is rendered at the site root, so its links resolve against it.
+        const selectors = [".brand", ".site-nav__global > a", ".site-nav__calculator-link", ".site-footer a"];
+        for (const selector of selectors) {
+            expect(links(blogShell, selector, blogBaseUrl)).toEqual(links(reactShell, selector, `${siteOrigin}/`));
         }
     });
 });
