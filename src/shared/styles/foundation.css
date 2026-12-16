@@ -94,7 +94,8 @@ html[dir="rtl"] textarea {
 /* Form controls keep the font's own compact line metrics. Body's 1.6 prose rhythm is
    inherited by every control, and `font: inherit` on controls re-inherits it at class
    specificity, which an element-level reset cannot beat; the !important is confined to
-   this reset and no control sets its own line-height today. */
+   this reset. A control that sets its own line-height is silently overridden unless it
+   carries its own !important. */
 button,
 input,
 select,
