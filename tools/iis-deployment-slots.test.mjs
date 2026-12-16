@@ -12,6 +12,9 @@ import {
 
 const projectRoot = "C:\\htdocs\\steamengine";
 const root = (name, physicalPath) => ({ name: `${name}/`, path: "/", physicalPath });
+// IIS only runs on Windows, and these plans compare against Windows paths built with the
+// host's path rules; CI runs on Linux, where those rules differ.
+const onWindows = process.platform === "win32";
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -52,7 +55,7 @@ describe("IIS deployment slots", () => {
         expect(plan.inactiveDirectory).toBe(slots.green);
     });
 
-    it("derives a blue-to-green plan from broker state without reading IIS directly", () => {
+    it.runIf(onWindows)("derives a blue-to-green plan from broker state without reading IIS directly", () => {
         const slots = localIisSlotDirectories(projectRoot);
         const plan = determineIisDeploymentPlanFromBroker({
             activeState: "blue",
@@ -65,7 +68,7 @@ describe("IIS deployment slots", () => {
         expect(plan.inactiveSlot).toBe("green");
     });
 
-    it("derives the initial legacy-public-to-blue plan from broker state", () => {
+    it.runIf(onWindows)("derives the initial legacy-public-to-blue plan from broker state", () => {
         const plan = determineIisDeploymentPlanFromBroker({
             activeState: "legacy-public",
             inactiveTarget: "blue",

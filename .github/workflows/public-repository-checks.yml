@@ -41,7 +41,10 @@ jobs:
           exit 1
 
   validate:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
+    # No accessibility sweep here: it took 3-5 minutes per run. Contributors run
+    # `npm run test:a11y:static` locally, and the full `npm run test:a11y` runs
+    # before every Cloudflare deployment (publishing skill).
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -53,8 +56,3 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build:cloudflare
-      - run: npx playwright install chromium
-      - name: Accessibility sweep of pages that do not call the calculation API
-        run: npm run test:a11y:static
-        env:
-          PLAYWRIGHT_PUBLIC_ROOT: .build-runs/cloudflare-artifact
