@@ -1,6 +1,7 @@
 import { useId, type ReactElement, type ReactNode } from "react";
 import { messagesFor } from "../../i18n/messages";
 import { pageLocale } from "../../i18n/page-locale";
+import { isNumericDisplayValue, numericValueClass } from "../../shared/ui/numeric-value";
 
 export type ComparisonRow = Readonly<{
     label: string;
@@ -9,8 +10,10 @@ export type ComparisonRow = Readonly<{
     different?: boolean;
 }>;
 
-const unknownValueClass = (value: ReactNode, unknownLabel: string): string | undefined =>
-    value === unknownLabel || value === "—" ? "comparison-value--unknown" : undefined;
+const valueClass = (value: ReactNode, unknownLabel: string): string | undefined =>
+    value === unknownLabel || value === "—"
+        ? "comparison-value--unknown"
+        : isNumericDisplayValue(value) ? numericValueClass : undefined;
 
 /**
  * One comparison section as a table: each value has its row header and, through a visually hidden header row,
@@ -43,8 +46,8 @@ export const ComparisonSection = ({ title, columns, rows, unknownLabel, extraRow
                         {row.label}
                         {row.different && <span className="sr-only"> ({differs})</span>}
                     </th>
-                    <td role="cell" className={unknownValueClass(row.first, unknownLabel)}>{row.first}</td>
-                    <td role="cell" className={unknownValueClass(row.second, unknownLabel)}>{row.second}</td>
+                    <td role="cell" className={valueClass(row.first, unknownLabel)}>{row.first}</td>
+                    <td role="cell" className={valueClass(row.second, unknownLabel)}>{row.second}</td>
                 </tr>)}
                 {extraRows}
             </tbody>

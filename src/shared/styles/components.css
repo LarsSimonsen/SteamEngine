@@ -513,6 +513,12 @@ svg.svg-inline--fa {
     font-weight: 600;
 }
 
+/* Catalog values that are numbers (see shared/ui/numeric-value.ts): Plex Mono, tabular digits. */
+.se-numeric-value {
+    font-family: var(--se-font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
 /* Headline result readouts: Plex Mono with tabular digits. */
 .se-headline-value {
     margin: 0;

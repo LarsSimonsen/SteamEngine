@@ -6,7 +6,6 @@
 .tcr-page-header h1 {
     max-width: 22ch;
     margin: 0;
-    font-size: clamp(2rem, 5vw, 3rem);
 }
 
 .tcr-page-header > div > p:last-child {

@@ -176,13 +176,13 @@ export const PowerCurveGraph = ({
             key: "crossover",
             label: messages.median,
             resistance: values.medianResistance,
-            color: "#3498db",
+            color: "var(--se-info)",
         },
         {
             key: "upperMidpoint",
             label: messages.sweetSpot,
             resistance: values.sweetSpotResistance,
-            color: "#2ecc71",
+            color: "var(--se-success)",
         },
     ];
     useEffect(() => {
@@ -261,13 +261,18 @@ export const PowerCurveGraph = ({
                     const nearRightEdge = markerX > chart.width - chart.margin.right - 90;
                     const textAnchor = nearLeftEdge ? "start" : nearRightEdge || key === "crossover" ? "end" : "start";
                     const labelX = markerX + (textAnchor === "start" ? 8 : -8);
+                    // The crossover label normally sits left of its line and the midpoint label right of
+                    // theirs. Near the left edge both sit to the right and would overlap, so the crossover
+                    // label drops below the curve.
+                    const sharesSide = key === "crossover" && textAnchor === "start";
                     const labelY = Math.max(chart.margin.top + 14, markerY - 10);
                     return <g key={label}>
-                        <line className="power-curve-graph__marker" stroke={color} x1={markerX}
+                        <line className="power-curve-graph__marker" style={{ stroke: color }} x1={markerX}
                             x2={markerX} y1={chart.margin.top} y2={chart.height - chart.margin.bottom} />
-                        <circle cx={markerX} cy={markerY} r="4" fill={color} />
-                        <text className="power-curve-graph__marker-value" fill={color} x={labelX} y={labelY}
-                            textAnchor={textAnchor}>{formatGraphValue(resistance)} Ω</text>
+                        <circle cx={markerX} cy={markerY} r="4" style={{ fill: color }} />
+                        <text className="power-curve-graph__marker-value" style={{ fill: color }} x={labelX} y={labelY}
+                            dy={sharesSide ? "2.2em" : undefined} textAnchor={textAnchor}>
+                            {formatGraphValue(resistance)} Ω</text>
                     </g>;
                 })}
                 <line className="power-curve-graph__inspection-line" x1={xScale(clampedInspectedResistance)}

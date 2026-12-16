@@ -1,20 +1,7 @@
-.encyclopedia-content {
-    max-width: 68rem;
-}
-
+/* Entry pages use the full page width like every other page, in plain block flow: the two-column part
+   is the .encyclopedia-entry-layout grid. (A multi-column article left blank gaps from balancing.) */
 .encyclopedia-entry {
     max-width: none;
-    column-count: 2;
-    column-gap: 3rem;
-    column-fill: balance;
-}
-
-.encyclopedia-entry > .encyclopedia-kicker,
-.encyclopedia-entry > h1,
-.encyclopedia-entry > .encyclopedia-lead,
-.encyclopedia-entry > .encyclopedia-entry-actions,
-.encyclopedia-entry > .encyclopedia-entry-card__visibility {
-    column-span: all;
 }
 
 .encyclopedia-entry-actions {
@@ -29,19 +16,18 @@
     font-weight: 700;
 }
 
+/* Same as the shared .eyebrow: muted, so it doesn't read as a link. */
 .encyclopedia-kicker {
-    margin: 0 0 0.6rem;
-    color: var(--se-link);
-    font-size: 0.78rem;
+    margin: 0 0 0.75rem;
+    color: var(--se-muted);
+    font-size: 0.8rem;
     font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
 }
 
 .encyclopedia-entry h1 {
     margin: 0;
-    font-size: clamp(2rem, 6vw, 3.4rem);
-    line-height: 1.05;
 }
 
 .encyclopedia-lead {
@@ -53,20 +39,14 @@
 .encyclopedia-card {
     margin-top: 2.5rem;
     padding: 0;
-    break-inside: avoid;
 }
 
 .encyclopedia-card h2 {
     margin-top: 0;
     padding-bottom: 0.45rem;
+    font-size: var(--se-font-size-h3);
+    font-weight: 600;
     border-bottom: 1px solid var(--se-border);
-}
-
-.encyclopedia-entry > .material-tfr,
-.encyclopedia-entry > .encyclopedia-research,
-.encyclopedia-entry > .encyclopedia-entry-layout,
-.encyclopedia-entry > .encyclopedia-entry-full {
-    column-span: all;
 }
 
 .encyclopedia-entry-layout {
@@ -150,6 +130,10 @@
     text-align: right;
 }
 
+.se-numeric-value .encyclopedia-property-note {
+    font-family: var(--se-font-sans);
+}
+
 .encyclopedia-property-table tbody th {
     font-weight: 400;
 }
@@ -167,10 +151,6 @@
 .encyclopedia-property-table--emphasize-first tbody tr:not(:first-child) td {
     color: var(--se-muted);
     font-size: 0.9rem;
-}
-
-.concept-entry-full {
-    column-span: all;
 }
 
 .concept-section {
@@ -441,9 +421,6 @@
 .encyclopedia-hero h1 {
     margin: 0;
     color: var(--se-text);
-    font-size: clamp(2.5rem, 7vw, 4.8rem);
-    letter-spacing: -0.04em;
-    line-height: 1;
 }
 
 .encyclopedia-browser {
@@ -570,7 +547,7 @@
 }
 
 .encyclopedia-entry-card__category {
-    color: var(--se-link);
+    color: var(--se-muted);
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.08em;

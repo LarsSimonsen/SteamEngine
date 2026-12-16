@@ -12,9 +12,10 @@
     height: auto;
 }
 
+/* Solid grid at the power curve's opacity, so the catalog and calculator graphs match. */
 .material-tfr-graph__grid {
     stroke: var(--se-border);
-    stroke-dasharray: 3 4;
+    opacity: 0.55;
 }
 
 .material-tfr-graph__axis {
@@ -25,11 +26,6 @@
     stroke: var(--se-link);
     stroke-width: 3;
     fill: none;
-}
-
-.material-tfr-graph__label {
-    fill: var(--se-muted);
-    font-size: 12px;
 }
 
 .material-tfr-graph__axis-label {

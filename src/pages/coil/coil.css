@@ -4,7 +4,6 @@
 
 .coil-page-header h1 {
     margin: 0 0 0.5rem;
-    font-size: clamp(2rem, 5vw, 3rem);
 }
 
 .coil-page-header p:last-child {

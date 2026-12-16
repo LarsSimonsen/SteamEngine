@@ -58,8 +58,6 @@
 .blog-listing h1,
 .blog-article h1 {
     margin: 0 0 1rem;
-    font-size: clamp(2rem, 5vw, 3.2rem);
-    line-height: 1.1;
 }
 
 .blog-card-grid {

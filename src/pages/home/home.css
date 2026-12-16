@@ -107,7 +107,7 @@
 }
 
 .home-encyclopedia {
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 1.5rem;
     color: var(--se-text);
