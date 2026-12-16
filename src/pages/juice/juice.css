@@ -113,8 +113,8 @@
     text-align: left;
 }
 
-/* The flavour table runs to the panel edges, as before the shared panel padding, to keep room
-   for the flavour name. */
+/* The flavour table reaches into the panel padding (to a 0.5rem inset, so its row dividers stay
+   clear of the panel border) to keep room for the flavour name. */
 .juice-panel--flavor .juice-table-scroll {
     margin-inline: -0.75rem;
 }

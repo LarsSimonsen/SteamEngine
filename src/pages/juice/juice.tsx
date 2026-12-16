@@ -335,7 +335,7 @@ export const JuiceCalculator = (): ReactElement => {
                 <section className="se-card se-card--soft-shadow se-panel juice-panel juice-panel--batch"
                     aria-labelledby="juice-batch-title">
                     <h2 id="juice-batch-title">{messages.batch}</h2>
-                    <NumericField fieldClassName="juice-field" inputWrapperClassName="se-input-with-unit juice-input-with-unit"
+                    <NumericField fieldClassName="juice-field" inputWrapperClassName="se-input-with-unit"
                         label={messages.amount} ariaLabel={`${messages.amount} mL`} value={drafts.batchSize}
                         unit="mL" unitTag="span" min="0.01" step="0.01"
                         onChange={(value) => updateNumeric("batchSize", "batchSize", value)} />
@@ -344,7 +344,7 @@ export const JuiceCalculator = (): ReactElement => {
                 <section className="se-card se-card--soft-shadow se-panel juice-panel juice-panel--base"
                     aria-labelledby="juice-base-title">
                     <h2 id="juice-base-title">{messages.nicBase} <small>— {messages.baseLabel}</small></h2>
-                    <NumericField fieldClassName="juice-field" inputWrapperClassName="se-input-with-unit juice-input-with-unit"
+                    <NumericField fieldClassName="juice-field" inputWrapperClassName="se-input-with-unit"
                         label={messages.nicStrength} ariaLabel={`${messages.nicStrength} mg/mL`}
                         value={drafts.baseStrength} unit="mg/mL" unitTag="span"
                         min="0" max="1000" step="any"
@@ -365,7 +365,7 @@ export const JuiceCalculator = (): ReactElement => {
                 <section className="se-card se-card--soft-shadow se-panel juice-panel juice-panel--target"
                     aria-labelledby="juice-target-title">
                     <h2 id="juice-target-title">{messages.target} <small>— {messages.targetLabel}</small></h2>
-                    <NumericField fieldClassName="juice-field" inputWrapperClassName="se-input-with-unit juice-input-with-unit"
+                    <NumericField fieldClassName="juice-field" inputWrapperClassName="se-input-with-unit"
                         label={messages.nicStrength} ariaLabel={`${messages.nicStrength} mg/mL`}
                         value={drafts.targetStrength} unit="mg/mL" unitTag="span"
                         min="0" max="100" step="any"

@@ -154,7 +154,7 @@ type CoilNumericFieldProps = Omit<NumericFieldProps, "label" | "fieldClassName" 
 };
 
 const Field = (props: CoilNumericFieldProps): ReactElement => <NumericField {...props}
-    fieldClassName="coil-field" inputWrapperClassName="se-input-with-unit coil-input" />;
+    fieldClassName="coil-field" inputWrapperClassName="se-input-with-unit" />;
 
 type CoilSelectFieldProps = Omit<SelectFieldProps, "fieldClassName" | "ariaLabel">;
 
