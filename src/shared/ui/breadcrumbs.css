@@ -2,16 +2,21 @@
     color: var(--se-muted);
     display: flex;
     flex-wrap: wrap;
-    font-size: 0.9rem;
-    gap: 0.6rem;
-    margin-bottom: 2.5rem;
+    font-size: var(--se-font-size-small);
+    gap: 0.5rem;
+    margin-bottom: 2rem;
 }
 
 .breadcrumbs__item {
     display: inline-flex;
-    gap: 0.6rem;
+    gap: 0.5rem;
 }
 
 .breadcrumbs a {
     color: var(--se-link);
+}
+
+.breadcrumbs [aria-current="page"] {
+    color: var(--se-text);
+    font-weight: 600;
 }

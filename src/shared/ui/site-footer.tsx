@@ -29,9 +29,13 @@ export const SiteFooter = ({ homeHref }: SiteFooterProps): ReactElement => {
         onClick={(event) => prepareCorrectionLink(event.currentTarget)}>{messages.footer.suggestCorrection}</a>;
     return <footer className="site-footer">
         <div className="site-footer__inner">
-            <a className="site-footer__home-link" href={withoutTrailingSlash(homeHref)}>www.steam-engine.org</a>
-            {/* The privacy policy is published in English only. */}
-            <a className="site-footer__privacy-link" href="/privacy" hrefLang="en" lang="en">Privacy</a>
+            <div className="site-footer__links">
+                <a className="site-footer__home-link" href={withoutTrailingSlash(homeHref)}>
+                    www.steam-engine.org
+                </a>
+                {/* The privacy policy is published in English only. */}
+                <a className="site-footer__privacy-link" href="/privacy" hrefLang="en" lang="en">Privacy</a>
+            </div>
             {localeNeedsTranslationReview(locale) && <p className="site-footer__translation-review">
                 {messages.footer.translationDraft}{" "}{correctionLink}
             </p>}

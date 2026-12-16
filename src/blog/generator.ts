@@ -277,7 +277,7 @@ const themeToggleScript = `<script>
 })();
 </script>`;
 
-const renderShell = (
+export const renderShell = (
     title: string,
     description: string,
     canonicalPath: string,
@@ -326,7 +326,10 @@ const renderShell = (
         </main>
         <footer class="site-footer">
             <div class="site-footer__inner">
-                <a class="site-footer__home-link" href=".">www.steam-engine.org</a>
+                <div class="site-footer__links">
+                    <a class="site-footer__home-link" href=".">www.steam-engine.org</a>
+                    <a class="site-footer__privacy-link" href="privacy" hreflang="en" lang="en">Privacy</a>
+                </div>
             </div>
         </footer>
     </div>
