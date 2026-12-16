@@ -2,10 +2,10 @@
     width: min(32rem, calc(100% - 2rem));
     padding: 1.5rem;
     border: 1px solid var(--se-border);
-    border-radius: 0.4rem;
+    border-radius: var(--se-radius-md);
     color: var(--se-text);
     background: var(--se-surface);
-    box-shadow: 0 1rem 3rem rgb(0 0 0 / 45%);
+    box-shadow: var(--se-shadow-3);
 }
 
 .backend-error::backdrop {

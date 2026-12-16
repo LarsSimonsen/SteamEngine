@@ -42,7 +42,7 @@
 }
 .mod-range-result p { line-height: 1.5; }
 .mod-range-ok { color: var(--se-link); }
-.mod-range-warning { color: #f39c12; }
+.mod-range-warning { color: var(--se-alert-warning-text); }
 .mod-range-validation { margin: 0; }
 .mod-range-status { margin: 0 0 1rem; }
 .mod-range-field-error { display: block; margin-top: 0.35rem; color: var(--se-danger-text); }

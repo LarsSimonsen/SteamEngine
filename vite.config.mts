@@ -333,6 +333,23 @@ function copyFavicon(publicRoot: string) {
     };
 }
 
+function copyFontAssets(publicRoot: string) {
+    return {
+        name: "copy-font-assets",
+        closeBundle() {
+            // The blog build copies site-chrome.css verbatim and its output resolves
+            // ../../assets/fonts against the site root, so the fonts must exist there
+            // unhashed. The main app's CSS uses Vite's rebased, hashed asset URLs.
+            const source = path.join(projectRoot, "src", "assets", "fonts");
+            const destination = path.join(publicRoot, "assets", "fonts");
+            fs.mkdirSync(destination, { recursive: true });
+            for (const entry of fs.readdirSync(source)) {
+                fs.copyFileSync(path.join(source, entry), path.join(destination, entry));
+            }
+        },
+    };
+}
+
 function copyLocalIisWebConfig(publicRoot: string) {
     return {
         name: "copy-local-iis-web-config",
@@ -716,6 +733,7 @@ export default defineConfig(() => {
         cleanGeneratedEncyclopediaPages(),
         copyAdvertisingAssets(publicRoot),
         copyFavicon(publicRoot),
+        copyFontAssets(publicRoot),
         copyLocalIisWebConfig(publicRoot),
         ...(partial ? [] : [copyLegacyAdSite(publicRoot), buildBlogSite(publicRoot), generateSitemap(publicRoot)]),
         ...(compactHtmlBuild ? [] : [ensureFavicons(publicRoot), generateLocalizedMetadata(publicRoot)]),

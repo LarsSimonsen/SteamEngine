@@ -90,3 +90,30 @@ html[dir="rtl"] textarea {
         padding: 1rem 0;
     }
 }
+
+:focus-visible {
+    outline: 2px solid var(--se-focus);
+    outline-offset: 2px;
+}
+
+body {
+    line-height: 1.6;
+}
+
+h1 {
+    font-size: var(--se-font-size-h1);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: var(--se-font-size-h2);
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+h3 {
+    font-size: var(--se-font-size-h3);
+    font-weight: 600;
+    line-height: 1.3;
+}

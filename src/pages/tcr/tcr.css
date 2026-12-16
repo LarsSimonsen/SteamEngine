@@ -177,7 +177,7 @@
 
 .tcr-export textarea {
     resize: vertical;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: var(--se-font-mono);
     font-size: 0.82rem;
 }
 

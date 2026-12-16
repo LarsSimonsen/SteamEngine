@@ -7,8 +7,8 @@
     color: var(--se-text);
     background: var(--se-surface);
     border: 1px solid var(--se-border);
-    border-radius: 0.5rem;
-    box-shadow: 0 1rem 3rem rgb(0 0 0 / 45%);
+    border-radius: var(--se-radius-lg);
+    box-shadow: var(--se-shadow-3);
 }
 
 .se-manager-dialog::backdrop {

@@ -175,7 +175,7 @@ button[aria-expanded="true"] .coil-advanced-caret {
 .coil-error,
 .coil-result-note {
     padding: 0.7rem;
-    border-left: 0.25rem solid #f39c12;
+    border-left: 0.25rem solid var(--se-alert-warning-text);
     background: rgb(243 156 18 / 12%);
 }
 
@@ -238,7 +238,7 @@ button[aria-expanded="true"] .coil-advanced-caret {
 }
 
 .coil-result-row--warning dd {
-    color: #f39c12;
+    color: var(--se-alert-warning-text);
 }
 
 .coil-result-note--danger,
@@ -248,7 +248,7 @@ button[aria-expanded="true"] .coil-advanced-caret {
 }
 
 .coil-result-note--warning {
-    border-left-color: #f39c12;
+    border-left-color: var(--se-alert-warning-text);
 }
 
 .coil-heatflux,

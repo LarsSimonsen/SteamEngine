@@ -367,7 +367,7 @@
     line-height: 1.45;
 }
 .wirewiz-warning {
-    color: #f39c12;
+    color: var(--se-alert-warning-text);
 }
 .wirewiz-temperature-editor {
     display: grid;
@@ -421,7 +421,7 @@
 .wirewiz-equivalents__result {
     padding: 0.75rem;
     background: var(--se-subtle-bg);
-    border-left: 0.25rem solid #00bc8c;
+    border-left: 0.25rem solid var(--se-link);
 }
 .wirewiz-graph {
     margin: 0;
@@ -431,12 +431,12 @@
     border-radius: 0.3rem;
 }
 .wirewiz-graph__curve {
-    stroke: #00bc8c;
+    stroke: var(--se-link);
     stroke-width: 2;
     opacity: 0.45;
 }
 .wirewiz-graph__curve--root {
-    stroke: #00bc8c;
+    stroke: var(--se-link);
     stroke-width: 3;
     opacity: 1;
 }
@@ -448,7 +448,7 @@
 .wirewiz-dna {
     min-height: 14rem;
     resize: vertical;
-    font-family: ui-monospace, SFMono-Regular, Consolas, monospace !important;
+    font-family: var(--se-font-mono) !important;
     background: var(--se-subtle-bg) !important;
     border-color: var(--se-border) !important;
 }

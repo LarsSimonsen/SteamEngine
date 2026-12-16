@@ -32,15 +32,15 @@
 }
 
 .juice-panel--success {
-    border-top-color: #00bc8c;
+    border-top-color: var(--se-link);
 }
 
 .juice-panel--warning {
-    border-top-color: #f39c12;
+    border-top-color: var(--se-alert-warning-text);
 }
 
 .juice-panel--info {
-    border-top-color: #3498db;
+    border-top-color: var(--se-info);
 }
 
 .juice-panel--batch {
@@ -245,7 +245,7 @@
 }
 
 .juice-carrier-options .juice-carrier-option--selected {
-    color: #fff;
+    color: var(--se-button-active-text);
     background: var(--se-primary);
 }
 
