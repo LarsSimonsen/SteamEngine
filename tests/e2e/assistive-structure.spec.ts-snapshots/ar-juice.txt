@@ -1,0 +1,57 @@
+- link "الانتقال إلى المحتوى الرئيسي"
+- banner
+  - link "الصفحة الرئيسية لـ Steam Engine"
+  - navigation "التنقّل الرئيسي"
+    - link "الكتالوج"
+    - link "مدونة"
+    - button "التبديل إلى الوضع الفاتح"
+    - link "حول"
+    - 'button "اللغة: العربية"': العربية
+  - navigation "تنقّل الحاسبات"
+    - link "قانون أوم"
+    - link "لفّ الكويل"
+    - link "Wire Wizard"
+    - link "استهلاك البطارية"
+    - link "نطاق المود"
+    - link "السائل الإلكتروني"
+- main
+  - status
+  - heading "تمييع وخلط" [level=1]
+  - group: القائمة
+  - region "حجم الدفعة"
+    - heading "حجم الدفعة" [level=2]
+    - spinbutton "الكمية المطلوبة mL": "10"
+  - region "قاعدة النيكوتين — القيمة المدوّنة على العبوة"
+    - heading "قاعدة النيكوتين — القيمة المدوّنة على العبوة" [level=2]
+    - spinbutton "تركيز النيكوتين mg/mL": "27"
+    - spinbutton "base VG": "0"
+    - spinbutton "base PG": "100"
+    - button "إظهار التفاصيل"
+  - region "الهدف — النتيجة التي تريد تحضيرها"
+    - heading "الهدف — النتيجة التي تريد تحضيرها" [level=2]
+    - spinbutton "تركيز النيكوتين mg/mL": "18"
+    - spinbutton "target VG": "30"
+    - spinbutton "target PG": "70"
+    - button "إظهار التفاصيل"
+  - region "المنكّه"
+    - heading "المنكّه" [level=2]
+    - button "أضف"
+    - table
+      - button "حذف Flavor"
+      - textbox "نكهة 1": Flavor
+      - spinbutton "نسبة النكهة 1": "0"
+      - group "VG / PG"
+        - radio "VG"
+        - radio "PG" [checked]
+  - region "وصفة"
+    - heading "وصفة" [level=2]
+    - status
+    - table
+    - status: يمكن تحضير هذا المزيج.
+  - heading "السلامة" [level=2]
+- complementary "إعلان"
+- contentinfo
+  - link "www.steam-engine.org"
+  - link "Privacy"
+  - link "اقتراح تصحيح"
+  - button "مسح ذاكرة التخزين المؤقت"

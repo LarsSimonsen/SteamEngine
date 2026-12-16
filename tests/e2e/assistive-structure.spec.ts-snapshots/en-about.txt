@@ -1,0 +1,34 @@
+- link "Skip to main content"
+- banner
+  - link "Steam Engine home"
+  - navigation "Primary navigation"
+    - link "Catalog"
+    - link "Blog"
+    - button "Switch to light mode"
+    - link "About"
+  - navigation "Calculator navigation"
+    - link "Ohm's law"
+    - link "Coil wrapping"
+    - link "Wire Wizard"
+    - link "Battery drain"
+    - link "Mod range"
+    - link "E-liquid"
+- main
+  - heading "About" [level=1]
+  - region "About Steam Engine"
+    - heading "About Steam Engine" [level=2]
+    - heading "Author of bugs and glitches" [level=3]
+  - region "Links inbound and outbound"
+    - heading "Links inbound and outbound" [level=2]
+    - heading "Translations" [level=3]
+  - region "Source code open, mostly"
+    - heading "Source code open, mostly" [level=2]
+  - region "Safety please vape responsibly"
+    - heading "Safety please vape responsibly" [level=2]
+  - region "Disclaimer it wasn't me"
+    - heading "Disclaimer it wasn't me" [level=2]
+    - heading "More legalese the fine print" [level=3]
+- contentinfo
+  - link "www.steam-engine.org"
+  - link "Privacy"
+  - button "Purge cache"

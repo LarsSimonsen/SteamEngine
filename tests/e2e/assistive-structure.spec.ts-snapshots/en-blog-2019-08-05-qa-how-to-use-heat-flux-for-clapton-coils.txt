@@ -1,0 +1,21 @@
+- link "Skip to main content"
+- banner
+  - link "Steam Engine home"
+  - navigation "Primary navigation"
+    - link "Catalog"
+    - link "Blog"
+    - button "Switch to light mode"
+    - link "About"
+  - navigation "Calculator navigation"
+    - link "Ohm's law"
+    - link "Coil wrapping"
+    - link "Wire Wizard"
+    - link "Battery drain"
+    - link "Mod range"
+    - link "E-liquid"
+- main
+  - 'heading "Q&A: How to use heat flux for clapton coils" [level=1]'
+  - complementary "Advertisement"
+- contentinfo
+  - link "www.steam-engine.org"
+  - link "Privacy"

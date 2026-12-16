@@ -1,0 +1,35 @@
+- link "Skip to main content"
+- banner
+  - link "Steam Engine home"
+  - navigation "Primary navigation"
+    - link "Catalog"
+    - link "Blog"
+    - button "Switch to light mode"
+    - link "About"
+    - 'button "Language: English"': English
+  - navigation "Calculator navigation"
+    - link "Ohm's law"
+    - link "Coil wrapping"
+    - link "Wire Wizard"
+    - link "Battery drain"
+    - link "Mod range"
+    - link "E-liquid"
+- main
+  - heading "Converter" [level=1]
+  - region "Input"
+    - heading "Input" [level=2]
+    - spinbutton "Input value": "1"
+    - combobox "Input unit"
+  - region "Output settings"
+    - heading "Output settings" [level=2]
+    - combobox "Output unit"
+    - combobox "Decimal places"
+  - region "Result"
+    - status
+    - heading "Result" [level=2]
+    - button "Swap input and output"
+- complementary "Advertisement"
+- contentinfo
+  - link "www.steam-engine.org"
+  - link "Privacy"
+  - button "Purge cache"

@@ -1,0 +1,41 @@
+- link "Skip to main content"
+- banner
+  - link "Steam Engine home"
+  - navigation "Primary navigation"
+    - link "Catalog"
+    - link "Blog"
+    - button "Switch to light mode"
+    - link "About"
+    - 'button "Language: English"': English
+  - navigation "Calculator navigation"
+    - link "Ohm's law"
+    - link "Coil wrapping"
+    - link "Wire Wizard"
+    - link "Battery drain"
+    - link "Mod range"
+    - link "E-liquid"
+- main
+  - navigation "Breadcrumb"
+    - link "Steam Engine"
+    - link "Catalog"
+  - heading "Compare mods/boards" [level=1]
+  - region "Compare mods/boards"
+    - group: Choose a mod or board ▾
+    - button "Swap mods/boards"
+    - group: Choose a mod or board ▾
+  - heading "Identity" [level=2]
+  - table "Identity"
+  - heading "Platform" [level=2]
+  - table "Platform"
+  - heading "Power limits" [level=2]
+  - table "Power limits"
+  - heading "Atomizer range" [level=2]
+  - table "Atomizer range"
+  - heading "Context" [level=2]
+  - table "Context"
+  - heading "Safety" [level=2]
+  - table "Safety"
+- contentinfo
+  - link "www.steam-engine.org"
+  - link "Privacy"
+  - button "Purge cache"

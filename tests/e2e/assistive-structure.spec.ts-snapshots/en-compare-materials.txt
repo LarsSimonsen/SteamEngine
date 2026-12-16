@@ -1,0 +1,39 @@
+- link "Skip to main content"
+- banner
+  - link "Steam Engine home"
+  - navigation "Primary navigation"
+    - link "Catalog"
+    - link "Blog"
+    - button "Switch to light mode"
+    - link "About"
+    - 'button "Language: English"': English
+  - navigation "Calculator navigation"
+    - link "Ohm's law"
+    - link "Coil wrapping"
+    - link "Wire Wizard"
+    - link "Battery drain"
+    - link "Mod range"
+    - link "E-liquid"
+- main
+  - navigation "Breadcrumb"
+    - link "Steam Engine"
+    - link "Catalog"
+  - heading "Compare materials" [level=1]
+  - region "Compare materials"
+    - group: Choose a material ▾
+    - button "Swap materials"
+    - group: Choose a material ▾
+  - heading "Identity" [level=2]
+  - table "Identity"
+  - heading "Electrical properties" [level=2]
+  - table "Electrical properties"
+  - heading "Temperature behavior" [level=2]
+  - table "Temperature behavior"
+  - heading "Physical properties" [level=2]
+  - table "Physical properties"
+  - heading "Safety" [level=2]
+  - table "Safety"
+- contentinfo
+  - link "www.steam-engine.org"
+  - link "Privacy"
+  - button "Purge cache"

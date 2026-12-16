@@ -1,0 +1,46 @@
+- link "Skip to main content"
+- banner
+  - link "Steam Engine home"
+  - navigation "Primary navigation"
+    - link "Catalog"
+    - link "Blog"
+    - button "Switch to light mode"
+    - link "About"
+    - 'button "Language: English"': English
+  - navigation "Calculator navigation"
+    - link "Ohm's law"
+    - link "Coil wrapping"
+    - link "Wire Wizard"
+    - link "Battery drain"
+    - link "Mod range"
+    - link "E-liquid"
+- main
+  - heading "Mod range" [level=1]
+  - region "Presets"
+    - heading "Presets" [level=2]
+    - combobox "Regulated mod preset"
+    - button "Manage mods"
+  - region "Mod specs"
+    - heading "Mod specs" [level=2]
+    - spinbutton "Maximum power": "15"
+    - spinbutton "Maximum voltage": "6"
+    - spinbutton "Maximum current": "3.5"
+    - spinbutton "Minimum resistance (optional)": "1.2"
+    - spinbutton "Maximum resistance (optional)"
+  - region "Results"
+    - status
+    - region "Power curve"
+      - heading "Power curve" [level=2]
+      - group "Power curve legend"
+        - button "Current/voltage crossover" [pressed]
+        - button "Upper-range midpoint" [pressed]
+      - slider "Resistance": "2.06"
+      - status: 2.06 Ω · 15 W
+    - heading "Resistance guidance" [level=2]
+    - heading "Current limit" [level=3]
+    - heading "Voltage limit" [level=3]
+- complementary "Advertisement"
+- contentinfo
+  - link "www.steam-engine.org"
+  - link "Privacy"
+  - button "Purge cache"

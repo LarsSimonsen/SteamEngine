@@ -236,10 +236,10 @@ export const TcrCalculator = (): ReactElement => {
                     onClose={() => setShowMaterialManager(false)} />
             </div>}
 
-            <aside className="se-alert se-alert--info tcr-wirewiz-note">
+            <p className="se-alert se-alert--info tcr-wirewiz-note">
                 <strong>{messages.needModel}</strong> <a href="../wirewiz">{messages.wireWizard}</a> for wire
                 {messages.needModelText}
-            </aside>
+            </p>
 
             {validation && <p className="se-alert se-alert--warning tcr-validation"
                 role="alert">{validation}</p>}
@@ -385,7 +385,10 @@ export const TcrCalculator = (): ReactElement => {
                     {calculation.kind === "valid" && calculation.csv.kind === "unavailable"
                         && <p className="tcr-export-message">{calculation.csv.message}</p>}
                 </div>
+                {/* Chrome does not scroll a read-only textarea into view when Tab focuses it, so a keyboard user
+                    would lose sight of focus; scroll it in explicitly. */}
                 <textarea readOnly aria-label={messages.csvOutput} rows={9}
+                    onFocus={(event) => event.currentTarget.scrollIntoView({ block: "nearest" })}
                     value={calculation.kind === "valid" && calculation.csv.kind === "ready"
                         ? calculation.csv.text
                         : ""} />

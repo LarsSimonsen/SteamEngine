@@ -35,8 +35,9 @@
     "audit:links": "node tools/audit-links.mjs",
     "test:watch": "vitest",
     "test:e2e": "node tools/run-playwright-e2e.mjs",
-    "test:a11y": "node tools/run-playwright-e2e.mjs tests/e2e/accessibility.spec.ts",
+    "test:a11y": "node tools/run-playwright-e2e.mjs tests/e2e/accessibility.spec.ts tests/e2e/assistive-",
     "test:a11y:static": "node tools/run-playwright-e2e.mjs tests/e2e/accessibility.spec.ts --grep @static",
+    "test:assistive": "node tools/run-playwright-e2e.mjs tests/e2e/assistive-",
     "i18n:qc:tr:browser": "node tools/run-playwright-e2e.mjs tests/e2e/turkish-qc.spec.ts"
   },
   "dependencies": {

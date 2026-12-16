@@ -1,18 +1,15 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page, type TestInfo } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import routeContract from "../../tools/route-contract.json";
-import { routeToLiveApi } from "./live-api";
+import { preparePage, type Theme } from "./page-setup";
 
 /**
  * Scans every page family with axe and requires zero WCAG 2.2 A and AA violations. Scans tagged @static cover
- * pages that never call the calculation API; they block the API, fail if a page tries to reach it, and run in CI.
- * The remaining scans forward calculation requests to the live API and run locally before each deployment.
+ * pages that never call the calculation API; they block the API and fail if a page tries to reach it. The rest
+ * forward calculation requests to the live API. All of them run locally before each deployment.
  */
 
-type Theme = "dark" | "light";
-
 const wcagTags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
-const themeStorageKey = "steamengine.theme.v1";
 const localizedRoutes = [
     "/",
     "/ohm",
@@ -54,26 +51,6 @@ const locales = routeContract.localization.publishedLocales
     .filter((locale) => locale !== routeContract.localization.defaultLocale);
 
 const localizedRoute = (locale: string, route: string): string => `/${locale}${route === "/" ? "" : route}`;
-
-/** Returns the calculation API requests a static page attempted; they are blocked. */
-const preparePage = async (page: Page, testInfo: TestInfo, theme: Theme, usesApi: boolean): Promise<string[]> => {
-    const origin = new URL(String(testInfo.project.use.baseURL)).origin;
-    const apiRequests: string[] = [];
-    await page.addInitScript(([key, value]) => {
-        localStorage.setItem(key, JSON.stringify({ version: 1, theme: value }));
-    }, [themeStorageKey, theme] as const);
-    // Third-party scripts such as ads and analytics are not ours to fix.
-    await page.route((url) => url.origin !== origin, (route) => route.abort());
-    if (usesApi) {
-        await routeToLiveApi(page);
-    } else {
-        await page.route("**/api/**", (route) => {
-            apiRequests.push(route.request().url());
-            return route.abort();
-        });
-    }
-    return apiRequests;
-};
 
 const scan = async (page: Page, theme: Theme, apiRequests: readonly string[]): Promise<void> => {
     const results = await new AxeBuilder({ page }).withTags(wcagTags).analyze();

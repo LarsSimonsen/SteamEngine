@@ -1,0 +1,56 @@
+- link "الانتقال إلى المحتوى الرئيسي"
+- banner
+  - link "الصفحة الرئيسية لـ Steam Engine"
+  - navigation "التنقّل الرئيسي"
+    - link "الكتالوج"
+    - link "مدونة"
+    - button "التبديل إلى الوضع الفاتح"
+    - link "حول"
+    - 'button "اللغة: العربية"': العربية
+  - navigation "تنقّل الحاسبات"
+    - link "قانون أوم"
+    - link "لفّ الكويل"
+    - link "Wire Wizard"
+    - link "استهلاك البطارية"
+    - link "نطاق المود"
+    - link "السائل الإلكتروني"
+- main
+  - heading "Wire Wizard" [level=1]
+  - button "إدارة المواد"
+  - button "محول"
+  - group: القائمة
+  - status
+  - heading "معلمات الكويل" [level=2]
+  - spinbutton "القطر الداخلي (mm)": "2"
+  - spinbutton "عدد اللفات": "8"
+  - spinbutton "طول أطراف التوصيل (mm)": "5"
+  - spinbutton "المسافة بين اللفات (mm)": "0.05"
+  - heading "تصميم السلك" [level=2]
+  - checkbox "إظهار نتائج جميع المكونات"
+  - combobox "نوع السلك"
+  - region "النتائج"
+    - heading "النتائج" [level=3]
+    - group: الخصائص الكهربائية
+    - group: الخصائص الحرارية
+    - group: الخصائص الفيزيائية
+  - combobox "مادة"
+  - combobox "المقطع"
+  - spinbutton "AWG": "30.00"
+  - spinbutton "القطر (mm)": "0.25"
+  - button "أضف سلكًا متوازيًا"
+  - heading "التحكم في درجة الحرارة" [level=2]
+  - group "التحكم في درجة الحرارة"
+    - button "محرر TFR"
+    - button "رسم بياني" [pressed]
+    - button "الجدول"
+    - button "مكافئات"
+    - button "DNA200"
+  - group "مقياس درجة الحرارة"
+    - button "°C" [pressed]
+    - button "°F"
+- complementary "إعلان"
+- contentinfo
+  - link "www.steam-engine.org"
+  - link "Privacy"
+  - link "اقتراح تصحيح"
+  - button "مسح ذاكرة التخزين المؤقت"

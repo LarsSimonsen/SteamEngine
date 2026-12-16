@@ -1,0 +1,40 @@
+- link "الانتقال إلى المحتوى الرئيسي"
+- banner
+  - link "الصفحة الرئيسية لـ Steam Engine"
+  - navigation "التنقّل الرئيسي"
+    - link "الكتالوج"
+    - link "مدونة"
+    - button "التبديل إلى الوضع الفاتح"
+    - link "حول"
+    - 'button "اللغة: العربية"': العربية
+  - navigation "تنقّل الحاسبات"
+    - link "قانون أوم"
+    - link "لفّ الكويل"
+    - link "Wire Wizard"
+    - link "استهلاك البطارية"
+    - link "نطاق المود"
+    - link "السائل الإلكتروني"
+- main
+  - heading "قانون أوم" [level=1]
+  - region "القيم"
+    - heading "القيم" [level=2]
+    - status
+    - spinbutton "المقاومة R": "2.5"
+    - spinbutton "الجهد الكهربائي U": "3.5"
+    - spinbutton "التيار I": "1.4"
+    - spinbutton "القدرة P": "4.9"
+    - status
+  - region "قفل"
+    - heading "قفل" [level=2]
+    - status
+    - group "أقفال بسيطة"
+      - combobox "يؤدي تغيير الجهد الكهربائي, التيار, و القدرة إلى إبقاء المقاومة ثابتًا."
+      - combobox "يؤدي تغيير المقاومة إلى إبقاء الجهد الكهربائي ثابتًا."
+    - button "عرض الأقفال التفصيلية"
+  - heading "حول هذه الحاسبة" [level=2]
+- complementary "إعلان"
+- contentinfo
+  - link "www.steam-engine.org"
+  - link "Privacy"
+  - link "اقتراح تصحيح"
+  - button "مسح ذاكرة التخزين المؤقت"

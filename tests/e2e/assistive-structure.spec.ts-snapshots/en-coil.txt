@@ -1,0 +1,49 @@
+- link "Skip to main content"
+- banner
+  - link "Steam Engine home"
+  - navigation "Primary navigation"
+    - link "Catalog"
+    - link "Blog"
+    - button "Switch to light mode"
+    - link "About"
+    - 'button "Language: English"': English
+  - navigation "Calculator navigation"
+    - link "Ohm's law"
+    - link "Coil wrapping"
+    - link "Wire Wizard"
+    - link "Battery drain"
+    - link "Mod range"
+    - link "E-liquid"
+- main
+  - status
+  - heading "Plan your coil" [level=1]
+  - button "Advanced"
+  - button "Manage materials"
+  - button "Converter"
+  - button "Reset"
+  - region "Coil specifications"
+    - heading "Coil specifications" [level=2]
+    - combobox "Material"
+    - combobox "Wire profile"
+    - group "Units"
+      - radio "Metric units" [checked]
+      - radio "Imperial units"
+    - spinbutton "AWG": "30"
+    - spinbutton "Wire diameter mm": "0.255"
+    - combobox "Setup"
+    - spinbutton "Target resistance Ω": "1.8"
+  - region "Build details"
+    - heading "Build details" [level=2]
+    - spinbutton "Inner diameter mm": "1.3"
+    - spinbutton "Leg length mm": "5"
+  - region "Results"
+    - heading "Results" [level=2]
+    - status
+    - heading "Heat flux" [level=3]
+    - spinbutton "Target heat flux mW/mm²": "200"
+    - status
+- complementary "Advertisement"
+- contentinfo
+  - link "www.steam-engine.org"
+  - link "Privacy"
+  - button "Purge cache"

@@ -1,0 +1,41 @@
+- link "Skip to main content"
+- banner
+  - link "Steam Engine home"
+  - navigation "Primary navigation"
+    - link "Catalog"
+    - link "Blog"
+    - button "Switch to light mode"
+    - link "About"
+    - 'button "Language: English"': English
+  - navigation "Calculator navigation"
+    - link "Ohm's law"
+    - link "Coil wrapping"
+    - link "Wire Wizard"
+    - link "Battery drain"
+    - link "Mod range"
+    - link "E-liquid"
+- main
+  - navigation "Breadcrumb"
+    - link "Steam Engine"
+    - link "Catalog"
+  - heading "Compare batteries" [level=1]
+  - region "Compare batteries"
+    - group: Choose a battery ▾
+    - button "Swap batteries"
+    - group: Choose a battery ▾
+  - heading "Identity" [level=2]
+  - table "Identity"
+  - heading "Construction" [level=2]
+  - table "Construction"
+  - heading "Electrical" [level=2]
+  - table "Electrical"
+  - heading "Derived values" [level=2]
+  - table "Derived values"
+  - heading "Context" [level=2]
+  - table "Context"
+  - heading "Safety" [level=2]
+  - table "Safety"
+- contentinfo
+  - link "www.steam-engine.org"
+  - link "Privacy"
+  - button "Purge cache"

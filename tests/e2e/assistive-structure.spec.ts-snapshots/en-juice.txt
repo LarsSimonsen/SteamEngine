@@ -1,0 +1,56 @@
+- link "Skip to main content"
+- banner
+  - link "Steam Engine home"
+  - navigation "Primary navigation"
+    - link "Catalog"
+    - link "Blog"
+    - button "Switch to light mode"
+    - link "About"
+    - 'button "Language: English"': English
+  - navigation "Calculator navigation"
+    - link "Ohm's law"
+    - link "Coil wrapping"
+    - link "Wire Wizard"
+    - link "Battery drain"
+    - link "Mod range"
+    - link "E-liquid"
+- main
+  - status
+  - heading "Dilute and mix" [level=1]
+  - group: Menu
+  - region "Batch"
+    - heading "Batch" [level=2]
+    - spinbutton "Amount you want to make mL": "10"
+  - region "Nic base — what's on the label"
+    - heading "Nic base — what's on the label" [level=2]
+    - spinbutton "Nic strength mg/mL": "27"
+    - spinbutton "base VG": "0"
+    - spinbutton "base PG": "100"
+    - button "Show details"
+  - region "Target — what you're shooting for"
+    - heading "Target — what you're shooting for" [level=2]
+    - spinbutton "Nic strength mg/mL": "18"
+    - spinbutton "target VG": "30"
+    - spinbutton "target PG": "70"
+    - button "Show details"
+  - region "Flavoring"
+    - heading "Flavoring" [level=2]
+    - button "Add"
+    - table
+      - button "Delete Flavor"
+      - textbox "Flavor 1": Flavor
+      - spinbutton "Flavor percentage 1": "0"
+      - group "VG / PG"
+        - radio "VG"
+        - radio "PG" [checked]
+  - region "Recipe"
+    - heading "Recipe" [level=2]
+    - status
+    - table
+    - status: This can be mixed.
+  - heading "Safety" [level=2]
+- complementary "Advertisement"
+- contentinfo
+  - link "www.steam-engine.org"
+  - link "Privacy"
+  - button "Purge cache"

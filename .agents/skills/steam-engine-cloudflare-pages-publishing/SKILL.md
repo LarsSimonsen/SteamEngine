@@ -92,8 +92,11 @@ $env:PLAYWRIGHT_PUBLIC_ROOT = ".build-runs/cloudflare-artifact"; npm run test:a1
 ```
 
 It scans every page family, calculators included, through the live calculation API and must report zero WCAG 2.2
-A and AA violations. CI covers only the pages that do not call the API, so this local run is the release gate for
-the rest. Never deploy while it fails.
+A and AA violations. It also runs the assistive-technology checks (`tests/e2e/assistive-*.spec.ts`): the heading
+and landmark structure, accessibility-tree snapshots, keyboard-only use of every calculator, and dialog focus.
+None of this runs in CI, so this local run is the release gate. Never deploy while it fails. When a page's
+structure changes on purpose, update its snapshot with `npm run test:assistive -- --update-snapshots` and review
+the diff.
 
 Blog posts are kept outside this repository. Confirm that
 `.build-runs/cloudflare-artifact/blog/feed.xml` contains `<item>` entries and

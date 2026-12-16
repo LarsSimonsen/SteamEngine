@@ -1,0 +1,53 @@
+- link "Skip to main content"
+- banner
+  - link "Steam Engine home"
+  - navigation "Primary navigation"
+    - link "Catalog"
+    - link "Blog"
+    - button "Switch to light mode"
+    - link "About"
+    - 'button "Language: English"': English
+  - navigation "Calculator navigation"
+    - link "Ohm's law"
+    - link "Coil wrapping"
+    - link "Wire Wizard"
+    - link "Battery drain"
+    - link "Mod range"
+    - link "E-liquid"
+- main
+  - heading "Battery drain" [level=1]
+  - region "Device"
+    - heading "Device" [level=2]
+    - combobox "Regulated mod preset"
+    - button "Manage mods"
+    - group "Operating mode"
+      - radio "Power regulated mod" [checked]
+      - radio "Voltage regulated mod"
+      - radio "Current regulated"
+      - radio "Unregulated mod"
+    - spinbutton "Output power": "20"
+    - spinbutton "Efficiency": "90"
+  - region "Cell and pack"
+    - heading "Cell and pack" [level=2]
+    - combobox "Cell preset"
+    - button "Manage batteries"
+    - combobox "Battery configuration"
+    - spinbutton "Cell voltage near cutoff": "3.2"
+    - spinbutton "Capacity": "3000"
+    - group "Maximum current / C rating"
+      - radio "Maximum current" [checked]
+      - radio "C rating"
+    - spinbutton "Maximum current": "15"
+    - spinbutton "C rating" [disabled]: "5"
+    - spinbutton "Nominal voltage": "3.7"
+  - region "Results"
+    - status
+    - heading "Battery safety" [level=3]
+    - heading "Atomizer output" [level=3]
+    - heading "Battery pack" [level=3]
+    - heading "Continuous runtime" [level=3]
+- complementary "Advertisement"
+- contentinfo
+  - link "www.steam-engine.org"
+  - link "Privacy"
+  - button "Purge cache"
