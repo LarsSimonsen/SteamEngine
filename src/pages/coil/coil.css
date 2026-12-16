@@ -176,7 +176,7 @@ button[aria-expanded="true"] .coil-advanced-caret {
 .coil-result-note {
     padding: 0.7rem;
     border-left: 0.25rem solid var(--se-alert-warning-text);
-    background: rgb(243 156 18 / 12%);
+    background: color-mix(in srgb, var(--se-alert-warning-text) 12%, transparent);
 }
 
 .coil-results-panel > h2 {

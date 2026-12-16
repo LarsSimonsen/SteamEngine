@@ -337,13 +337,13 @@ svg.svg-inline--fa {
 }
 
 .se-alert--info {
-    background: rgb(52 152 219 / 15%);
+    background: color-mix(in srgb, var(--se-info) 15%, transparent);
 }
 
 .se-alert--warning {
     color: var(--se-alert-warning-text);
-    background: rgb(243 156 18 / 12%);
-    border-left-color: #f39c12;
+    background: color-mix(in srgb, var(--se-alert-warning-text) 12%, transparent);
+    border-left-color: var(--se-alert-warning-text);
 }
 
 .se-muted-copy {

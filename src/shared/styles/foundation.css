@@ -70,7 +70,7 @@ html[dir="rtl"] textarea {
 .notice {
     margin-top: 1.5rem;
     padding: 1rem;
-    background: rgb(52 152 219 / 15%);
+    background: color-mix(in srgb, var(--se-info) 15%, transparent);
     border-left: 0.3rem solid var(--se-info);
 }
 
