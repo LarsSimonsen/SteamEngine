@@ -187,9 +187,6 @@
     --se-header-hover-bg: rgb(0 0 0 / 22%);
     --se-header-current-bg: rgb(0 0 0 / 18%);
     --se-header-indicator: rgb(255 255 255 / 85%);
-    /* Current-page bar under a header link. On the calculator strip it sits on
-       --se-surface-raised, where --se-primary is only 2.65:1 in the dark theme. */
-    --se-nav-indicator: var(--se-info);
     --se-nav-indicator-width: 0.1875rem;
     color: var(--se-text);
     background: var(--se-body-bg);
@@ -225,7 +222,6 @@
     --se-danger-text: #a12622;
     --se-warning-text: #8a5200;
     --se-alert-warning-text: #8a5200;
-    --se-nav-indicator: var(--se-primary);
 }
 
 * {
@@ -522,13 +518,17 @@ h3 {
     flex: 1;
 }
 
+/* The links sit on the strip's bottom edge, and the list hangs 1px over the
+   header's bottom border so the current tab can paint over it and open into
+   the page. Inside the scrolling list an outer focus ring would be clipped at
+   the bottom, so strip links draw theirs inset. */
 .site-nav__calculator-list {
     display: flex;
-    align-items: center;
-    height: 100%;
+    align-items: flex-end;
     gap: 0.4rem;
     overflow-x: auto;
-    padding: 0.4rem 0;
+    margin-bottom: -1px;
+    padding: 0.4rem 0 0;
     justify-content: flex-start;
     scrollbar-width: thin;
 }
@@ -590,7 +590,7 @@ h3 {
     padding: 0.5rem 0.85rem;
     color: var(--se-text);
     border: 1px solid transparent;
-    border-radius: var(--se-radius-md);
+    border-radius: var(--se-radius-md) var(--se-radius-md) 0 0;
     text-decoration: none;
     white-space: nowrap;
     transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
@@ -602,11 +602,18 @@ h3 {
     background: var(--se-subtle-bg);
 }
 
+.site-nav__calculator-link:focus-visible {
+    outline-offset: -2px;
+}
+
+/* The current calculator is a tab: page-coloured and open at the bottom, so
+   it joins the page below. Its fill alone is ~1.1:1 against the strip, so the
+   --se-border outline (>= 3:1) carries the state, with the bold label. */
 .site-nav__calculator-link[aria-current="page"] {
     color: var(--se-text);
-    background: var(--se-surface-raised);
-    border-radius: var(--se-radius-md) var(--se-radius-md) 0 0;
-    box-shadow: inset 0 calc(-1 * var(--se-nav-indicator-width)) 0 var(--se-nav-indicator);
+    background: var(--se-body-bg);
+    border-color: var(--se-border);
+    border-bottom-color: transparent;
     font-weight: 600;
 }
 
@@ -733,7 +740,7 @@ h3 {
     .site-header__tools-inner {
         display: block;
         min-height: 0;
-        padding: 0.125rem 0;
+        padding: 0.125rem 0 0;
     }
 
     .site-nav__calculator-list {

@@ -33,14 +33,16 @@ Same constraints as step 1: no new user-visible strings (no locale work), no rou
   (`rgb(0 0 0 / 18%)`) and `--se-header-indicator` (`rgb(255 255 255 / 85%)`), and use them in place of the
   hardcoded values (both themes share the brand blue, so one value each). The strip's top border is dropped
   (the blue-to-surface edge already separates the bars) and the pill shadow goes with the pill.
-- **One current-page language** *(decision 1)*: the same 3 px bottom indicator on both bars — white on the blue
-  bar, a new `--se-nav-indicator` on the strip — with the strip's current link also getting
-  `--se-surface-raised` and 600 weight. Hover stays a background tint only, so hover and current can't be
-  confused. The indicator is a shape cue, not colour alone (1.4.1), and must measure ≥ 3:1 against the
-  background it sits on (1.4.11). `--se-primary` fails that in the dark theme (2.65:1 on `--se-surface-raised`),
-  so `--se-nav-indicator` is `var(--se-info)` in dark (`#3498db`, 3.93:1) and `var(--se-primary)` in light
-  (`#2f6fa8`, 4.54:1 on `#e9eef2`). Strip hover is the `--se-subtle-bg` tint. Forced-colours mode drops
-  box-shadows and backgrounds, so there the current link gets an underline instead.
+- **Current page** *(decision 1)*: the blue bar marks it with a 3 px bottom indicator (white) on the current
+  tint. On the calculator strip the current calculator is a tab: page-coloured (`--se-body-bg`), outlined on
+  top and sides in `--se-border`, open at the bottom, label in 600 weight; the other calculators are plain text
+  links with a `--se-subtle-bg` hover tint. The list hangs 1px over the header's bottom border so the tab paints
+  over it and joins the page. The tab fill alone is 1.14:1 (dark) / 1.09:1 (light) against the strip, so the
+  outline carries the state (1.4.11): 3.59:1 / 3.85:1 on the strip, 3.76:1 / 3.52:1 on the page. Strip links
+  draw their focus ring inset, because the scrolling list would clip an outer ring at the bottom. The blue bar
+  keeps the indicator instead of a tab: a tab there would open into the calculator strip and suggest the strip
+  belongs to that link. Forced-colours mode drops box-shadows and backgrounds, so there the current link also
+  gets an underline.
 - **Strip alignment** *(decision 2)*: left-align the calculator strip with the page content column
   (`min(100% - 2rem, 1120px)`) on desktop.
 - **Mobile overflow cue:** fade the strip's trailing edge with a `mask-image` gradient while more links remain,
@@ -100,7 +102,8 @@ and bring it back in line:
 
 ## Decisions (agreed with the maintainer 2026-12-16)
 
-1. **Current-page indicator:** one bottom-indicator style on both bars; the filled calculator pill goes.
+1. **Current page:** the filled calculator pill goes. The calculator strip marks the current calculator
+   as a tab that opens into the page; the blue bar uses a bottom indicator.
 2. **Calculator strip alignment on desktop:** left, with the page content column.
 3. **Blog shell:** keep the duplicated markup, bring it in line, and add a parity test; rendering the React
    header in the generator was not chosen.
