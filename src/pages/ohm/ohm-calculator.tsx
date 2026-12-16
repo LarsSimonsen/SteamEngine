@@ -212,7 +212,7 @@ export const OhmCalculator = (): ReactElement => {
                     {messages.descriptionAfterLaws}
                 </>} />
             <div className="ohm-layout">
-            <section className="se-card ohm-card" aria-labelledby="values-title">
+            <section className="se-card se-panel ohm-card" aria-labelledby="values-title">
                 <div className="se-split-heading se-split-heading--center ohm-heading values-heading">
                     <h2 className="ohm-panel-title" id="values-title">{messages.values}</h2>
                     {!isDefaultOhmValues(state.values) && <div className="ohm-menu">
@@ -230,11 +230,11 @@ export const OhmCalculator = (): ReactElement => {
                     onChange={(value) => updateValue(field, value)} onCommit={(value) => commitValue(field, value)}
                     error={invalidFields[field] ? <>{labels[field]} &gt; 0</> : undefined}
                     fieldClassName="ohm-field" errorClassName="ohm-field-error"
-                    inputWrapperClassName="ohm-input" />)}
+                    inputWrapperClassName="se-input-with-unit ohm-input" />)}
                 <ResultAnnouncement summary={resultSummary(locale, fields.map(({ field, unit }) =>
                     `${labels[field]} ${format(state.values[field])} ${unit}`))} />
             </section>
-            <section className="se-card ohm-card lock-card" aria-labelledby="lock-title">
+            <section className="se-card se-panel ohm-card lock-card" aria-labelledby="lock-title">
                 <div className="se-split-heading se-split-heading--center ohm-heading lock-heading">
                     <h2 id="lock-title">{messages.lock}</h2>
                     {!isDefaultLockSettings(state.lockSettings) && <div className="ohm-menu">

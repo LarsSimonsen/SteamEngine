@@ -246,7 +246,7 @@ export const TcrCalculator = (): ReactElement => {
             {notice && <p className="se-alert se-alert--info tcr-notice" role="status">{notice}</p>}
 
             <div className="tcr-layout">
-                <section className="se-card se-card--soft-shadow tcr-panel tcr-controls"
+                <section className="se-card se-card--soft-shadow se-panel tcr-panel tcr-controls"
                     aria-labelledby="tcr-controls-title">
                     <div className="se-split-heading tcr-panel-heading">
                         <h2 id="tcr-controls-title">{messages.controls}</h2>
@@ -285,7 +285,7 @@ export const TcrCalculator = (): ReactElement => {
                     <p className="tcr-help">{messages.duplicateHelp}</p>
                 </section>
 
-                <section className="se-card se-card--soft-shadow tcr-panel tcr-results"
+                <section className="se-card se-card--soft-shadow se-panel tcr-panel tcr-results"
                     aria-labelledby="tcr-results-title">
                     <div className="se-split-heading tcr-panel-heading">
                         <div>
@@ -294,7 +294,7 @@ export const TcrCalculator = (): ReactElement => {
                         </div>
                         <div className="tcr-sensitivity" aria-live="polite">
                             <span>{messages.sensitivity}</span>
-                            <strong>{calculation.kind === "valid"
+                            <strong className="se-headline-value">{calculation.kind === "valid"
                                 ? `${Math.round(calculation.sensitivityPercent)}%`
                                 : "—"}</strong>
                         </div>
@@ -373,7 +373,7 @@ export const TcrCalculator = (): ReactElement => {
                 </section>
             </div>
 
-            <section className="se-card se-card--soft-shadow tcr-panel tcr-export"
+            <section className="se-card se-card--soft-shadow se-panel tcr-panel tcr-export"
                 aria-labelledby="tcr-export-title">
                 <div>
                     <h2 id="tcr-export-title">{messages.export}</h2>
@@ -395,7 +395,7 @@ export const TcrCalculator = (): ReactElement => {
                 </button>
             </section>
 
-            <section className="se-card se-card--soft-shadow tcr-about" aria-labelledby="tcr-about-title">
+            <section className="se-card se-card--soft-shadow se-panel tcr-about" aria-labelledby="tcr-about-title">
                 <h2 id="tcr-about-title">{messages.about}</h2>
                 <div>
                     <p>

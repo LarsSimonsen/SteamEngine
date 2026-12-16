@@ -2,16 +2,14 @@
     --se-sidebar-column: minmax(18rem, 0.85fr);
     --se-main-column: minmax(0, 1.6fr);
 }
-.mod-range-sidebar { display: grid; gap: 1rem; align-content: start; }
+.mod-range-sidebar { display: grid; gap: 1.25rem; align-content: start; }
 .mod-range-output { grid-row: 1; }
 .mod-range-output .power-curve-graph { margin-top: 0; }
-.mod-range-card, .mod-range-result { padding: 1.5rem; }
 .mod-range-page-header { margin-bottom: 2rem; }
 .mod-range-page-header h1 { margin: 0 0 0.75rem; font-size: 2.5rem; }
 .mod-range-page-header > div > p:last-child { max-width: 42rem; margin: 0; color: var(--se-muted);
     line-height: 1.5; }
 .mod-range-page-header__actions { gap: 0.35rem; }
-.mod-range-presets h2 { margin: 0 0 1rem; font-size: 1.6rem; }
 .mod-range-presets .mod-range-intro { margin-bottom: 1rem; }
 .mod-range-preset-controls {
     display: grid;
@@ -31,11 +29,8 @@
 .mod-range-preset-status, .mod-range-preset-help { display: block; margin-top: 0.5rem; font-size: 0.9rem; }
 .mod-range-preset-status,
 .mod-range-preset-help { color: var(--se-muted); }
-.mod-range-inputs h2 { margin: 0 0 1rem; font-size: 1.6rem; }
 .mod-range-intro { margin: 0 0 1.5rem; }
-.mod-range-result--primary { border-color: var(--se-primary); }
 .mod-range-graph-adjustment-note { color: var(--se-muted); line-height: 1.5; }
-.mod-range-result h2, .mod-range-result h3 { margin-top: 0; }
 .mod-range-result-list__emphasis dt, .mod-range-result-list__emphasis dd {
     color: var(--se-link);
     font-weight: 700;

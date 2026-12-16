@@ -241,7 +241,7 @@ export const ModRangeCalculator = (): ReactElement => {
     const validCalculation = calculation.kind === 'valid' ? calculation.values : undefined;
     const result = validCalculation && (
         <div className="se-result-grid mod-range-results-grid">
-            <article className="se-card se-result-grid__primary mod-range-result mod-range-result--primary">
+            <article className="se-card se-panel se-result-grid__primary mod-range-result mod-range-result--primary">
                 <h2>{messages.optimalResistance}</h2>
                 <dl className="se-result-list mod-range-result-list">
                     <div><dt>{messages.maximumPowerRange}</dt><dd>{formatValue(validCalculation.minimumResistance)} – {
@@ -256,7 +256,7 @@ export const ModRangeCalculator = (): ReactElement => {
                         <dd>{formatValue(validCalculation.sweetSpotResistance)} Ω</dd></div>
                 </dl>
             </article>
-            <article className="se-card mod-range-result">
+            <article className="se-card se-panel mod-range-result">
                 <h3>{messages.currentLimit}</h3>
                 <p>{messages.at} {formatValue(activeLimits.maxPower)} W, {messages.currentLimitRequires}
                     {` ${formatValue(validCalculation.currentLimitRequiredVoltage)} V.`}</p>
@@ -270,7 +270,7 @@ export const ModRangeCalculator = (): ReactElement => {
                         ? messages.voltageReachedFirst : messages.currentReachedFirst}
                 </p>
             </article>
-            <article className="se-card mod-range-result">
+            <article className="se-card se-panel mod-range-result">
                 <h3>{messages.voltageLimit}</h3>
                 <p>{messages.at} {formatValue(activeLimits.maxPower)} W, {messages.voltageLimitRequires}
                     {` ${formatValue(validCalculation.voltageLimitRequiredCurrent)} A.`}</p>
@@ -299,7 +299,7 @@ export const ModRangeCalculator = (): ReactElement => {
                 </>} />
             <div className="se-sidebar-layout mod-range-layout">
             <div className="mod-range-sidebar">
-            <section className="se-card mod-range-card mod-range-presets"
+            <section className="se-card se-panel mod-range-card mod-range-presets"
                 aria-labelledby="mod-range-presets-title">
                 <p className="eyebrow">{messages.builtInDevices}</p>
                 <h2 id="mod-range-presets-title">{messages.presets}</h2>
@@ -335,7 +335,7 @@ export const ModRangeCalculator = (): ReactElement => {
                     {messages.customMod}
                 </span>}
             </section>
-            <section className="se-card mod-range-card mod-range-inputs" aria-labelledby="mod-range-title">
+            <section className="se-card se-panel mod-range-card mod-range-inputs" aria-labelledby="mod-range-title">
                 <h2 id="mod-range-title">{messages.specs}</h2>
                 {fields.map(({ field, unit, min, step }) => {
                     const label = messages[field];

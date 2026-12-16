@@ -20,9 +20,17 @@
     stroke-width: 1.5;
 }
 
+/* Sizes in CSS pixels on screen; --se-svg-scale (set by SvgGraph) converts them to viewBox units. */
 .se-svg-graph__label {
     fill: var(--se-muted);
-    font-size: 12px;
+    font-size: calc(12px * var(--se-svg-scale, 1));
+    font-variant-numeric: tabular-nums;
+}
+
+.se-svg-graph__axis-label {
+    fill: var(--se-text);
+    font-size: calc(13px * var(--se-svg-scale, 1));
+    font-weight: 600;
 }
 
 .se-svg-graph__curve {

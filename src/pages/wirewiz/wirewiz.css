@@ -142,12 +142,15 @@
 .wirewiz-design__results-toggle input {
     margin: 0;
 }
-.wirewiz-panel {
-    padding: 1.25rem;
-}
 .wirewiz-panel h2,
 .wirewiz-panel h3 {
     margin-top: 0;
+}
+/* The design column and the temperature panel put their h2 in a <header>; same scale as the panels. */
+.wirewiz-layout h2 {
+    font-size: var(--se-font-size-h3);
+    font-weight: 600;
+    line-height: 1.3;
 }
 .wirewiz-coil-parameters {
     display: grid;
@@ -165,17 +168,12 @@
     margin-bottom: 0;
 }
 .wirewiz-coil-parameters > label > span:first-child {
-    color: var(--se-muted);
-    font-size: 0.9rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
 }
 .wirewiz-coil-parameters > label > input {
     width: 100%;
     min-width: 0;
-    padding: 0.5rem;
-    color: var(--se-text);
-    background: var(--se-surface-raised);
-    border: 1px solid var(--se-control-border);
-    border-radius: 0.2rem;
     text-align: right;
 }
 .wirewiz-field {
@@ -185,18 +183,15 @@
 .wirewiz-field > span {
     display: block;
     margin-bottom: calc(0.3rem * var(--wirewiz-depth-scale));
-    font-weight: 700;
+    font-weight: 600;
 }
+/* Nested wires shrink with their depth, controls included. */
 .wirewiz-field input,
 .wirewiz-field select,
 .wirewiz-panel textarea {
     width: 100%;
+    min-height: calc(2.75rem * var(--wirewiz-depth-scale));
     padding: calc(0.55rem * var(--wirewiz-depth-scale));
-    color: var(--se-text);
-    font: inherit;
-    background: var(--se-body-bg);
-    border: 1px solid var(--se-control-border);
-    border-radius: 0.25rem;
 }
 .wirewiz-field input[type="checkbox"] {
     width: auto;
@@ -279,6 +274,9 @@
 }
 .wirewiz-wire-card__results dd {
     margin: 0;
+    font-family: var(--se-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
     text-align: right;
 }
 .wirewiz-wire-card__summary {

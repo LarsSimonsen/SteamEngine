@@ -4,14 +4,11 @@
 .converter-layout {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2rem;
+    gap: 1.25rem;
     align-items: start;
 }
-.converter-card { padding: 1.5rem; }
-.converter-card h2 { margin: 0 0 1.25rem; font-size: 1.6rem; }
 .converter-swap { display: block; margin-top: 1.5rem; }
 .converter-equation { margin: 0.25rem 0 0.5rem; color: var(--se-muted); font-size: 1.15rem; }
-.converter-result-value { margin: 0; color: var(--se-link); font-size: 1.8rem; }
 .converter-approximation {
     padding: 1rem;
     background: color-mix(in srgb, var(--se-alert-warning-text) 12%, transparent);

@@ -83,7 +83,9 @@ export const NumericField = ({
         }} />;
     const unitElement = unit === undefined
         ? undefined
-        : unitTag === "span" ? <span id={unitId}>{unit}</span> : <em id={unitId}>{unit}</em>;
+        : unitTag === "span"
+            ? <span className="se-input-unit" id={unitId}>{unit}</span>
+            : <em className="se-input-unit" id={unitId}>{unit}</em>;
     const control = inputWrapperClassName !== undefined || unit !== undefined || adornment !== undefined
         ? <span className={inputWrapperClassName}>{input}{adornment}{unitElement}</span>
         : input;

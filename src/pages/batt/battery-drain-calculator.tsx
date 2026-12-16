@@ -654,7 +654,7 @@ export const BatteryDrainCalculator = (): ReactElement => {
                     </button>}
                 </>} />
             <div className="se-sidebar-layout battery-layout">
-                <section className="se-card battery-card" aria-labelledby="battery-device-title">
+                <section className="se-card se-panel battery-card" aria-labelledby="battery-device-title">
                     <h2 id="battery-device-title">{messages.device}</h2>
                     <div className="battery-preset-controls">
                         <SelectField fieldClassName="se-field battery-field" label={modMessages.preset}
@@ -779,7 +779,7 @@ export const BatteryDrainCalculator = (): ReactElement => {
                         min="1" max="100" onChange={(value) => updateDraft("efficiency", value)}
                         onCommit={() => commitField("efficiency")} />}
                 </section>
-                <section className="se-card battery-card" aria-labelledby="battery-settings-title">
+                <section className="se-card se-panel battery-card" aria-labelledby="battery-settings-title">
                     <h2 id="battery-settings-title">{messages.batteryValues}</h2>
                     <p className="se-muted-copy battery-intro">{messages.batteryIntro}</p>
                     <div className="battery-preset-controls">
@@ -910,11 +910,12 @@ export const BatteryDrainCalculator = (): ReactElement => {
                             <FontAwesomeIcon icon={faTriangleExclamation} /> {result.values.warning}
                         </p>}
                         <div className="se-result-grid battery-results-grid">
-                            <article className={`se-card se-result-grid__primary battery-result battery-result--${
+                            <article className={`se-card se-panel se-result-grid__primary battery-result battery-result--${
                                 result.values.safety.status}`}>
                                 <h3>{messages.batterySafety}</h3>
                                 <p className="battery-safety-summary">
-                                    <strong>{format(result.values.safety.currentPerCell)} A /
+                                    <strong className="se-headline-value">
+                                        {format(result.values.safety.currentPerCell)} A /
                                         {` ${format(result.values.safety.effectiveLimit)} A`}</strong>
                                     <span>
                                         {format(result.values.safety.headroomPercent)}% {messages.currentHeadroom}
@@ -926,7 +927,7 @@ export const BatteryDrainCalculator = (): ReactElement => {
                                         ? messages.caution
                                         : messages.safe}</p>
                             </article>
-                            <article className="se-card battery-result">
+                            <article className="se-card se-panel battery-result">
                                 <h3><FontAwesomeIcon icon={faBatteryFull} /> {messages.atomizerOutput}</h3>
                                 {state.device.mode === "power-regulated"
                                     ? <dl className="se-result-list battery-result-list">
@@ -935,7 +936,7 @@ export const BatteryDrainCalculator = (): ReactElement => {
                                     </dl>
                                     : <OutputTable values={result.values.atomizer} messages={messages} />}
                             </article>
-                            <article className="se-card battery-result">
+                            <article className="se-card se-panel battery-result">
                                 <h3>{messages.pack}</h3>
                                 <dl className="se-result-list battery-result-list">
                                     <div><dt>{messages.voltageLabel}</dt>
@@ -948,10 +949,11 @@ export const BatteryDrainCalculator = (): ReactElement => {
                                         <dd>{format(result.values.pack.capacityMah, 0)} mAh</dd></div>
                                 </dl>
                             </article>
-                            <article className="se-card battery-result">
+                            <article className="se-card se-panel battery-result">
                                 <h3>{messages.continuousRuntime}</h3>
                                 <p className="battery-runtime-value">
-                                    <strong>{format(result.values.runtime.continuousMinutes, 1)} min</strong>
+                                    <strong className="se-headline-value">
+                                        {format(result.values.runtime.continuousMinutes, 1)} min</strong>
                                 </p>
                                 <p>{messages.runtimeHelp}</p>
                                 <dl className="se-result-list battery-result-list">

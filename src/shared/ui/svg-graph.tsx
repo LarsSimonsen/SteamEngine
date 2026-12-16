@@ -1,5 +1,31 @@
-import type { ReactElement, ReactNode, SVGProps } from "react";
+import { useLayoutEffect, useRef, type ReactElement, type ReactNode, type SVGProps } from "react";
 import "../styles/svg-graph.css";
+
+/* SVG text is sized in viewBox units, so it shrinks and grows with the graph. To keep labels at
+   one on-screen size, the graph publishes viewBox units per CSS pixel as --se-svg-scale, which
+   svg-graph.css multiplies the label sizes by. Clamped so that on a phone the labels still fit
+   the margins the graphs reserve for them. */
+const minimumTextScale = 0.6;
+const maximumTextScale = 1.8;
+
+const useTextScale = (viewBoxWidth: number) => {
+    const ref = useRef<SVGSVGElement>(null);
+    useLayoutEffect(() => {
+        const svg = ref.current;
+        if (svg === null || typeof ResizeObserver === "undefined") return undefined;
+        const update = (): void => {
+            const renderedWidth = svg.getBoundingClientRect().width;
+            if (renderedWidth <= 0) return;
+            const scale = Math.min(maximumTextScale, Math.max(minimumTextScale, viewBoxWidth / renderedWidth));
+            svg.style.setProperty("--se-svg-scale", scale.toFixed(3));
+        };
+        update();
+        const observer = new ResizeObserver(update);
+        observer.observe(svg);
+        return () => observer.disconnect();
+    }, [viewBoxWidth]);
+    return ref;
+};
 
 export type SvgPoint = {
     readonly x: number;
@@ -31,11 +57,14 @@ export const SvgGraph = ({
     ariaLabelledBy,
     ariaDescribedBy,
     children,
-}: SvgGraphProps): ReactElement => <svg className={classes("se-svg-graph", className)}
-    viewBox={`0 0 ${width} ${height}`} role="img" aria-label={ariaLabel}
-    aria-labelledby={ariaLabelledBy} aria-describedby={ariaDescribedBy}>
-    {children}
-</svg>;
+}: SvgGraphProps): ReactElement => {
+    const ref = useTextScale(width);
+    return <svg ref={ref} className={classes("se-svg-graph", className)}
+        viewBox={`0 0 ${width} ${height}`} role="img" aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy} aria-describedby={ariaDescribedBy}>
+        {children}
+    </svg>;
+};
 
 export const SvgGridLine = ({ className, ...props }: SVGProps<SVGLineElement>): ReactElement =>
     <line className={classes("se-svg-graph__grid", className)} {...props} />;

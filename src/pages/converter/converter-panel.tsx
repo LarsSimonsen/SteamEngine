@@ -164,7 +164,7 @@ export const ConverterPanel = ({
     const resultTitleId = `${idPrefix}-result-title`;
 
     return <div className="converter-layout">
-        <section className="se-card converter-card converter-input-panel" aria-labelledby={inputTitleId}>
+        <section className="se-card se-panel converter-card converter-input-panel" aria-labelledby={inputTitleId}>
             <h2 id={inputTitleId}>{messages.input}</h2>
             <label className="se-field converter-field"><span>{messages.value}</span>
                 {discretePoints ? <select aria-label={messages.inputValue} value={draftValue}
@@ -184,7 +184,7 @@ export const ConverterPanel = ({
                 value={settings.fromUnit} onChange={(value) => changeFromUnit(value as UnitId)}
                 options={unitOptions.map((unit) => ({ value: unit.id, label: unitLabel(unit.id, messages) }))} />
         </section>
-        <section className="se-card converter-card converter-settings-panel" aria-labelledby={settingsTitleId}>
+        <section className="se-card se-panel converter-card converter-settings-panel" aria-labelledby={settingsTitleId}>
             <h2 id={settingsTitleId}>{messages.outputSettings}</h2>
             <SelectField fieldClassName="se-field converter-field" label={messages.outputUnit}
                 ariaLabel={messages.outputUnit}
@@ -202,7 +202,7 @@ export const ConverterPanel = ({
                 }))} />
             <p className="se-muted-copy converter-help">{messages.precisionHelp}</p>
         </section>
-        <section className="se-card converter-card converter-result-panel" aria-busy={pending}
+        <section className="se-card se-panel converter-card converter-result-panel" aria-busy={pending}
             aria-labelledby={resultTitleId}>
             <ResultAnnouncement summary={pending ? undefined : result?.kind === "exact"
                 ? `${draftValue} ${displayUnit(settings.fromUnit)} = `
@@ -222,7 +222,7 @@ export const ConverterPanel = ({
             <p className="converter-equation">{draftValue} {displayUnit(settings.fromUnit)}
                 <span aria-hidden="true"> = </span></p>
             {pending && <p className="se-muted-copy converter-pending">{messages.calculating}</p>}
-            {!pending && result?.kind === "exact" && <p className="converter-result-value">
+            {!pending && result?.kind === "exact" && <p className="se-headline-value converter-result-value">
                 <strong>{result.outputValue}</strong>
                 {` ${displayUnit(settings.toUnit)}`}</p>}
             {!pending && result?.kind === "approximate" && <div className="converter-approximation">
