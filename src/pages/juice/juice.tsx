@@ -332,19 +332,19 @@ export const JuiceCalculator = (): ReactElement => {
                 <span>{messages.cannotMix}</span>
             </div>}
             <div className="juice-grid">
-                <section className="se-card se-card--soft-shadow juice-panel juice-panel--primary juice-panel--batch"
+                <section className="se-card se-card--soft-shadow se-panel juice-panel juice-panel--batch"
                     aria-labelledby="juice-batch-title">
                     <h2 id="juice-batch-title">{messages.batch}</h2>
-                    <NumericField fieldClassName="juice-field" inputWrapperClassName="juice-input-with-unit"
+                    <NumericField fieldClassName="juice-field" inputWrapperClassName="se-input-with-unit juice-input-with-unit"
                         label={messages.amount} ariaLabel={`${messages.amount} mL`} value={drafts.batchSize}
                         unit="mL" unitTag="span" min="0.01" step="0.01"
                         onChange={(value) => updateNumeric("batchSize", "batchSize", value)} />
                 </section>
 
-                <section className="se-card se-card--soft-shadow juice-panel juice-panel--warning juice-panel--base"
+                <section className="se-card se-card--soft-shadow se-panel juice-panel juice-panel--base"
                     aria-labelledby="juice-base-title">
                     <h2 id="juice-base-title">{messages.nicBase} <small>— {messages.baseLabel}</small></h2>
-                    <NumericField fieldClassName="juice-field" inputWrapperClassName="juice-input-with-unit"
+                    <NumericField fieldClassName="juice-field" inputWrapperClassName="se-input-with-unit juice-input-with-unit"
                         label={messages.nicStrength} ariaLabel={`${messages.nicStrength} mg/mL`}
                         value={drafts.baseStrength} unit="mg/mL" unitTag="span"
                         min="0" max="1000" step="any"
@@ -362,10 +362,10 @@ export const JuiceCalculator = (): ReactElement => {
                         messages={messages} />}
                 </section>
 
-                <section className="se-card se-card--soft-shadow juice-panel juice-panel--info juice-panel--target"
+                <section className="se-card se-card--soft-shadow se-panel juice-panel juice-panel--target"
                     aria-labelledby="juice-target-title">
                     <h2 id="juice-target-title">{messages.target} <small>— {messages.targetLabel}</small></h2>
-                    <NumericField fieldClassName="juice-field" inputWrapperClassName="juice-input-with-unit"
+                    <NumericField fieldClassName="juice-field" inputWrapperClassName="se-input-with-unit juice-input-with-unit"
                         label={messages.nicStrength} ariaLabel={`${messages.nicStrength} mg/mL`}
                         value={drafts.targetStrength} unit="mg/mL" unitTag="span"
                         min="0" max="100" step="any"
@@ -383,7 +383,7 @@ export const JuiceCalculator = (): ReactElement => {
                         messages={messages} />}
                 </section>
 
-                <section className="se-card se-card--soft-shadow juice-panel juice-panel--success juice-panel--flavor"
+                <section className="se-card se-card--soft-shadow se-panel juice-panel juice-panel--flavor"
                     aria-labelledby="juice-flavor-title">
                     <div className="se-split-heading se-split-heading--center juice-panel-heading">
                         <h2 id="juice-flavor-title">{messages.flavoring}</h2>
@@ -428,7 +428,7 @@ export const JuiceCalculator = (): ReactElement => {
                     </div>
                 </section>
 
-                <section className="se-card se-card--soft-shadow juice-panel juice-panel--primary juice-recipe-panel"
+                <section className="se-card se-card--soft-shadow se-panel juice-panel juice-recipe-panel"
                     aria-labelledby="juice-recipe-title">
                     <h2 id="juice-recipe-title">{messages.recipe}</h2>
                     <ResultAnnouncement summary={calculation.canMix

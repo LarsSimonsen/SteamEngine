@@ -179,6 +179,9 @@
     --se-info: #3498db;
     --se-subtle-bg: rgb(255 255 255 / 7%);
     --se-danger-text: #ffb4b4;
+    /* Status borders (battery safety and similar); the status is also given in text. */
+    --se-success: #2ecc71;
+    --se-danger: #e74c3c;
     --se-warning-text: #f8c471;
     --se-alert-warning-text: #f39c12;
     --se-brand-blue: #2f6fa8;
@@ -220,6 +223,8 @@
     --se-info: #176fa8;
     --se-subtle-bg: rgb(0 0 0 / 5%);
     --se-danger-text: #a12622;
+    --se-success: #1e8449;
+    --se-danger: #c0392b;
     --se-warning-text: #8a5200;
     --se-alert-warning-text: #8a5200;
 }

@@ -34,18 +34,8 @@
     align-items: start;
 }
 
-.tcr-panel,
-.tcr-about {
-    padding: 1.25rem;
-}
-
-.tcr-panel h2,
-.tcr-about h2 {
-    margin: 0 0 1rem;
-}
-
 .tcr-panel-heading p {
-    margin: -0.5rem 0 1rem;
+    margin: 0.25rem 0 0;
     color: var(--se-muted);
 }
 
@@ -53,7 +43,11 @@
     display: grid;
     gap: 0.4rem;
     margin-bottom: 1rem;
-    font-weight: 700;
+}
+
+.tcr-field > span:first-child {
+    font-size: 0.9375rem;
+    font-weight: 600;
 }
 
 .tcr-field input,
@@ -61,12 +55,6 @@
 .tcr-table input,
 .tcr-export textarea {
     width: 100%;
-    padding: 0.65rem;
-    border: 1px solid var(--se-control-border);
-    border-radius: 0.25rem;
-    background: var(--se-body-bg);
-    color: var(--se-text);
-    font: inherit;
 }
 
 .tcr-temperature-input {
@@ -131,14 +119,20 @@
     text-transform: uppercase;
 }
 
-.tcr-sensitivity strong {
-    color: var(--se-link);
-    font-size: 1.7rem;
-}
 
 .tcr-table {
     font-size: 0.86rem;
     white-space: nowrap;
+}
+
+/* Resistance values read as results: Plex Mono, tabular digits; the Remove button stays in Plex Sans. */
+.tcr-table td {
+    font-family: var(--se-font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+.tcr-table td button {
+    font-family: var(--se-font-sans);
 }
 
 .tcr-table th,

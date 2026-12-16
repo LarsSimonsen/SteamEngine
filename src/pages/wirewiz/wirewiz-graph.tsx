@@ -121,7 +121,7 @@ export const WireWizardGraph = ({
                     y={height - 4}
                     textAnchor="middle"
                 >
-                    {messages.temperature} ({scale === "fahrenheit" ? messages.fahrenheit : messages.celsius})
+                    {scale === "fahrenheit" ? messages.fahrenheit : messages.celsius}
                 </SvgGraphLabel>
             </SvgGraph>
             <figcaption>

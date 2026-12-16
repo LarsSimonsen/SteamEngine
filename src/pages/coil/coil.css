@@ -47,28 +47,17 @@ button[aria-expanded="true"] .coil-advanced-caret {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: start;
-    gap: 1rem;
+    gap: 1.25rem;
 }
 
 .coil-mobile-summary {
     display: none;
 }
 
-.coil-panel {
-    min-width: 0;
-    padding: 1rem;
-    border-top: 0.25rem solid var(--se-primary);
-    border-radius: 0.35rem;
-}
-
-.coil-panel h2 {
-    margin: 0 0 1rem;
-    font-size: 1.15rem;
-}
-
 .coil-panel h3 {
     margin: 1.25rem 0 0.75rem;
     font-size: 1rem;
+    font-weight: 600;
 }
 
 .coil-units {
@@ -81,8 +70,8 @@ button[aria-expanded="true"] .coil-advanced-caret {
 
 .coil-units legend {
     margin-bottom: 0.45rem;
-    color: var(--se-muted);
-    font-size: 0.9rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
 }
 
 .coil-units label {
@@ -98,46 +87,14 @@ button[aria-expanded="true"] .coil-advanced-caret {
 }
 
 .coil-field > span:first-child {
-    color: var(--se-muted);
-    font-size: 0.9rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
 }
 
 .coil-field select,
 .coil-field input {
     width: 100%;
     min-width: 0;
-    padding: 0.5rem;
-    color: var(--se-text);
-    background: var(--se-surface-raised);
-    border: 1px solid var(--se-control-border);
-    border-radius: 0.2rem;
-}
-
-.coil-field input {
-    text-align: right;
-}
-
-.coil-input {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-}
-
-.coil-input input {
-    border-radius: 0.2rem 0 0 0.2rem;
-}
-
-.coil-input em {
-    display: flex;
-    align-items: center;
-    padding: 0 0.5rem;
-    color: var(--se-muted);
-    background: var(--se-subtle-bg);
-    border: 1px solid var(--se-control-border);
-    border-left: 0;
-    border-radius: 0 0.2rem 0.2rem 0;
-    font-size: 0.85rem;
-    font-style: normal;
-    white-space: nowrap;
 }
 
 .coil-wire-diameter-fields {
@@ -202,8 +159,15 @@ button[aria-expanded="true"] .coil-advanced-caret {
 .coil-result-row dd {
     margin: 0;
     color: var(--se-text);
+    font-family: var(--se-font-mono);
     font-variant-numeric: tabular-nums;
+    font-weight: 600;
     text-align: right;
+}
+
+.coil-result-row dd small {
+    font-family: var(--se-font-sans);
+    font-weight: 400;
 }
 
 .coil-result-gauge {
@@ -243,8 +207,8 @@ button[aria-expanded="true"] .coil-advanced-caret {
 
 .coil-result-note--danger,
 .coil-error {
-    border-left-color: #e74c3c;
-    background: rgb(231 76 60 / 12%);
+    border-left-color: var(--se-danger);
+    background: color-mix(in srgb, var(--se-danger) 12%, transparent);
 }
 
 .coil-result-note--warning {
@@ -266,7 +230,7 @@ button[aria-expanded="true"] .coil-advanced-caret {
     display: flex;
     align-items: center;
     gap: 0.65rem;
-    font-size: 1.05rem;
+    font-size: 1.375rem;
 }
 
 .coil-heatflux-formula {
@@ -358,15 +322,6 @@ button[aria-expanded="true"] .coil-advanced-caret {
 
     .coil-results-panel {
         grid-column: auto;
-    }
-
-    .coil-panel {
-        padding: 0.85rem;
-    }
-
-    .coil-field select,
-    .coil-field input {
-        min-height: 44px;
     }
 
     .coil-units label {

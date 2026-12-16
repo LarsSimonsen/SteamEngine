@@ -166,12 +166,6 @@ svg.svg-inline--fa {
     margin: 1rem 0;
 }
 
-.se-field > span:first-child {
-    display: block;
-    margin-bottom: 0.35rem;
-    font-weight: 700;
-}
-
 .se-field input,
 .se-field select {
     width: 100%;
@@ -183,16 +177,42 @@ svg.svg-inline--fa {
     border-radius: var(--se-radius-sm);
 }
 
+/* An input with its unit in an attached box: [ 1.3 | mm ]. The unit element is the one
+   NumericField renders with the "-unit" id (an <em> or a <span>). */
+/* A grid, not flex: the minmax(0, 1fr) track lets the input shrink in narrow panels instead of
+   pushing the unit box out of the card. */
 .se-input-with-unit {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: stretch;
 }
 
-.se-input-with-unit em {
-    min-width: 1.5rem;
+.se-input-with-unit > input {
+    width: 100%;
+    min-width: 0;
+}
+
+.se-input-with-unit > input:not(:last-child) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+}
+
+.se-input-with-unit > [id$="-unit"] {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    min-width: 2.75rem;
+    justify-content: center;
+    padding: 0 0.6rem;
     color: var(--se-muted);
+    font-size: 0.9375rem;
     font-style: normal;
+    white-space: nowrap;
+    background: var(--se-subtle-bg);
+    border: 1px solid var(--se-control-border);
+    border-inline-start: 0;
+    border-start-end-radius: var(--se-radius-sm);
+    border-end-end-radius: var(--se-radius-sm);
 }
 
 .se-button {
@@ -297,7 +317,7 @@ svg.svg-inline--fa {
 .se-button--danger {
     color: var(--se-danger-text);
     background: transparent;
-    border-color: #a94442;
+    border-color: var(--se-danger);
 }
 
 .se-button:disabled {
@@ -327,6 +347,9 @@ svg.svg-inline--fa {
 
 .se-result-list dd {
     margin: 0;
+    font-family: var(--se-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
     text-align: right;
 }
 
@@ -366,7 +389,7 @@ svg.svg-inline--fa {
     display: grid;
     grid-template-columns: var(--se-sidebar-column, minmax(18rem, 0.9fr))
         var(--se-main-column, minmax(0, 1.4fr));
-    gap: var(--se-sidebar-gap, 2rem);
+    gap: var(--se-sidebar-gap, 1.25rem);
     align-items: start;
 }
 
@@ -378,7 +401,7 @@ svg.svg-inline--fa {
 .se-result-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+    gap: 1.25rem;
 }
 
 .se-result-grid__primary {
@@ -431,4 +454,78 @@ svg.svg-inline--fa {
 /* The tinted background drops the normal link colour below 4.5:1, so links use the stronger hover shade. */
 .se-alert--info a {
     color: var(--se-link-hover);
+}
+
+/* Calculator panels (glow-up step 3): one anatomy for every calculator panel. */
+.se-panel {
+    min-width: 0;
+    padding: 1.25rem;
+}
+
+.se-panel > :is(h2, h3),
+.se-panel > .se-split-heading :is(h2, h3) {
+    margin: 0 0 1rem;
+    font-size: var(--se-font-size-h3);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+/* In a heading row (title plus a button), the row carries the spacing. */
+.se-panel > .se-split-heading {
+    margin-bottom: 1rem;
+}
+
+.se-panel > .se-split-heading :is(h2, h3) {
+    margin: 0;
+}
+
+/* Form controls on content pages. Zero specificity (:where) so any page or component rule
+   still wins; author rules always beat the browser's defaults, which is what most pages
+   relied on before. 2.75rem is the 44px target size used in the header. */
+:where(.page-content) :where(
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]),
+    select,
+    textarea
+) {
+    min-height: 2.75rem;
+    padding: 0.5rem 0.65rem;
+    color: var(--se-text);
+    font: inherit;
+    background: var(--se-body-bg);
+    border: 1px solid var(--se-control-border);
+    border-radius: var(--se-radius-sm);
+}
+
+:where(.page-content) :where(button) {
+    font: inherit;
+}
+
+:where(.page-content) :where(input[type="number"]) {
+    font-variant-numeric: tabular-nums;
+}
+
+.se-field > span:first-child,
+.se-field-label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--se-text);
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+/* Headline result readouts: Plex Mono with tabular digits. */
+.se-headline-value {
+    margin: 0;
+    color: var(--se-text);
+    font-family: var(--se-font-mono);
+    font-size: 1.75rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+@media (max-width: 560px) {
+    .se-panel {
+        padding: 1rem;
+    }
 }

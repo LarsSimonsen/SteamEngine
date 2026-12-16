@@ -21,32 +21,16 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-template-rows: max-content minmax(0, 1fr);
     align-items: start;
-    gap: 1rem;
+    gap: 1.25rem;
 }
 
 .juice-panel {
-    min-width: 0;
     overflow: hidden;
-    border-top: 0.25rem solid var(--se-primary);
-    border-radius: 0.35rem;
-}
-
-.juice-panel--success {
-    border-top-color: var(--se-link);
-}
-
-.juice-panel--warning {
-    border-top-color: var(--se-alert-warning-text);
-}
-
-.juice-panel--info {
-    border-top-color: var(--se-info);
 }
 
 .juice-panel--batch {
     grid-column: 1;
     grid-row: 1;
-    padding-bottom: 1rem;
 }
 
 .juice-panel--flavor {
@@ -69,24 +53,10 @@
     grid-row: 1 / span 2;
 }
 
-.juice-panel h2 {
-    margin: 0;
-    padding: 0.85rem 1rem;
-    font-size: 1.15rem;
-}
-
 .juice-panel h2 small {
     color: var(--se-muted);
     font-size: 0.75em;
     font-weight: 400;
-}
-
-.juice-panel > .juice-field,
-.juice-panel > .juice-composition,
-.juice-panel > .juice-details-button,
-.juice-panel > .juice-details {
-    margin-right: 1rem;
-    margin-left: 1rem;
 }
 
 .juice-field {
@@ -97,42 +67,14 @@
 
 .juice-field > span:first-child,
 .juice-composition > span {
-    color: var(--se-muted);
-    font-size: 0.9rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
 }
 
-.juice-input-with-unit {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: stretch;
-}
-
-.juice-input-with-unit input,
 .juice-composition input,
 .juice-flavor-table input {
     width: 100%;
     min-width: 0;
-    padding: 0.5rem;
-    color: var(--se-text);
-    background: var(--se-surface-raised);
-    border: 1px solid var(--se-control-border);
-    border-radius: 0.2rem;
-}
-
-.juice-input-with-unit input {
-    border-radius: 0.2rem 0 0 0.2rem;
-    text-align: right;
-}
-
-.juice-input-with-unit > span {
-    display: flex;
-    align-items: center;
-    padding: 0 0.55rem;
-    color: var(--se-muted);
-    background: var(--se-subtle-bg);
-    border: 1px solid var(--se-control-border);
-    border-left: 0;
-    border-radius: 0 0.2rem 0.2rem 0;
 }
 
 .juice-link-button {
@@ -171,10 +113,16 @@
     text-align: left;
 }
 
+/* The flavour table runs to the panel edges, as before the shared panel padding, to keep room
+   for the flavour name. */
+.juice-panel--flavor .juice-table-scroll {
+    margin-inline: -0.75rem;
+}
+
 .juice-flavor-input-headings,
 .juice-flavor-input-group {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 5.5rem;
+    grid-template-columns: minmax(0, 1fr) 4.5rem;
 }
 
 .juice-flavor-input-group .se-input-error {
@@ -256,7 +204,14 @@
 
 .juice-negative {
     color: var(--se-danger-text);
-    background: rgb(231 76 60 / 12%);
+    background: color-mix(in srgb, var(--se-danger) 12%, transparent);
+}
+
+/* Recipe quantities read as result values: Plex Mono, tabular digits. */
+.juice-recipe-table :is(td, th):not(:first-child),
+.juice-details :is(td, th):not(:first-child) {
+    font-family: var(--se-font-mono);
+    font-variant-numeric: tabular-nums;
 }
 
 .juice-italic {
@@ -299,7 +254,7 @@
 }
 
 .juice-status {
-    padding: 0.85rem 1rem 1rem;
+    padding: 0.85rem 0 0;
     line-height: 1.5;
 }
 
@@ -323,8 +278,8 @@
     margin-bottom: 1rem;
     padding: 0.8rem 1rem;
     color: var(--se-danger-text);
-    background: rgb(231 76 60 / 14%);
-    border: 1px solid rgb(231 76 60 / 55%);
+    background: color-mix(in srgb, var(--se-danger) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--se-danger) 55%, transparent);
     border-radius: 0.35rem;
     line-height: 1.45;
 }
@@ -386,12 +341,6 @@
     .juice-icon-button,
     .juice-carrier-options label {
         min-width: 44px;
-        min-height: 44px;
-    }
-
-    .juice-input-with-unit input,
-    .juice-composition input,
-    .juice-flavor-table td > input {
         min-height: 44px;
     }
 

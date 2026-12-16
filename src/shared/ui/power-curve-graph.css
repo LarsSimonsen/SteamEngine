@@ -3,8 +3,13 @@
 }
 
 .power-curve-graph--mod-range {
-    margin-bottom: 1rem;
+    margin-bottom: 1.25rem;
     padding: 1.25rem;
+}
+
+.power-curve-graph--mod-range .power-curve-graph__header h2 {
+    font-size: var(--se-font-size-h3);
+    font-weight: 600;
 }
 
 .power-curve-graph__header {
@@ -34,10 +39,6 @@
     opacity: 0.55;
 }
 
-.power-curve-graph__axis-label {
-    font-size: 13px;
-}
-
 .power-curve-graph__usable {
     fill: var(--se-primary);
     opacity: 0.12;
@@ -63,7 +64,7 @@
 
 .power-curve-graph__hover-tooltip text {
     fill: var(--se-text);
-    font-size: 12px;
+    font-size: calc(12px * var(--se-svg-scale, 1));
 }
 
 .power-curve-graph__inspection-line {
@@ -92,7 +93,7 @@
     stroke: var(--se-surface);
     stroke-width: 4px;
     paint-order: stroke fill;
-    font-size: 12px;
+    font-size: calc(12px * var(--se-svg-scale, 1));
     font-weight: 700;
     pointer-events: none;
 }
@@ -100,10 +101,11 @@
 .power-curve-graph__legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.65rem 1rem;
+    align-items: center;
+    gap: 0.25rem 1rem;
     margin-top: 0.75rem;
     color: var(--se-muted);
-    font-size: 0.8rem;
+    font-size: 0.875rem;
 }
 
 .power-curve-graph__legend span {
@@ -112,27 +114,33 @@
     align-items: center;
 }
 
+/* Marker toggles read as legend items like the others; aria-pressed carries the state, and an
+   inactive marker is struck through (not faded, which would drop the text below 4.5:1). */
 .power-curve-graph__legend-toggle {
     display: inline-flex;
     gap: 0.35rem;
     align-items: center;
     min-height: 2.75rem;
-    padding: 0.45rem 0.65rem;
-    border: 1px solid var(--se-border);
-    border-radius: 0.35rem;
+    padding: 0 0.4rem;
     color: var(--se-muted);
-    background: var(--se-surface-raised);
+    background: transparent;
+    border: 0;
+    border-radius: var(--se-radius-sm);
     font: inherit;
     cursor: pointer;
 }
 
-.power-curve-graph__legend-toggle:hover,
-.power-curve-graph__legend-toggle:focus-visible {
+.power-curve-graph__legend-toggle:hover {
     color: var(--se-text);
+    background: var(--se-subtle-bg);
 }
 
 .power-curve-graph__legend-toggle--inactive {
-    opacity: 0.55;
+    text-decoration: line-through;
+}
+
+.power-curve-graph__legend-toggle--inactive .power-curve-graph__legend-marker {
+    opacity: 0.35;
 }
 
 .power-curve-graph__legend-line,
@@ -181,7 +189,8 @@
     grid-column: 2;
     grid-row: 1 / span 2;
     min-width: 9.5rem;
-    font-weight: 700;
+    font-family: var(--se-font-mono);
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
     text-align: right;
 }
@@ -201,6 +210,11 @@
 }
 
 @media (max-width: 560px) {
+    /* No room for axis titles at phone width; every tick label carries its unit (W, Ω). */
+    .power-curve-graph__svg .se-svg-graph__axis-label {
+        display: none;
+    }
+
     .power-curve-graph__inspector {
         grid-template-columns: 1fr;
     }

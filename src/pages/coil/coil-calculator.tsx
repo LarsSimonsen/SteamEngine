@@ -154,7 +154,7 @@ type CoilNumericFieldProps = Omit<NumericFieldProps, "label" | "fieldClassName" 
 };
 
 const Field = (props: CoilNumericFieldProps): ReactElement => <NumericField {...props}
-    fieldClassName="coil-field" inputWrapperClassName="coil-input" />;
+    fieldClassName="coil-field" inputWrapperClassName="se-input-with-unit coil-input" />;
 
 type CoilSelectFieldProps = Omit<SelectFieldProps, "fieldClassName" | "ariaLabel">;
 
@@ -537,7 +537,7 @@ export const CoilCalculator = (): ReactElement => {
                 </a>
             </aside>
             <div className="coil-layout">
-                <section className="se-card se-card--soft-shadow coil-panel coil-input-panel"
+                <section className="se-card se-card--soft-shadow se-panel coil-panel coil-input-panel"
                     aria-labelledby="coil-input-title">
                     <h2 id="coil-input-title">{messages.coilSpecifications}</h2>
                     <div className="coil-material-profile-fields">
@@ -607,7 +607,7 @@ export const CoilCalculator = (): ReactElement => {
                         step="0.1"
                         onChange={changeTargetResistance} onCommit={commitTargetResistance} />
                 </section>
-                <section className="se-card se-card--soft-shadow coil-panel coil-details-panel"
+                <section className="se-card se-card--soft-shadow se-panel coil-panel coil-details-panel"
                     aria-labelledby="coil-details-title">
                     <h2 id="coil-details-title">{messages.buildDetails}</h2>
                     <div id="coil-advanced-fields" hidden={!settings.advanced}>
@@ -626,7 +626,7 @@ export const CoilCalculator = (): ReactElement => {
                     {settings.profile === "roundmulti" && settings.strands > 4
                         && <p className="coil-warning">{messages.twistedLimit}</p>}
                 </section>
-                <section className="se-card se-card--soft-shadow coil-panel coil-results-panel"
+                <section className="se-card se-card--soft-shadow se-panel coil-panel coil-results-panel"
                     aria-labelledby="coil-results-title">
                     <h2 id="coil-results-title">{messages.results}</h2>
                     <ResultAnnouncement summary={result && resultSummary(pageLocale(), [
@@ -684,7 +684,7 @@ export const CoilCalculator = (): ReactElement => {
                                     max="500"
                                     step="10"
                                     onChange={changeHeatFlux} />
-                                <output className="coil-heatflux-output" aria-live="off">
+                                <output className="se-headline-value coil-heatflux-output" aria-live="off">
                                     <strong>{displayNumber(result.recommendPower, 1)} W</strong>
                                     <span aria-hidden="true">·</span>
                                     <strong>{displayNumber(result.recommendVoltage, 1)} V</strong>

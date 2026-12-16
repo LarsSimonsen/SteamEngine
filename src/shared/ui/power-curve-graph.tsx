@@ -77,7 +77,7 @@ type GraphHover = Readonly<{
 const chart = {
     width: 760,
     height: 380,
-    margin: { top: 24, right: 24, bottom: 52, left: 58 },
+    margin: { top: 24, right: 24, bottom: 56, left: 80 },
 } as const;
 
 const powerCurveStorageKey = "steamengine.power-curve.v1";
@@ -302,7 +302,7 @@ export const PowerCurveGraph = ({
             <SvgGraphLabel axis className="power-curve-graph__axis-label" x={chart.width / 2}
                 y={chart.height - 8} textAnchor="middle">{messages.resistance}</SvgGraphLabel>
             <SvgGraphLabel axis className="power-curve-graph__axis-label"
-                transform={`translate(14 ${chart.height / 2}) rotate(-90)`} textAnchor="middle">
+                transform={`translate(16 ${chart.height / 2}) rotate(-90)`} textAnchor="middle">
                 {messages.power}
             </SvgGraphLabel>
         </SvgGraph>

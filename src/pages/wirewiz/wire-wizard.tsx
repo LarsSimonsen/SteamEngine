@@ -812,7 +812,7 @@ export const WireWizard = (): ReactElement => {
                     ],
                 ])} />
                 <div className="wirewiz-layout">
-                    <section className="se-card wirewiz-panel wirewiz-coil-parameters">
+                    <section className="se-card se-panel wirewiz-panel wirewiz-coil-parameters">
                         <h2>{messages.coilParameters}</h2>
                         <label>
                                 <span>{messages.innerDiameter} (mm)</span>
@@ -890,7 +890,7 @@ export const WireWizard = (): ReactElement => {
                             dispatch={dispatchWireAction}
                         />
                     </section>
-                    <section className="se-card wirewiz-panel wirewiz-temperature">
+                    <section className="se-card se-panel wirewiz-panel wirewiz-temperature">
                         <header className="wirewiz-temperature__header">
                             <h2 id="wirewiz-temperature-title">{messages.temperatureControl}</h2>
                             <div className="wirewiz-temperature__controls">
