@@ -3,7 +3,6 @@
 }
 .about-page__header h1 {
     margin: 0 0 0.5rem;
-    font-size: clamp(2rem, 5vw, 3rem);
 }
 .about-page__header p:last-child {
     max-width: 60ch;

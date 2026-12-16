@@ -55,6 +55,7 @@ import {
     type MaterialSource,
 } from "../../catalogs/materials/encyclopedia";
 import "../../shared/styles/foundation.css";
+import { isNumericDisplayValue, numericValueClass } from "../../shared/ui/numeric-value";
 import { CalculatorVisibility } from "./calculator-visibility";
 import { relationForBattery, relationForMod } from "./integrated-battery-relations";
 import { MaterialTfrGraph } from "./material-tfr-graph";
@@ -349,7 +350,7 @@ const MaterialPropertyTable = ({
         <thead><tr><th>{messages.property}</th><th>{messages.value}</th><th>{messages.unit}</th></tr></thead>
         <tbody>{properties.map((property) => <tr key={`${property.label}-${property.value}`}>
             <th scope="row">{property.label}</th>
-            <td>
+            <td className={isNumericDisplayValue(property.value) ? numericValueClass : undefined}>
                 {property.href ? <a href={property.href}>{property.value}</a> : property.value}
                 {property.note && <span className="encyclopedia-property-note"> {property.note}</span>}
             </td>

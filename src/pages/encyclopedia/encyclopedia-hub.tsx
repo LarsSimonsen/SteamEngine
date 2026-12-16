@@ -352,7 +352,7 @@ export const EncyclopediaHub = (): ReactElement => {
                                 <h2 className="encyclopedia-entry-card__title">{entry.title}</h2>
                                 <span className="encyclopedia-entry-card__summary">{entry.summary}</span>
                                 <span className="encyclopedia-entry-card__link">{messages.openEntry}
-                                    <span aria-hidden="true">-&gt;</span></span>
+                                    <span aria-hidden="true"> →</span></span>
                             </a>
                             {entry.category !== "concepts" && <CalculatorVisibility label={entry.title}
                                 visible={visibilityFor(entry)} onChange={(visible) => setVisibilityFor(entry, visible)} />}

@@ -10,8 +10,9 @@
     max-width: 760px;
 }
 
+/* Same as the shared .eyebrow: muted, so it doesn't read as a link. */
 .battery-comparison__eyebrow {
-    color: var(--se-link);
+    color: var(--se-muted);
     font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -130,7 +131,7 @@
 }
 
 .battery-comparison .notice--warning {
-    border-inline-start-color: #d58512;
+    border-inline-start-color: var(--se-alert-warning-text);
 }
 
 .battery-comparison__power-curve-row td {
