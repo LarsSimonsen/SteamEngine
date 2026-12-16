@@ -26,8 +26,9 @@ it. Calculator and material or mod detail pages forward calculation requests to 
 `npm run build:cloudflare`.
 
 `npm run test:a11y:static` runs only the scans tagged `@static`, the pages that never call the calculation API. They
-block the API and fail if a page tries to reach it. The public repository checks run this command on every pull
-request; run the full `npm run test:a11y` locally before each deployment.
+block the API and fail if a page tries to reach it. CI does not run the sweep, so run this command before
+opening a pull request that changes pages, styles or translations; the full `npm run test:a11y` runs before each
+deployment.
 
 Component tests can run the same WCAG rules in jsdom with `axeViolations` from `src/shared/test-axe.ts`, as
 `src/shared/ui/accessibility.test.tsx` does for the shared header, footer, language switcher, form fields and error
