@@ -156,6 +156,9 @@
     --se-border: rgb(255 255 255 / 40%);
     --se-control-border: #8b949e;
     --se-focus: #00bc8c;
+    /* The header surfaces are --se-brand-blue in both themes; --se-focus does not
+       contrast with it (light theme ~1:1), so header controls use a white ring. */
+    --se-header-focus: #fff;
     --se-button-padding-block: 0.5rem;
     --se-button-padding-inline: 0.7rem;
     --se-button-font-weight: 600;
@@ -262,6 +265,16 @@ a:focus-visible {
 
 .skip-link:focus {
     transform: none;
+}
+
+/* axe does not test focus visibility: the global :focus-visible ring from
+   foundation.css keeps its theme focus color on header controls, which is
+   invisible on --se-brand-blue. These overrides give the brand-blue surfaces
+   a white ring (5.30:1). The calculator tool strip sits on --se-surface and
+   keeps the global ring. */
+.site-header__primary :focus-visible,
+.skip-link:focus-visible {
+    outline-color: var(--se-header-focus);
 }
 
 .site-header {
