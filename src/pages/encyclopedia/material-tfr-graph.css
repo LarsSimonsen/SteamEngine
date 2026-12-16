@@ -22,7 +22,7 @@
 }
 
 .material-tfr-graph__curve {
-    stroke: #00bc8c;
+    stroke: var(--se-link);
     stroke-width: 3;
     fill: none;
 }

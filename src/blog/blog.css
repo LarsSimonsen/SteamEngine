@@ -170,7 +170,7 @@
 
 .blog-article__body pre,
 .blog-article__body code {
-    font-family: Consolas, "Courier New", monospace;
+    font-family: var(--se-font-mono);
 }
 
 .blog-article__body pre {

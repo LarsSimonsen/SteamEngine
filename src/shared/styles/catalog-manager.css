@@ -117,7 +117,7 @@
 }
 
 .catalog-manager button.catalog-manager__visibility-toggle:focus-visible {
-    outline: 2px solid var(--se-link);
+    outline: 2px solid var(--se-focus);
     outline-offset: 0.2rem;
 }
 
@@ -299,7 +299,7 @@
 
 .catalog-manager__message {
     padding: 0.75rem;
-    background: rgb(52 152 219 / 15%);
+    background: color-mix(in srgb, var(--se-info) 15%, transparent);
     border-left: 0.25rem solid var(--se-info);
 }
 

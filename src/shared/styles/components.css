@@ -23,7 +23,7 @@
     background: var(--se-surface-raised);
     border: 1px solid var(--se-border);
     border-left: 0.25rem solid var(--se-info);
-    border-radius: 0.25rem;
+    border-radius: var(--se-radius-sm);
 }
 
 .se-calculator-legacy-note a {
@@ -42,7 +42,7 @@
     font-weight: var(--se-button-font-weight);
     background: var(--se-button-passive);
     border: 1px solid var(--se-button-passive);
-    border-radius: 0.25rem;
+    border-radius: var(--se-radius-sm);
     cursor: pointer;
     list-style: none;
 }
@@ -77,8 +77,8 @@
     padding: 0.35rem;
     background: var(--se-surface-raised);
     border: 1px solid var(--se-border);
-    border-radius: 0.25rem;
-    box-shadow: 0 0.3rem 0.8rem rgb(0 0 0 / 30%);
+    border-radius: var(--se-radius-sm);
+    box-shadow: var(--se-shadow-2);
 }
 
 .se-menu__items button {
@@ -104,7 +104,7 @@
     font-weight: var(--se-button-font-weight);
     background: var(--se-button-passive);
     border: 1px solid var(--se-border);
-    border-radius: 0.2rem;
+    border-radius: var(--se-radius-sm);
     cursor: pointer;
 }
 
@@ -153,8 +153,8 @@ svg.svg-inline--fa {
 .se-card {
     background: var(--se-surface);
     border: 1px solid var(--se-border);
-    border-radius: 0.4rem;
-    box-shadow: 0 0.15rem 0.5rem rgb(0 0 0 / 25%);
+    border-radius: var(--se-radius-md);
+    box-shadow: var(--se-shadow-1);
 }
 
 .se-card--soft-shadow {
@@ -180,7 +180,7 @@ svg.svg-inline--fa {
     font: inherit;
     background: var(--se-body-bg);
     border: 1px solid var(--se-control-border);
-    border-radius: 0.25rem;
+    border-radius: var(--se-radius-sm);
 }
 
 .se-input-with-unit {
@@ -202,7 +202,7 @@ svg.svg-inline--fa {
     font-weight: var(--se-button-font-weight);
     background: var(--se-button-passive);
     border: 1px solid var(--se-border);
-    border-radius: 0.25rem;
+    border-radius: var(--se-radius-sm);
     cursor: pointer;
 }
 
@@ -337,13 +337,13 @@ svg.svg-inline--fa {
 }
 
 .se-alert--info {
-    background: rgb(52 152 219 / 15%);
+    background: color-mix(in srgb, var(--se-info) 15%, transparent);
 }
 
 .se-alert--warning {
     color: var(--se-alert-warning-text);
-    background: rgb(243 156 18 / 12%);
-    border-left-color: #f39c12;
+    background: color-mix(in srgb, var(--se-alert-warning-text) 12%, transparent);
+    border-left-color: var(--se-alert-warning-text);
 }
 
 .se-muted-copy {

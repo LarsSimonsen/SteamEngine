@@ -70,7 +70,7 @@ html[dir="rtl"] textarea {
 .notice {
     margin-top: 1.5rem;
     padding: 1rem;
-    background: rgb(52 152 219 / 15%);
+    background: color-mix(in srgb, var(--se-info) 15%, transparent);
     border-left: 0.3rem solid var(--se-info);
 }
 
@@ -89,4 +89,16 @@ html[dir="rtl"] textarea {
         width: min(100% - 1.25rem, 1120px);
         padding: 1rem 0;
     }
+}
+
+/* Form controls keep the font's own compact line metrics. Body's 1.6 prose rhythm is
+   inherited by every control, and `font: inherit` on controls re-inherits it at class
+   specificity, which an element-level reset cannot beat; the !important is confined to
+   this reset. A control that sets its own line-height is silently overridden unless it
+   carries its own !important. */
+button,
+input,
+select,
+textarea {
+    line-height: normal !important;
 }

@@ -12,7 +12,11 @@
 .converter-swap { display: block; margin-top: 1.5rem; }
 .converter-equation { margin: 0.25rem 0 0.5rem; color: var(--se-muted); font-size: 1.15rem; }
 .converter-result-value { margin: 0; color: var(--se-link); font-size: 1.8rem; }
-.converter-approximation { padding: 1rem; background: rgb(243 156 18 / 12%); border-left: 0.3rem solid #f39c12; }
+.converter-approximation {
+    padding: 1rem;
+    background: color-mix(in srgb, var(--se-alert-warning-text) 12%, transparent);
+    border-left: 0.3rem solid var(--se-alert-warning-text);
+}
 .converter-approximation p { margin: 0.45rem 0; }
 .converter-approximation p:first-child { margin-top: 0; color: var(--se-muted); }
 
