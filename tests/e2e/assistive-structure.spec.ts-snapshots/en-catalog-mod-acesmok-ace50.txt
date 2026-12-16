@@ -1,0 +1,47 @@
+- link "Skip to main content"
+- banner
+  - link "Steam Engine home"
+  - navigation "Primary navigation"
+    - link "Catalog"
+    - link "Blog"
+    - button "Switch to light mode"
+    - link "About"
+    - 'button "Language: English"': English
+  - navigation "Calculator navigation"
+    - link "Ohm's law"
+    - link "Coil wrapping"
+    - link "Wire Wizard"
+    - link "Battery drain"
+    - link "Mod range"
+    - link "E-liquid"
+- main
+  - navigation "Breadcrumb"
+    - link "Steam Engine"
+    - link "Catalog"
+    - link "Mods"
+  - heading "AceSmok Ace 50" [level=1]
+  - button "Calculator visibility for AceSmok Ace 50": Hidden
+  - region "Overview"
+    - heading "Overview" [level=2]
+  - region "Power curve"
+    - heading "Power curve" [level=2]
+    - group "Power curve legend"
+      - button "Current/voltage crossover" [pressed]
+      - button "Upper-range midpoint" [pressed]
+    - slider "Resistance": "0.56"
+    - status: 0.56 Ω · 50 W
+  - complementary "Board/controller"
+    - region "Properties"
+      - heading "Properties" [level=2]
+      - table
+  - complementary "Advertisement"
+  - region "Supported modes and capabilities"
+    - heading "Supported modes and capabilities" [level=2]
+  - region "Research summary"
+    - heading "Research summary" [level=2]
+  - region "Sources"
+    - heading "Sources" [level=2]
+- contentinfo
+  - link "www.steam-engine.org"
+  - link "Privacy"
+  - button "Purge cache"

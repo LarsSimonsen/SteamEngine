@@ -1,0 +1,50 @@
+- link "الانتقال إلى المحتوى الرئيسي"
+- banner
+  - link "الصفحة الرئيسية لـ Steam Engine"
+  - navigation "التنقّل الرئيسي"
+    - link "الكتالوج"
+    - link "مدونة"
+    - button "التبديل إلى الوضع الفاتح"
+    - link "حول"
+    - 'button "اللغة: العربية"': العربية
+  - navigation "تنقّل الحاسبات"
+    - link "قانون أوم"
+    - link "لفّ الكويل"
+    - link "Wire Wizard"
+    - link "استهلاك البطارية"
+    - link "نطاق المود"
+    - link "السائل الإلكتروني"
+- main
+  - status
+  - heading "خطّط لبناء الكويل" [level=1]
+  - button "متقدم"
+  - button "إدارة المواد"
+  - button "محول"
+  - button "إعادة تعيين"
+  - region "مواصفات الكويل"
+    - heading "مواصفات الكويل" [level=2]
+    - combobox "مادة"
+    - combobox "شكل مقطع السلك"
+    - group "الوحدات"
+      - radio "الوحدات المترية" [checked]
+      - radio "الوحدات الإمبراطورية"
+    - spinbutton "AWG": "30"
+    - spinbutton "قطر السلك mm": "0.255"
+    - combobox "الإعداد"
+    - spinbutton "مقاومة الهدف Ω": "1.8"
+  - region "تفاصيل البناء"
+    - heading "تفاصيل البناء" [level=2]
+    - spinbutton "القطر الداخلي mm": "1.3"
+    - spinbutton "طول أطراف التوصيل mm": "5"
+  - region "النتائج"
+    - heading "النتائج" [level=2]
+    - status
+    - heading "كثافة التدفق الحراري" [level=3]
+    - spinbutton "كثافة التدفق الحراري المستهدفة mW/mm²": "200"
+    - status
+- complementary "إعلان"
+- contentinfo
+  - link "www.steam-engine.org"
+  - link "Privacy"
+  - link "اقتراح تصحيح"
+  - button "مسح ذاكرة التخزين المؤقت"

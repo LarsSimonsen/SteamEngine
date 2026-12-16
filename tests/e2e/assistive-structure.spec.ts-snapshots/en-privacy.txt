@@ -1,0 +1,40 @@
+- link "Skip to main content"
+- banner
+  - link "Steam Engine home"
+  - navigation "Primary navigation"
+    - link "Catalog"
+    - link "Blog"
+    - button "Switch to light mode"
+    - link "About"
+  - navigation "Calculator navigation"
+    - link "Ohm's law"
+    - link "Coil wrapping"
+    - link "Wire Wizard"
+    - link "Battery drain"
+    - link "Mod range"
+    - link "E-liquid"
+- main
+  - heading "Privacy" [level=1]
+  - region "In brief"
+    - heading "In brief" [level=2]
+  - region "Data stored in your browser"
+    - heading "Data stored in your browser" [level=2]
+  - region "Requests to Steam Engine services"
+    - heading "Requests to Steam Engine services" [level=2]
+  - region "Analytics"
+    - heading "Analytics" [level=2]
+  - region "Advertising and consent"
+    - heading "Advertising and consent" [level=2]
+    - button "Privacy and cookie settings"
+  - region "Retention, sharing, and international transfers"
+    - heading "Retention, sharing, and international transfers" [level=2]
+  - region "Legal bases"
+    - heading "Legal bases" [level=2]
+  - region "Your choices and rights"
+    - heading "Your choices and rights" [level=2]
+  - region "Contact"
+    - heading "Contact" [level=2]
+- contentinfo
+  - link "www.steam-engine.org"
+  - link "Privacy"
+  - button "Purge cache"

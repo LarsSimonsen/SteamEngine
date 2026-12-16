@@ -36,7 +36,7 @@ describe("TcrCalculator", () => {
             .toBeInTheDocument();
         expect(within(screen.getByRole("navigation", { name: "Primary navigation" }))
             .queryByRole("link", { name: "TCR" })).not.toBeInTheDocument();
-        const note = screen.getByText("Need a complete coil model?").closest("aside");
+        const note = screen.getByText("Need a complete coil model?").closest<HTMLElement>(".tcr-wirewiz-note");
         expect(note).not.toBeNull();
         expect(within(note!).getByRole("link", { name: "Wire Wizard" }))
             .toHaveAttribute("href", "../wirewiz");

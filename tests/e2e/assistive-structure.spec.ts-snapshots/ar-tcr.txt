@@ -1,0 +1,40 @@
+- link "الانتقال إلى المحتوى الرئيسي"
+- banner
+  - link "الصفحة الرئيسية لـ Steam Engine"
+  - navigation "التنقّل الرئيسي"
+    - link "الكتالوج"
+    - link "مدونة"
+    - button "التبديل إلى الوضع الفاتح"
+    - link "حول"
+    - 'button "اللغة: العربية"': العربية
+  - navigation "تنقّل الحاسبات"
+    - link "قانون أوم"
+    - link "لفّ الكويل"
+    - link "Wire Wizard"
+    - link "استهلاك البطارية"
+    - link "نطاق المود"
+    - link "السائل الإلكتروني"
+- main
+  - heading "معامل درجة حرارة المقاومة" [level=1]
+  - button "إدارة المواد"
+  - region "نقاط درجة الحرارة"
+    - heading "نقاط درجة الحرارة" [level=2]
+    - 'textbox "درجات حرارة مفصولة بفواصل مقياس درجة الحرارة: °F"': "-100,0,70,200,400,600,800"
+    - 'button "مقياس درجة الحرارة: °F" [pressed]': °F
+    - heading "اختر المادة" [level=2]
+    - combobox "المادة المراد إضافتها"
+    - button "أضف مادة"
+  - region "المقاومة حسب درجة الحرارة"
+    - heading "المقاومة حسب درجة الحرارة" [level=2]
+  - region "خرج DNA 200"
+    - heading "خرج DNA 200" [level=2]
+    - textbox "إخراج DNA 200 CSV"
+    - button "نزّل ملف CSV" [disabled]
+  - region "كيف يعمل الحساب"
+    - heading "كيف يعمل الحساب" [level=2]
+- complementary "إعلان"
+- contentinfo
+  - link "www.steam-engine.org"
+  - link "Privacy"
+  - link "اقتراح تصحيح"
+  - button "مسح ذاكرة التخزين المؤقت"

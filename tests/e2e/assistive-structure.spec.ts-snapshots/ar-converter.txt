@@ -1,0 +1,36 @@
+- link "الانتقال إلى المحتوى الرئيسي"
+- banner
+  - link "الصفحة الرئيسية لـ Steam Engine"
+  - navigation "التنقّل الرئيسي"
+    - link "الكتالوج"
+    - link "مدونة"
+    - button "التبديل إلى الوضع الفاتح"
+    - link "حول"
+    - 'button "اللغة: العربية"': العربية
+  - navigation "تنقّل الحاسبات"
+    - link "قانون أوم"
+    - link "لفّ الكويل"
+    - link "Wire Wizard"
+    - link "استهلاك البطارية"
+    - link "نطاق المود"
+    - link "السائل الإلكتروني"
+- main
+  - heading "المحوّل" [level=1]
+  - region "الإدخال"
+    - heading "الإدخال" [level=2]
+    - spinbutton "قيمة الإدخال": "1"
+    - combobox "وحدة الإدخال"
+  - region "إعدادات الإخراج"
+    - heading "إعدادات الإخراج" [level=2]
+    - combobox "وحدة الإخراج"
+    - combobox "الخانات العشرية"
+  - region "النتيجة"
+    - status
+    - heading "النتيجة" [level=2]
+    - button "تبديل الإدخال والإخراج"
+- complementary "إعلان"
+- contentinfo
+  - link "www.steam-engine.org"
+  - link "Privacy"
+  - link "اقتراح تصحيح"
+  - button "مسح ذاكرة التخزين المؤقت"

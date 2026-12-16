@@ -1,0 +1,54 @@
+- link "الانتقال إلى المحتوى الرئيسي"
+- banner
+  - link "الصفحة الرئيسية لـ Steam Engine"
+  - navigation "التنقّل الرئيسي"
+    - link "الكتالوج"
+    - link "مدونة"
+    - button "التبديل إلى الوضع الفاتح"
+    - link "حول"
+    - 'button "اللغة: العربية"': العربية
+  - navigation "تنقّل الحاسبات"
+    - link "قانون أوم"
+    - link "لفّ الكويل"
+    - link "Wire Wizard"
+    - link "استهلاك البطارية"
+    - link "نطاق المود"
+    - link "السائل الإلكتروني"
+- main
+  - heading "استهلاك البطارية" [level=1]
+  - region "الجهاز"
+    - heading "الجهاز" [level=2]
+    - combobox "مود منظّم مُعدّ مسبقًا"
+    - button "إدارة أجهزة المود"
+    - group "وضع التشغيل"
+      - radio "مود منظّم بالقدرة" [checked]
+      - radio "مود منظّم بالجهد"
+      - radio "تنظيم التيار"
+      - radio "مود غير منظّم"
+    - spinbutton "قدرة الخرج": "20"
+    - spinbutton "الكفاءة": "90"
+  - region "قيم البطارية"
+    - heading "قيم البطارية" [level=2]
+    - combobox "إعداد البطارية المسبق"
+    - button "إدارة البطاريات"
+    - combobox "Battery configuration"
+    - spinbutton "جهد الخلية قرب حد الفصل": "3.2"
+    - spinbutton "السعة": "3000"
+    - group "الحد الأقصى للتيار / تصنيف C"
+      - radio "الحد الأقصى للتيار" [checked]
+      - radio "تصنيف C"
+    - spinbutton "الحد الأقصى للتيار": "15"
+    - spinbutton "تصنيف C" [disabled]: "5"
+    - spinbutton "الجهد الاسمي": "3.7"
+  - region "النتائج"
+    - status
+    - heading "سلامة البطارية" [level=3]
+    - heading "قدرة خرج المبخّر" [level=3]
+    - heading "Battery pack" [level=3]
+    - heading "زمن التشغيل المتواصل" [level=3]
+- complementary "إعلان"
+- contentinfo
+  - link "www.steam-engine.org"
+  - link "Privacy"
+  - link "اقتراح تصحيح"
+  - button "مسح ذاكرة التخزين المؤقت"

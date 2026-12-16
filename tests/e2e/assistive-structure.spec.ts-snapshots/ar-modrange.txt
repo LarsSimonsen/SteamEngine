@@ -1,0 +1,47 @@
+- link "الانتقال إلى المحتوى الرئيسي"
+- banner
+  - link "الصفحة الرئيسية لـ Steam Engine"
+  - navigation "التنقّل الرئيسي"
+    - link "الكتالوج"
+    - link "مدونة"
+    - button "التبديل إلى الوضع الفاتح"
+    - link "حول"
+    - 'button "اللغة: العربية"': العربية
+  - navigation "تنقّل الحاسبات"
+    - link "قانون أوم"
+    - link "لفّ الكويل"
+    - link "Wire Wizard"
+    - link "استهلاك البطارية"
+    - link "نطاق المود"
+    - link "السائل الإلكتروني"
+- main
+  - heading "نطاق المود" [level=1]
+  - region "الإعدادات المسبقة"
+    - heading "الإعدادات المسبقة" [level=2]
+    - combobox "مود منظّم مُعدّ مسبقًا"
+    - button "إدارة أجهزة المود"
+  - region "مواصفات المود"
+    - heading "مواصفات المود" [level=2]
+    - spinbutton "القدرة القصوى": "15"
+    - spinbutton "الجهد الأقصى": "6"
+    - spinbutton "الحد الأقصى للتيار": "3.5"
+    - spinbutton "الحد الأدنى من المقاومة (اختياري)": "1.2"
+    - spinbutton "أقصى مقاومة (اختياري)"
+  - region "النتائج"
+    - status
+    - region "منحنى القدرة"
+      - heading "منحنى القدرة" [level=2]
+      - group "مفتاح منحنى القدرة"
+        - button "الوسيط" [pressed]
+        - button "النطاق المثالي" [pressed]
+      - slider "المقاومة": "2.06"
+      - status: 2.06 Ω · 15 W
+    - heading "المقاومة المثلى" [level=2]
+    - heading "حد التيار" [level=3]
+    - heading "حد الجهد" [level=3]
+- complementary "إعلان"
+- contentinfo
+  - link "www.steam-engine.org"
+  - link "Privacy"
+  - link "اقتراح تصحيح"
+  - button "مسح ذاكرة التخزين المؤقت"
