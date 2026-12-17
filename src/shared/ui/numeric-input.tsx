@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useId, useRef, useState,
     type InputHTMLAttributes, type ReactElement } from "react";
+import { createPortal } from "react-dom";
 import { messagesFor } from "../../i18n/messages";
 import { pageLocale } from "../../i18n/page-locale";
 import { formatDisplayNumber, parseNumericInput } from "../domain/numeric";
@@ -102,11 +103,11 @@ export const NumericInput = ({
         }} />;
     if (!showMessage) return input;
     // The text reaches screen readers as the input's description. Hiding this copy keeps it out of the accessible
-    // name when the input sits inside its <label>.
+    // name when the input sits inside its <label>; the alert, outside any label, announces it when it appears.
+    const message = numericInputErrorMessage({ min: props.min, max: props.max, integer });
     return <>
         {input}
-        <small className="se-input-error" id={errorId} aria-hidden="true">
-            {numericInputErrorMessage({ min: props.min, max: props.max, integer })}
-        </small>
+        <small className="se-input-error" id={errorId} aria-hidden="true">{message}</small>
+        {createPortal(<p className="sr-only" role="alert">{message}</p>, document.body)}
     </>;
 };

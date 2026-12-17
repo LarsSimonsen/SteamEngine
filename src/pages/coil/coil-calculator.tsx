@@ -153,7 +153,15 @@ type CoilNumericFieldProps = Omit<NumericFieldProps, "label" | "fieldClassName" 
     readonly label: string;
 };
 
-const Field = (props: CoilNumericFieldProps): ReactElement => <NumericField {...props}
+const aboveMaximum = (raw: string, max: string | number | undefined): boolean =>
+    max !== undefined && parseInput(raw) > Number(max);
+
+/**
+ * A value above the field's maximum shows the field's error and leaves the results on the last valid value. The
+ * change handlers deal with values that are too small themselves.
+ */
+const Field = ({ onChange, ...props }: CoilNumericFieldProps): ReactElement => <NumericField {...props}
+    onChange={(raw) => { if (!aboveMaximum(raw, props.max)) onChange(raw); }}
     fieldClassName="coil-field" inputWrapperClassName="se-input-with-unit" />;
 
 type CoilSelectFieldProps = Omit<SelectFieldProps, "fieldClassName" | "ariaLabel">;

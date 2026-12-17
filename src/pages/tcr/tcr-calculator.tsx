@@ -101,6 +101,8 @@ export const TcrCalculator = (): ReactElement => {
         )),
     );
     const [validation, setValidation] = useState("");
+    const [temperatureError, setTemperatureError] = useState(false);
+    const temperaturesInvalid = temperatureError && validation !== "";
     const [notice, setNotice] = useState("");
     const [calculation, setCalculation] = useState<TcrCalculation>({ kind: "empty" });
     const debouncedCalculation = useMemo(() => createDebouncedRequest<TcrCalculation>(200), []);
@@ -145,6 +147,7 @@ export const TcrCalculator = (): ReactElement => {
 
     const commitTemperaturePoints = () => {
         const parsed = parseTemperaturePoints(temperatureDraft, settings.scale);
+        setTemperatureError(parsed.kind === "invalid");
         if (parsed.kind === "invalid") {
             setValidation(parsed.message);
             return;
@@ -241,7 +244,7 @@ export const TcrCalculator = (): ReactElement => {
                 {messages.needModelText}
             </p>
 
-            {validation && <p className="se-alert se-alert--warning tcr-validation"
+            {validation && <p className="se-alert se-alert--warning tcr-validation" id="tcr-validation"
                 role="alert">{validation}</p>}
             {notice && <p className="se-alert se-alert--info tcr-notice" role="status">{notice}</p>}
 
@@ -258,6 +261,8 @@ export const TcrCalculator = (): ReactElement => {
                         <span>{messages.temperatureList}</span>
                         <span className="tcr-temperature-input">
                             <input id="tcr-temperature-points" value={temperatureDraft}
+                                aria-invalid={temperaturesInvalid || undefined}
+                                aria-describedby={temperaturesInvalid ? "tcr-validation" : undefined}
                                 onChange={(event) => setTemperatureDraft(event.target.value)}
                                 onBlur={commitTemperaturePoints}
                                 onKeyDown={(event) => {

@@ -92,6 +92,49 @@ family in English, plus the eight calculators in `/ar`. English-only pages run i
 
 Tests that don't call the API get the `@static` tag, as in the axe sweep (see decision 1 on CI).
 
+### Phase 2 as built (2026-12-17)
+
+- Three specs, 161 tests, about 50 seconds together; `npm run test:a11y` runs them with the rest (633 tests).
+  None is tagged `@static`: none of it runs in CI, so the tag would mean nothing here.
+- **Announcements** (`assistive-announcements.spec.ts`, 48 tests: the calculators in English, `/ar` and `/nb`).
+  A MutationObserver records every live region's text as it changes, nested regions separately, alerts added
+  with text included. On load: nothing for two seconds after the network settles. After typing a valid value one
+  key at a time: nothing while typing, then exactly one result summary, at least 900 ms after the last key. TCR
+  has no summary (its results are a table), so it only must not announce more than once. After an invalid value
+  and Tab: the field is `aria-invalid` and described by visible text, that text is announced once, and no result
+  summary is announced. A note that the results keep the last valid value may follow the error.
+- **Zoom, reflow and text spacing** (`assistive-zoom.spec.ts`, 87 tests: every family in English and the
+  calculators in `/ar`, at 320 px and 640 px wide and with the WCAG 1.4.12 overrides at 1280 px). Fails when the
+  page scrolls sideways, when visible content runs off the screen, is cut off by a clipping ancestor or spills
+  out of its own box (a word too long for it). Content inside a container that scrolls on its own is allowed;
+  visually hidden text and the content of a closed `<details>` (which Chrome lays out) are skipped.
+- **Contrast themes** (`assistive-forced-colors.spec.ts`, 26 tests: the calculators, the catalog hub, a material
+  entry and the three comparisons with two entries chosen, in a dark and a light theme). Compares what forced
+  colours leave of an element's look (colour, the background actually seen, weight, decoration, borders,
+  outline): a pressed toggle against an unpressed one in its group, the current calculator tab against another,
+  a differing comparison row's header against a matching one. Graph curves need 3:1 against the background and
+  must differ from each other within a graph. Every Tab stop up to the footer needs an outline, since forced
+  colours drop box shadows. Axe runs in the same mode.
+- **Fixed, found by these checks:**
+  - Mod range made its whole results panel a live region, so it was read out on load and with every change,
+    and its "Calculating…" note was a status announced on every key press.
+  - Number inputs that show their own error text (Wire Wizard and others using `NumericInput` directly) never
+    announced it; the error now also goes to an alert outside the field's label.
+  - Coil wrapping calculated with values above a field's maximum, so an invalid wire diameter announced a
+    result for it; values above the maximum now leave the results on the last valid value.
+  - The Converter's and TCR's error messages were not tied to their fields.
+  - The result summary did not restart its wait when typing went on without the results changing.
+  - Long source domains overflowed catalog entries at 320 px; a long Coil result label was squeezed under
+    its value with text spacing; the E-liquid "Percentage" heading spilled out of its column.
+  - In contrast themes, selected toggle buttons (Wire Wizard views and units, catalog filters) looked like the
+    others, and comparison differences lost their marker bar (a box shadow).
+- **Proven on deliberately broken pages:** the fixes above failed the checks before they were made. Injected
+  faults that failed as expected: a clipping field, a heading pushed off screen, a label cut off inside its box,
+  focus shown only by a box shadow, a faint graph curve, and the current calculator tab unmarked. No graph draws
+  two curves at once today, so the "curves look the same" rule has not met a real case.
+- **Not fixed, outside these checks:** Mod range shows a calculation error as an alert as soon as the result
+  for a value arrives, also for a value the user is still typing; TCR's error messages are English only.
+
 ## Phase 3: NVDA speech trial (optional)
 
 [Guidepup](https://github.com/guidepup/guidepup) drives NVDA on Windows from Playwright (`@guidepup/playwright`

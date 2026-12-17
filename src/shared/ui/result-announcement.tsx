@@ -20,9 +20,23 @@ export const ResultAnnouncement = ({
 }): ReactElement => {
     const [announcement, setAnnouncement] = useState("");
     const userChangedInput = useRef(false);
+    const pending = useRef<{ timer: number; summary: string } | undefined>(undefined);
+    const schedule = (text: string, wait: number): void => {
+        if (pending.current) window.clearTimeout(pending.current.timer);
+        pending.current = {
+            summary: text,
+            timer: window.setTimeout(() => {
+                pending.current = undefined;
+                userChangedInput.current = false;
+                setAnnouncement(text);
+            }, wait),
+        };
+    };
     useEffect(() => {
         const markUserInput = (): void => {
             userChangedInput.current = true;
+            // A results update from an earlier key press waits until typing stops too.
+            if (pending.current) schedule(pending.current.summary, delay);
         };
         document.addEventListener("input", markUserInput, true);
         document.addEventListener("change", markUserInput, true);
@@ -30,14 +44,14 @@ export const ResultAnnouncement = ({
             document.removeEventListener("input", markUserInput, true);
             document.removeEventListener("change", markUserInput, true);
         };
-    }, []);
+    }, [delay]);
     useEffect(() => {
         if (summary === undefined || !userChangedInput.current) return;
-        const timer = window.setTimeout(() => {
-            userChangedInput.current = false;
-            setAnnouncement(summary);
-        }, delay);
-        return () => window.clearTimeout(timer);
+        schedule(summary, delay);
+        return () => {
+            if (pending.current) window.clearTimeout(pending.current.timer);
+            pending.current = undefined;
+        };
     }, [summary, delay]);
-    return <p className="sr-only" role="status">{announcement}</p>;
+    return <p className="sr-only" role="status" data-result-summary="">{announcement}</p>;
 };

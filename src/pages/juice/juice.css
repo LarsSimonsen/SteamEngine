@@ -138,6 +138,9 @@
 
 .juice-flavor-input-headings span:last-child {
     text-align: right;
+    /* The column fits the input; a longer heading, or one with wider text spacing, hyphenates instead. */
+    hyphens: auto;
+    overflow-wrap: break-word;
 }
 
 .juice-flavor-input-group input:first-child {
