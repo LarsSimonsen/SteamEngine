@@ -92,6 +92,9 @@ export const ConverterPanel = ({
     const [result, setResult] = useState<ConversionResult | undefined>(undefined);
     const [pending, setPending] = useState(true);
     const debouncedCalculation = useMemo(() => createDebouncedRequest<ConversionResult>(200), []);
+    // The calculation uses the draft value, so committing the same value to the settings must not calculate (and
+    // announce) it again.
+    const conversionKey = JSON.stringify({ ...settings, fromValue: undefined });
     useEffect(() => {
         const generation = ++requestGeneration.current;
         setPending(true);
@@ -109,7 +112,8 @@ export const ConverterPanel = ({
             if (requestGeneration.current === generation) requestGeneration.current += 1;
             debouncedCalculation.cancel();
         };
-    }, [debouncedCalculation, draftValue, settings]);
+        // settings is read through conversionKey, which leaves out the committed value.
+    }, [debouncedCalculation, draftValue, conversionKey]);
 
     useEffect(() => {
         if (persistenceKey === undefined) return;

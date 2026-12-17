@@ -193,6 +193,19 @@ describe("CoilCalculator thermal results", () => {
         expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
     });
 
+    it("applies a length field's maximum in inches too", () => {
+        render(<CoilCalculator />);
+        fireEvent.click(screen.getByRole("radio", { name: "Imperial units" }));
+        const diameter = screen.getByRole("spinbutton", { name: /Wire diameter/ });
+        fireEvent.focus(diameter);
+        fireEvent.change(diameter, { target: { value: "1" } });
+        fireEvent.blur(diameter);
+
+        // 1 in is 25.4 mm, far above the 5 mm maximum.
+        expect(diameter).toHaveAttribute("aria-invalid", "true");
+        expect(diameter).toHaveAccessibleDescription("Enter a number from 0.001 to 0.197.");
+    });
+
     it("preserves an invalid inner diameter for correction", async () => {
         render(<CoilCalculator />);
         const innerDiameter = screen.getByRole("spinbutton", { name: /Inner diameter/ });

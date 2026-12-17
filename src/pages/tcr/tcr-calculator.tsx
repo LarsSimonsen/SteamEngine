@@ -103,6 +103,11 @@ export const TcrCalculator = (): ReactElement => {
     const [validation, setValidation] = useState("");
     const [temperatureError, setTemperatureError] = useState(false);
     const temperaturesInvalid = temperatureError && validation !== "";
+    /** Shows a validation message; only one about the temperature list marks that field invalid. */
+    const showValidation = (message: string, temperatures = false): void => {
+        setValidation(message);
+        setTemperatureError(temperatures);
+    };
     const [notice, setNotice] = useState("");
     const [calculation, setCalculation] = useState<TcrCalculation>({ kind: "empty" });
     const debouncedCalculation = useMemo(() => createDebouncedRequest<TcrCalculation>(200), []);
@@ -142,17 +147,16 @@ export const TcrCalculator = (): ReactElement => {
         const scale: TemperatureScale = settings.scale === "fahrenheit" ? "celsius" : "fahrenheit";
         setSettings((current) => ({ ...current, scale }));
         setTemperatureDraft(formatTemperaturePoints(settings.temperaturesCelsius, scale));
-        setValidation("");
+        showValidation("");
     };
 
     const commitTemperaturePoints = () => {
         const parsed = parseTemperaturePoints(temperatureDraft, settings.scale);
-        setTemperatureError(parsed.kind === "invalid");
         if (parsed.kind === "invalid") {
-            setValidation(parsed.message);
+            showValidation(parsed.message, true);
             return;
         }
-        setValidation("");
+        showValidation("");
         if (sameTemperatures(parsed.temperaturesCelsius, settings.temperaturesCelsius)) return;
         const clearedMaterials = settings.selectedMaterials.length > 0;
         setSettings((current) => ({
@@ -169,7 +173,7 @@ export const TcrCalculator = (): ReactElement => {
             materialToAdd,
             materialSnapshot.allMaterials,
         ));
-        setValidation("");
+        showValidation("");
         setNotice("");
     };
 
@@ -186,11 +190,11 @@ export const TcrCalculator = (): ReactElement => {
                 ...current,
                 [selectedMaterialId]: String(selected?.resistance ?? 1),
             }));
-            setValidation("Every base resistance must be greater than zero.");
+            showValidation("Every base resistance must be greater than zero.");
             return;
         }
         setSettings((current) => updateSelectedResistance(current, selectedMaterialId, resistance));
-        setValidation("");
+        showValidation("");
     };
 
     const reset = () => {
@@ -199,7 +203,7 @@ export const TcrCalculator = (): ReactElement => {
         persistence.clear();
         setSettings(defaults);
         setTemperatureDraft(formatTemperaturePoints(defaults.temperaturesCelsius, defaults.scale));
-        setValidation("");
+        showValidation("");
         setNotice("TCR settings were reset.");
     };
 

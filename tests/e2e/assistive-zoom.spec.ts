@@ -109,6 +109,14 @@ const layoutProblems = (page: Page): Promise<string[]> => page.evaluate(() => {
                 ? `${describe(element)} is cut off inside itself`
                 : `${describe(element)} runs out of its box (${element.scrollWidth} px in ${element.clientWidth} px)`);
         }
+        // Wrapped text, for example with wider text spacing, cut off at the bottom of a box that clips. A line
+        // clamp (catalog card summaries) cuts text short on purpose, with an ellipsis, and is left out.
+        if (hasOwnText(element) && clips(own.overflowY) && element.clientHeight > 0
+            && own.getPropertyValue("-webkit-line-clamp") === "none"
+            && element.scrollHeight > element.clientHeight + 1) {
+            problems.push(`${describe(element)} is cut off at the bottom (${element.scrollHeight} px in `
+                + `${element.clientHeight} px)`);
+        }
     }
     return [...new Set(problems)].slice(0, 15);
 });

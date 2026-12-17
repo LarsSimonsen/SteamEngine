@@ -93,6 +93,23 @@ describe("numeric input errors", () => {
         expect(input).not.toHaveAccessibleDescription();
     });
 
+    it("drops the error when the page puts a valid value back, but not an invalid one", () => {
+        const field = (value: string) => <label><span>Inner diameter</span>
+            <NumericInput value={value} min={0.01} max="10" onChange={() => undefined} /></label>;
+        const view = render(field("2"));
+        const input = screen.getByRole("spinbutton");
+        fireEvent.focus(input);
+        fireEvent.change(input, { target: { value: "20" } });
+        fireEvent.blur(input);
+        view.rerender(field("20"));
+        expect(input).toHaveAttribute("aria-invalid", "true");
+
+        view.rerender(field("5"));
+        expect(input).toHaveValue(5);
+        expect(input).not.toHaveAttribute("aria-invalid");
+        expect(input).not.toHaveAccessibleDescription();
+    });
+
     it("asks for a whole number in the page language", () => {
         document.body.innerHTML = '<div id="root" data-locale="de"></div>';
         const { unmount } = render(<NumericInput aria-label="Stränge" value={2} min={1} integer validChangesOnly

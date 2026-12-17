@@ -156,12 +156,17 @@ type CoilNumericFieldProps = Omit<NumericFieldProps, "label" | "fieldClassName" 
 const aboveMaximum = (raw: string, max: string | number | undefined): boolean =>
     max !== undefined && parseInput(raw) > Number(max);
 
+/** Length maxima are given in millimetres; in inches the field accepts the same length. */
+const maximumIn = (max: string | number | undefined, unit: string | undefined): string | number | undefined =>
+    max === undefined || unit !== unitLabel(false) ? max : String(Number((Number(max) / 25.4).toPrecision(3)));
+
 /**
  * A value above the field's maximum shows the field's error and leaves the results on the last valid value. The
  * change handlers deal with values that are too small themselves.
  */
-const Field = ({ onChange, ...props }: CoilNumericFieldProps): ReactElement => <NumericField {...props}
-    onChange={(raw) => { if (!aboveMaximum(raw, props.max)) onChange(raw); }}
+const Field = ({ onChange, max, ...props }: CoilNumericFieldProps): ReactElement => <NumericField {...props}
+    max={maximumIn(max, props.unit)}
+    onChange={(raw) => { if (!aboveMaximum(raw, maximumIn(max, props.unit))) onChange(raw); }}
     fieldClassName="coil-field" inputWrapperClassName="se-input-with-unit" />;
 
 type CoilSelectFieldProps = Omit<SelectFieldProps, "fieldClassName" | "ariaLabel">;

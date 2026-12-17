@@ -60,10 +60,18 @@ const forcedColourProblems = (page: Page): Promise<string[]> => page.evaluate((l
     };
 
     // A pressed toggle button against an unpressed one in the same group.
-    for (const pressed of document.querySelectorAll("[aria-pressed=true]")) {
+    // Switches name their state in their label ("Shown"/"Hidden") and legend toggles strike an inactive item
+    // through, so they are left out, as in the shared forced-colours rule for pressed buttons.
+    const ownState = ".encyclopedia-visibility-toggle, .catalog-manager__visibility-toggle, "
+        + ".power-curve-graph__legend-toggle";
+    for (const pressed of document.querySelectorAll(`[aria-pressed=true]:not(${ownState})`)) {
         if (!visible(pressed)) continue;
-        const group = pressed.parentElement?.closest("[role=group], fieldset, div, ul, nav") ?? pressed.parentElement;
-        const other = [...(group?.querySelectorAll("[aria-pressed=false]") ?? [])].find(visible);
+        // The nearest unpressed button: a sibling first, then one in the next enclosing container or two.
+        let other: Element | undefined;
+        for (let group = pressed.parentElement, depth = 0; group && depth < 3 && !other;
+            group = group.parentElement, depth++) {
+            other = [...group.querySelectorAll(`[aria-pressed=false]:not(${ownState})`)].find(visible);
+        }
         if (other && look(pressed) === look(other)) {
             problems.push(`pressed "${name(pressed)}" looks the same as unpressed "${name(other)}"`);
         }
@@ -79,6 +87,7 @@ const forcedColourProblems = (page: Page): Promise<string[]> => page.evaluate((l
     // A comparison row marked as different against one that is not, by the row or by its first cell.
     const different = document.querySelector("tbody tr.is-different:has(> th)");
     const same = different?.closest("table")?.querySelector("tbody tr:not(.is-different):has(> th)");
+    if (different && !same) problems.push("a comparison shows only differing rows, so none can be compared");
     if (different && same && look(different) === look(same)
         && look(different.children[0]) === look(same.children[0])) {
         problems.push(`a comparison difference ("${name(different.children[0])}") is not marked`);

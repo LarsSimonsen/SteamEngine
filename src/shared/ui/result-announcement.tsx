@@ -19,24 +19,27 @@ export const ResultAnnouncement = ({
     readonly delay?: number;
 }): ReactElement => {
     const [announcement, setAnnouncement] = useState("");
-    const userChangedInput = useRef(false);
-    const pending = useRef<{ timer: number; summary: string } | undefined>(undefined);
-    const schedule = (text: string, wait: number): void => {
+    // Input events are counted; a summary is announced for input that no announcement has answered yet.
+    const inputs = useRef(0);
+    const answered = useRef(0);
+    const pending = useRef<{ timer: number; summary: string; input: number } | undefined>(undefined);
+    const schedule = (text: string, input: number, wait: number): void => {
         if (pending.current) window.clearTimeout(pending.current.timer);
         pending.current = {
             summary: text,
+            input,
             timer: window.setTimeout(() => {
                 pending.current = undefined;
-                userChangedInput.current = false;
+                answered.current = input;
                 setAnnouncement(text);
             }, wait),
         };
     };
     useEffect(() => {
         const markUserInput = (): void => {
-            userChangedInput.current = true;
+            inputs.current += 1;
             // A results update from an earlier key press waits until typing stops too.
-            if (pending.current) schedule(pending.current.summary, delay);
+            if (pending.current) schedule(pending.current.summary, pending.current.input, delay);
         };
         document.addEventListener("input", markUserInput, true);
         document.addEventListener("change", markUserInput, true);
@@ -46,8 +49,8 @@ export const ResultAnnouncement = ({
         };
     }, [delay]);
     useEffect(() => {
-        if (summary === undefined || !userChangedInput.current) return;
-        schedule(summary, delay);
+        if (summary === undefined || inputs.current === answered.current) return;
+        schedule(summary, inputs.current, delay);
         return () => {
             if (pending.current) window.clearTimeout(pending.current.timer);
             pending.current = undefined;

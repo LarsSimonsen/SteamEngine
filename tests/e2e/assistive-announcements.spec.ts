@@ -18,9 +18,9 @@ type Edit = {
 };
 
 const edits: Record<(typeof calculatorRoutes)[number], Edit> = {
-    "/ohm": { field: 0, value: "5", invalid: "-1" },
+    "/ohm": { field: 0, value: "4.7", invalid: "-1" },
     "/coil": { field: 1, value: "0.3", invalid: "9" },
-    "/wirewiz": { field: 0, value: "3", invalid: "-1" },
+    "/wirewiz": { field: 0, value: "2.5", invalid: "-1" },
     "/batt": { field: 0, value: "40", invalid: "0" },
     "/modrange": { field: 0, value: "10", invalid: "0" },
     "/juice": { field: 0, value: "30", invalid: "-1" },
@@ -132,7 +132,13 @@ for (const locale of behaviourLocales) {
                 .toEqual([]);
 
             const lastKey = await typeInto(page, edit.field, edit.value);
-            await page.waitForTimeout(3000);
+            if (summarised.has(family)) {
+                // The summary waits for the result from the live API, then for typing to have stopped.
+                await expect.poll(async () => (await announcements(page)).some(({ summary }) => summary),
+                    { message: `${route} announced no result summary`, timeout: 10_000 }).toBe(true);
+            }
+            // Long enough for a second announcement to show up.
+            await page.waitForTimeout(2000);
             const heard = await announcements(page);
             expect(describeAll(heard.filter(({ at }) => at < lastKey)), `${route} announces while typing`)
                 .toEqual([]);
@@ -141,34 +147,39 @@ for (const locale of behaviourLocales) {
                 return;
             }
             expect(describeAll(heard), `${route} must announce one result summary`).toHaveLength(1);
+            expect(heard[0].summary, `${route} announced something other than the result summary`).toBe(true);
             expect(heard[0].at - lastKey, `${route} announced before typing had stopped: ${describeAll(heard)}`)
                 .toBeGreaterThanOrEqual(settleDelay);
         });
 
-        test(`${route} ties an invalid value's error to its field and announces it once`, async ({ page },
-            testInfo) => {
-            await openCalculator(page, testInfo, route);
-            await page.waitForLoadState("networkidle");
-            await recordAnnouncements(page);
-            await typeInto(page, edit.field, edit.invalid);
-            await page.keyboard.press("Tab");
-            await page.waitForTimeout(2500);
-            const field = editField(page, edit.field);
-            const state = await field.evaluate((input) => {
-                const ids = (input.getAttribute("aria-describedby") ?? "").split(/\s+/).filter(Boolean);
-                const description = ids.map((id) => document.getElementById(id))
-                    .filter((element): element is HTMLElement => element !== null && element.offsetParent !== null)
-                    .map((element) => element.textContent?.trim() ?? "").join(" ");
-                return { invalid: input.getAttribute("aria-invalid") === "true", description };
+        for (const pause of [false, true]) {
+            test(`${route} ties an invalid value's error to its field and announces it once`
+                + `${pause ? ", after a pause" : ""}`, async ({ page }, testInfo) => {
+                await openCalculator(page, testInfo, route);
+                await page.waitForLoadState("networkidle");
+                await recordAnnouncements(page);
+                await typeInto(page, edit.field, edit.invalid);
+                // Pausing lets the page calculate and commit the value while the field still has focus.
+                if (pause) await page.waitForTimeout(2000);
+                await page.keyboard.press("Tab");
+                await page.waitForTimeout(2500);
+                const field = editField(page, edit.field);
+                const state = await field.evaluate((input) => {
+                    const ids = (input.getAttribute("aria-describedby") ?? "").split(/\s+/).filter(Boolean);
+                    const description = ids.map((id) => document.getElementById(id))
+                        .filter((element): element is HTMLElement => element !== null && element.offsetParent !== null)
+                        .map((element) => element.textContent?.trim() ?? "").join(" ");
+                    return { invalid: input.getAttribute("aria-invalid") === "true", description };
+                });
+                const heard = await announcements(page);
+                expect(state, `${route}: the error is not tied to the field (announced: ${describeAll(heard)})`)
+                    .toEqual({ invalid: true, description: expect.stringMatching(/\S/) });
+                // A note that the results keep the last valid value may follow; a result summary must not.
+                expect(describeAll(heard.filter(({ text }) => text.includes(state.description))),
+                    `${route} must announce the error once`).toHaveLength(1);
+                expect(describeAll(heard.filter(({ summary }) => summary)),
+                    `${route} announces results for an invalid value`).toEqual([]);
             });
-            const heard = await announcements(page);
-            expect(state, `${route}: the error is not tied to the field (announced: ${describeAll(heard)})`)
-                .toEqual({ invalid: true, description: expect.stringMatching(/\S/) });
-            // A note that the results keep the last valid value may follow; a result summary must not.
-            expect(describeAll(heard.filter(({ text }) => text.includes(state.description))),
-                `${route} must announce the error once`).toHaveLength(1);
-            expect(describeAll(heard.filter(({ summary }) => summary)),
-                `${route} announces results for an invalid value`).toEqual([]);
-        });
+        }
     }
 }

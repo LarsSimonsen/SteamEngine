@@ -25,6 +25,7 @@ export const useNumericDraft = (value: string | number, resetKey?: unknown) => {
             setDraft(raw);
         },
         finish: () => { editing.current = false; },
+        editing: () => editing.current,
     };
 };
 
@@ -72,6 +73,18 @@ export const NumericInput = ({
     const required = props.required ?? validChangesOnly;
     useEffect(() => { setInvalid(false); }, [resetKey, scopeReset]);
     useEffect(() => { onInvalidChange?.(invalid); }, [invalid, onInvalidChange]);
+    // The page may replace the value after an error, for example with the last valid one; an error about the
+    // replaced value would then describe a value that is no longer there.
+    useEffect(() => {
+        if (draft.editing()) return;
+        const number = parseNumericInput(String(value));
+        if (number === undefined || integer && !Number.isInteger(number)) return;
+        if (hasLimit(props.min) && number < Number(props.min) || hasLimit(props.max) && number > Number(props.max)) {
+            return;
+        }
+        setInvalid(false);
+        // Only a new value from the page clears the error; the limits and draft are read as they are then.
+    }, [value]);
     const showMessage = showErrorMessage && invalid && ariaInvalid === undefined;
     const describedBy = [ariaDescribedBy, showMessage ? errorId : undefined].filter(Boolean).join(" ") || undefined;
     const valid = (input: HTMLInputElement): boolean => {
