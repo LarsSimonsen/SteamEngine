@@ -132,6 +132,13 @@
     grid-template-columns: minmax(0, 1fr) 4.75rem;
 }
 
+/* The heading grows to fit its text, so "Percentage" is not split; it borrows width from the
+   flavour heading and stays right-aligned over the input, whose column keeps its fixed width. */
+.juice-flavor-input-headings {
+    grid-template-columns: minmax(0, 1fr) minmax(4.75rem, max-content);
+    column-gap: 0.5rem;
+}
+
 .juice-flavor-input-group .se-input-error {
     grid-column: 1 / -1;
 }
