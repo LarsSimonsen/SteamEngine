@@ -8272,26 +8272,6 @@
             },
             "confidence": "medium"
         },
-        "messages.calculatorHeader.oldVersionLinkLabel": {
-            "sourceSignature": "499b1c72a14859d0046274837728ec00adb1183eff90173dac7e79c62da1cc42",
-            "translationSignature": "7add40310200d494a5130a3a9f15b1946b26a426824378a9826d78e53bdfd3a7",
-            "state": "machine",
-            "provenance": {
-                "kind": "machine",
-                "method": "Google Translate machine draft with Vietnamese vaping terminology research"
-            },
-            "confidence": "low"
-        },
-        "messages.calculatorHeader.oldVersionNote": {
-            "sourceSignature": "760255faad00da6b2eee6307202a56eb2865bb82f4ac15fd17f37736e563a116",
-            "translationSignature": "261222c7385b0ec2465d47c1a440345a96ad0d03a43917ba828167b6b711a67c",
-            "state": "machine",
-            "provenance": {
-                "kind": "machine",
-                "method": "Google Translate machine draft with Vietnamese vaping terminology research"
-            },
-            "confidence": "low"
-        },
         "messages.calculatorVisibility.ariaLabel": {
             "sourceSignature": "2d085ba18b556fa91e88414574534fe30ca3f4045af38f7a771c59a509ae141f",
             "translationSignature": "6914fc8da94b9f2af3d31fc83577f1ff287e47fb03c29b0568b7902b0f3a41c3",

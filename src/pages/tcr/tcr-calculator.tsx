@@ -12,7 +12,7 @@ import { MaterialManager } from "../../catalogs/materials/material-manager";
 import { createMaterialRepository } from "../../catalogs/materials/repository";
 import "../../shared/styles/foundation.css";
 import { useRepository } from "../../shared/hooks/use-repository";
-import { CalculatorLegacyNote, CalculatorPageHeader } from "../../shared/ui/calculator-page-header";
+import { CalculatorPageHeader } from "../../shared/ui/calculator-page-header";
 import { CatalogSelectOptions } from "../../shared/ui/catalog-select-options";
 import { SiteLayout } from "../../shared/ui/site-layout";
 import {
@@ -418,7 +418,6 @@ export const TcrCalculator = (): ReactElement => {
                     </p>
                 </div>
             </section>
-            <CalculatorLegacyNote href="old/tcr" />
         </main>
     </SiteLayout>;
 };

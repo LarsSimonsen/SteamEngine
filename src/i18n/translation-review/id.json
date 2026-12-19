@@ -8159,26 +8159,6 @@
             },
             "confidence": "medium"
         },
-        "messages.calculatorHeader.oldVersionLinkLabel": {
-            "sourceSignature": "499b1c72a14859d0046274837728ec00adb1183eff90173dac7e79c62da1cc42",
-            "translationSignature": "6f91492f1f1e18104fae9061f6a8b7fbc23d57bfb1074e8cc0b90099016c9db5",
-            "state": "machine",
-            "provenance": {
-                "kind": "machine",
-                "method": "Google Translate machine draft with Indonesian vaping and electrical terminology research"
-            },
-            "confidence": "low"
-        },
-        "messages.calculatorHeader.oldVersionNote": {
-            "sourceSignature": "760255faad00da6b2eee6307202a56eb2865bb82f4ac15fd17f37736e563a116",
-            "translationSignature": "9fa6c15f218dd100d325eb2d1577d761d443493f5b6875e500e0e624d6293ef3",
-            "state": "machine",
-            "provenance": {
-                "kind": "machine",
-                "method": "Google Translate machine draft with Indonesian vaping and electrical terminology research"
-            },
-            "confidence": "low"
-        },
         "messages.calculatorVisibility.ariaLabel": {
             "sourceSignature": "2d085ba18b556fa91e88414574534fe30ca3f4045af38f7a771c59a509ae141f",
             "translationSignature": "aefc701fc52b55f835a72ae1a53652bd2452bdadfcf5168783f644c377c66b4d",

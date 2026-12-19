@@ -9164,30 +9164,6 @@
             },
             "confidence": "medium"
         },
-        "messages.calculatorHeader.oldVersionLinkLabel": {
-            "sourceSignature": "499b1c72a14859d0046274837728ec00adb1183eff90173dac7e79c62da1cc42",
-            "translationSignature": "5e9956c34660ede0a06947b5ac452e7ff4a860c7eae01cac4edffc7b68b8af22",
-            "state": "reviewed",
-            "provenance": {
-                "kind": "human",
-                "method": "direct user review"
-            },
-            "confidence": "high",
-            "reviewer": "LarsSimonsen",
-            "reviewedAt": "2026-08-07"
-        },
-        "messages.calculatorHeader.oldVersionNote": {
-            "sourceSignature": "760255faad00da6b2eee6307202a56eb2865bb82f4ac15fd17f37736e563a116",
-            "translationSignature": "7ebf5cafefb495e79c095fc259608024499e64c4d72e8c3e49f46990b7833ffa",
-            "state": "reviewed",
-            "provenance": {
-                "kind": "human",
-                "method": "direct user review"
-            },
-            "confidence": "high",
-            "reviewer": "LarsSimonsen",
-            "reviewedAt": "2026-08-07"
-        },
         "messages.calculatorVisibility.ariaLabel": {
             "sourceSignature": "2d085ba18b556fa91e88414574534fe30ca3f4045af38f7a771c59a509ae141f",
             "translationSignature": "bed3bcb5e7e8806bebd41b19c997943f0dc45f46da7a18d4bbecd6e8f980a8f2",

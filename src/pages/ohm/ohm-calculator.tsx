@@ -26,7 +26,7 @@ import { formatDisplayNumber } from '../../shared/domain/numeric';
 import { pageLocale } from '../../i18n/page-locale';
 import { parseNumericInput } from '../../shared/domain/numeric';
 import { messagesFor } from '../../i18n/messages';
-import { CalculatorLegacyNote, CalculatorPageHeader } from '../../shared/ui/calculator-page-header';
+import { CalculatorPageHeader } from '../../shared/ui/calculator-page-header';
 import { SiteLayout } from '../../shared/ui/site-layout';
 import { ResultAnnouncement, resultSummary } from '../../shared/ui/result-announcement';
 import { TransientMessage, transientMessageDuration } from '../../shared/ui/transient-message';
@@ -288,7 +288,6 @@ export const OhmCalculator = (): ReactElement => {
             </div>
             <section className="ohm-about"><h2>{messages.about}</h2>
             <p>{messages.aboutText}</p></section>
-            <CalculatorLegacyNote href="old/ohm" />
         </main>
         </SiteLayout>
     </NumericDraftReset.Provider>;

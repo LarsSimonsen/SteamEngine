@@ -1,6 +1,4 @@
 import type { ReactElement, ReactNode } from "react";
-import { messagesFor } from "../../i18n/messages";
-import { pageLocale } from "../../i18n/page-locale";
 
 export type CalculatorPageHeaderProps = {
     readonly title: string;
@@ -11,8 +9,6 @@ export type CalculatorPageHeaderProps = {
     readonly copyClassName?: string;
     readonly actionsClassName?: string;
 };
-
-const rootRelativeLegacyHref = (href: string): string => href.startsWith("/") ? href : `/${href}`;
 
 export const CalculatorPageHeader = ({
     title,
@@ -33,10 +29,3 @@ export const CalculatorPageHeader = ({
             ? ""
             : ` ${actionsClassName}`}`}>{actions}</div>}
     </header>;
-
-export const CalculatorLegacyNote = ({ href }: { readonly href: string }): ReactElement =>
-    <p className="se-calculator-legacy-note">
-        {messagesFor(pageLocale()).calculatorHeader.oldVersionNote} <a href={rootRelativeLegacyHref(href)}>
-            {messagesFor(pageLocale()).calculatorHeader.oldVersionLinkLabel}
-        </a>.
-    </p>;

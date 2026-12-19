@@ -48,10 +48,6 @@ export const messages = {
     "notice": { "dismiss": "Sulje" },
     "filter": { "matches": (count: number) => `Osumat: ${count}` },
     "comparison": { "differs": "Eroaa" },
-    "calculatorHeader": {
-        "oldVersionNote": "Löydät tämän laskimen vanhan version",
-        "oldVersionLinkLabel": "täältä",
-    },
     "calculatorVisibility": {
         "label": "Laskimen näkyvyys",
         "ariaLabel": (arg0: unknown) =>

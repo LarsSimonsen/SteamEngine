@@ -29,7 +29,7 @@ import {
 } from './persistence';
 import '../../shared/styles/foundation.css';
 import { useRepository } from '../../shared/hooks/use-repository';
-import { CalculatorLegacyNote, CalculatorPageHeader } from '../../shared/ui/calculator-page-header';
+import { CalculatorPageHeader } from '../../shared/ui/calculator-page-header';
 import { NumericField, SelectField } from '../../shared/ui/form-fields';
 import { NumericDraftReset } from '../../shared/ui/numeric-input';
 import { SiteLayout } from '../../shared/ui/site-layout';
@@ -380,7 +380,6 @@ export const ModRangeCalculator = (): ReactElement => {
                 {result}
             </section>
             </div>
-            <CalculatorLegacyNote href="old/modrange" />
         </main>
         </SiteLayout>
     </NumericDraftReset.Provider>;

@@ -25,7 +25,7 @@ import "../../shared/styles/foundation.css";
 import { SiteLayout } from "../../shared/ui/site-layout";
 import { NumericField } from "../../shared/ui/form-fields";
 import { NumericDraftReset, NumericInput } from "../../shared/ui/numeric-input";
-import { CalculatorLegacyNote, CalculatorPageHeader } from "../../shared/ui/calculator-page-header";
+import { CalculatorPageHeader } from "../../shared/ui/calculator-page-header";
 import { ResultAnnouncement, resultSummary } from "../../shared/ui/result-announcement";
 import { TransientMessage, useTransientMessage } from "../../shared/ui/transient-message";
 import { useStickyScrollPadding } from "../../shared/ui/sticky-scroll-padding";
@@ -463,7 +463,6 @@ export const JuiceCalculator = (): ReactElement => {
             <section className="juice-safety" id="juice-safety"><h2>{messages.safety}</h2>
                 <p>{messages.safetyText}</p>
             </section>
-            <CalculatorLegacyNote href="old/juice" />
         </main>
         </SiteLayout>
     </NumericDraftReset.Provider>;

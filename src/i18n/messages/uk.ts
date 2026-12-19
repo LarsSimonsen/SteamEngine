@@ -43,10 +43,6 @@ export const messages = {
     "notice": { "dismiss": "Закрити" },
     "filter": { "matches": (count: number) => `Збігів: ${count}` },
     "comparison": { "differs": "Відрізняється" },
-    "calculatorHeader": {
-        "oldVersionNote": "Ви можете знайти стару версію цього калькулятора",
-        "oldVersionLinkLabel": "тут"
-    },
     "calculatorVisibility": {
         "label": "Видимість калькулятора",
         "ariaLabel": (arg0) => "Видимість калькулятора для __SE_ARG_0__".replaceAll("__SE_ARG_0__", String(arg0)),

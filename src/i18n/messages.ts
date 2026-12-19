@@ -51,10 +51,6 @@ export type SharedMessages = {
     readonly comparison: {
         readonly differs: string;
     };
-    readonly calculatorHeader: {
-        readonly oldVersionNote: string;
-        readonly oldVersionLinkLabel: string;
-    };
     readonly calculatorVisibility: {
         readonly label: string;
         readonly ariaLabel: (label: string) => string;

@@ -8999,28 +8999,6 @@
             },
             "confidence": "medium"
         },
-        "messages.calculatorHeader.oldVersionLinkLabel": {
-            "sourceSignature": "499b1c72a14859d0046274837728ec00adb1183eff90173dac7e79c62da1cc42",
-            "translationSignature": "68f114988de24fc4aedc5763bb3e49a654d17d7ae1d14994cead9639a598e7d8",
-            "state": "machine",
-            "provenance": {
-                "kind": "machine",
-                "model": "GPT-6",
-                "method": "Full English-source Polish critique and independent reconciliation; selective Ukrainian comparison"
-            },
-            "confidence": "medium"
-        },
-        "messages.calculatorHeader.oldVersionNote": {
-            "sourceSignature": "760255faad00da6b2eee6307202a56eb2865bb82f4ac15fd17f37736e563a116",
-            "translationSignature": "732d6eab15831bb6e215909a2f056dc5a70eb4874dcecf21ef36a02da94644c3",
-            "state": "machine",
-            "provenance": {
-                "kind": "machine",
-                "model": "GPT-6",
-                "method": "Full English-source Polish critique and independent reconciliation; selective Ukrainian comparison"
-            },
-            "confidence": "medium"
-        },
         "messages.calculatorVisibility.ariaLabel": {
             "sourceSignature": "2d085ba18b556fa91e88414574534fe30ca3f4045af38f7a771c59a509ae141f",
             "translationSignature": "0671ed65ce99512a642c45e3b74925546f929aab7697e31683ea5248ff7e022c",
