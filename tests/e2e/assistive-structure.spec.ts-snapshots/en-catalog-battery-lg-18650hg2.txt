@@ -38,7 +38,6 @@
       - table
     - region "Authenticity assessment"
       - heading "Authenticity assessment" [level=2]
-  - complementary "Advertisement"
   - region "Research summary"
     - heading "Research summary" [level=2]
     - region "Independent test and review"

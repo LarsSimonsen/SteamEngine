@@ -39,7 +39,6 @@
     - heading "المقاومة المثلى" [level=2]
     - heading "حد التيار" [level=3]
     - heading "حد الجهد" [level=3]
-- complementary "إعلان"
 - contentinfo
   - link "www.steam-engine.org"
   - link "Privacy"

@@ -30,6 +30,8 @@ import {
 } from "./src/build/i18n-pages";
 import { normalizeExternalHtmlLinks } from "./src/build/normalize-external-links";
 import { googleAdsenseScriptUrl } from "./src/shared/ui/google-adsense";
+import { adsAndAnalyticsEnabled } from "./src/shared/third-party";
+import { legacyPageWithoutThirdParty } from "./src/build/legacy-third-party";
 import { buildBlog, getBlogSitemapPaths, resolveBlogContentDirectory } from "./src/blog/generator";
 import { concepts } from "./src/catalogs/concepts/catalog";
 import { materials } from "./src/catalogs/materials/catalog";
@@ -305,9 +307,9 @@ function copyLegacyAdSite(publicRoot: string) {
                     fs.cpSync(sourcePath, destinationPath, { recursive: true });
                 } else if (/\.html?$/i.test(entry.name)) {
                     const sourceHtml = fs.readFileSync(sourcePath, "utf8");
-                    fs.writeFileSync(destinationPath, normalizeExternalHtmlLinks(
+                    fs.writeFileSync(destinationPath, legacyPageWithoutThirdParty(normalizeExternalHtmlLinks(
                         normalizeLegacyNavigationLinks(sourceHtml),
-                    ), "utf8");
+                    )), "utf8");
                 } else {
                     fs.copyFileSync(sourcePath, destinationPath);
                 }
@@ -381,7 +383,7 @@ function addGoogleAdsenseHeadTag() {
         transformIndexHtml: {
             order: "pre" as const,
             handler(html: string, context: { readonly filename: string }) {
-                if (path.basename(path.dirname(context.filename)) === "privacy") return html;
+                if (!adsAndAnalyticsEnabled || path.basename(path.dirname(context.filename)) === "privacy") return html;
                 return {
                     html,
                     tags: [{

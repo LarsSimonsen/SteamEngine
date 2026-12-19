@@ -4,6 +4,15 @@ This directory contains the stable, first-party advertising runtime and its remo
 Pages render semantic `data-ad-placement` placeholders and load `/advertising/runtime.js`; provider tags do not live
 in page bundles or generated blog HTML.
 
+## Switched off
+
+Advertising and Google Analytics are switched off since December 2026 (`adsAndAnalyticsEnabled` in
+`src/shared/third-party.ts`). While it is `false`, no page loads the AdSense tag, Google Analytics or this runtime,
+and no page renders an ad slot; the build also strips them from the archived `/old` pages it copies from
+`legacy-ad-site/`. Google's consent message came with the AdSense tag and Analytics relied on it, so the two can only
+return together. The files here and `ads.txt` are still published, and their checks still run, so setting the switch
+to `true` brings everything back as described below. The privacy policy follows the switch.
+
 ## Placement contract
 
 - `calculator-footer`
@@ -18,10 +27,12 @@ in page bundles or generated blog HTML.
 - `legacy-calculator-footer`
 - `legacy-main-footer`
 
-Each placement owns an ordered waterfall in `config.json`. The current order is AdSense, then the local house ad.
-Adsterra is disabled by omission from the production configuration. Network attempts use a soft timeout: an attempt
-transitions from `requesting` to `slow`, remains mounted,
-and shows the house message as a separate sibling below it. A slow attempt is not cancelled or treated as no-fill,
+Each placement owns an ordered waterfall in `config.json`. Production uses AdSense only: the local house ad (the
+"Sponsor Steam Engine" message) was removed from every waterfall in December 2026, so a placement without an ad
+collapses. The runtime still supports the house adapter, so it can return through configuration alone; a waterfall
+that ends with it shows it as the fallback. Adsterra is disabled by omission from the production configuration.
+Network attempts use a soft timeout: an attempt transitions from `requesting` to `slow`, remains mounted,
+and, when the waterfall has a house ad, shows the house message as a separate sibling below it. A slow attempt is not cancelled or treated as no-fill,
 and no second network provider starts while it remains pending. A later `filled` result removes the temporary house
 message; only an explicit `error` or confirmed `no-fill` cleans up the attempt and advances the waterfall. AdSense
 uses its documented `data-ad-status` result, while Adsterra can also report `se-ad-error` or `se-ad-no-fill` from its
@@ -45,7 +56,7 @@ The repository creates only the reviewed manual units and does not initialize le
 disabled for `steam-engine.org` in the AdSense dashboard; that account-side setting cannot be enforced by this runtime.
 The validator rejects arbitrary adapter names and unreviewed script hosts.
 
-The house provider includes copy for every published locale. The runtime selects the page's `html lang` value, then
+A configured house provider must include copy for every published locale. The runtime selects the page's `html lang` value, then
 its base language when applicable, and finally English. The advertising validator requires every published locale to
 provide the complete label, title, body, qualifier, and call-to-action copy.
 

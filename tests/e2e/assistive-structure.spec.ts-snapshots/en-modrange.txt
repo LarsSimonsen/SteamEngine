@@ -39,7 +39,6 @@
     - heading "Resistance guidance" [level=2]
     - heading "Current limit" [level=3]
     - heading "Voltage limit" [level=3]
-- complementary "Advertisement"
 - contentinfo
   - link "www.steam-engine.org"
   - link "Privacy"

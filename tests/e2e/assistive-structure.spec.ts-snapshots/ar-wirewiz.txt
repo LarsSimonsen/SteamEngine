@@ -48,7 +48,6 @@
   - group "مقياس درجة الحرارة"
     - button "°C" [pressed]
     - button "°F"
-- complementary "إعلان"
 - contentinfo
   - link "www.steam-engine.org"
   - link "Privacy"

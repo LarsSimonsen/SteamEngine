@@ -10,6 +10,18 @@
     min-height: 0;
 }
 
+/* A slow ad with no house message below it gives up its reserved space. Without the ad script (an ad blocker or a
+   network error) AdSense never reports a result, so the empty box would stay; an ad that arrives late still shows.
+   The margin overrides the placement's inline style. */
+.se-ad-placement[data-ad-state="slow"]:not(:has(.se-ad-house-fallback)) {
+    margin-block: 0 !important;
+    min-height: 0 !important;
+}
+
+.se-ad-placement[data-ad-state="slow"]:not(:has(.se-ad-house-fallback)) .se-ad-attempt {
+    min-height: 0;
+}
+
 .se-ad-attempt {
     align-items: center;
     display: flex;

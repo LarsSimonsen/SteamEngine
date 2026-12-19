@@ -48,7 +48,6 @@
   - group "Temperature scale"
     - button "°C" [pressed]
     - button "°F"
-- complementary "Advertisement"
 - contentinfo
   - link "www.steam-engine.org"
   - link "Privacy"

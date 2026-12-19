@@ -46,7 +46,6 @@
     - heading "Atomizer output" [level=3]
     - heading "Battery pack" [level=3]
     - heading "Continuous runtime" [level=3]
-- complementary "Advertisement"
 - contentinfo
   - link "www.steam-engine.org"
   - link "Privacy"

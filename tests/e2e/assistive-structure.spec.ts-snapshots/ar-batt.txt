@@ -46,7 +46,6 @@
     - heading "قدرة خرج المبخّر" [level=3]
     - heading "Battery pack" [level=3]
     - heading "زمن التشغيل المتواصل" [level=3]
-- complementary "إعلان"
 - contentinfo
   - link "www.steam-engine.org"
   - link "Privacy"
