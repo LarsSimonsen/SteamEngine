@@ -39,7 +39,7 @@ import { blackBodyCurveIcon } from "./black-body-icon";
 import { heatFluxColor, type HeatFluxColorScale } from "./heat-flux";
 import "../../shared/styles/foundation.css";
 import { useRepository } from "../../shared/hooks/use-repository";
-import { CalculatorLegacyNote, CalculatorPageHeader } from "../../shared/ui/calculator-page-header";
+import { CalculatorPageHeader } from "../../shared/ui/calculator-page-header";
 import { CatalogSelectOptions } from "../../shared/ui/catalog-select-options";
 import { EmbeddedConverter } from "../converter/embedded-converter";
 import {
@@ -737,7 +737,6 @@ export const CoilCalculator = (): ReactElement => {
                         </>}
                 </section>
             </div>
-            <CalculatorLegacyNote href="old/coil" />
         </main>
         </SiteLayout>
     </NumericDraftReset.Provider>;

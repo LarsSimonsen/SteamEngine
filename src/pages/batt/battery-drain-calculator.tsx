@@ -43,7 +43,7 @@ import { ModManager } from "../../catalogs/mods/mod-manager";
 import { createModRepository } from "../../catalogs/mods/repository";
 import "../../shared/styles/foundation.css";
 import { useRepository } from "../../shared/hooks/use-repository";
-import { CalculatorLegacyNote, CalculatorPageHeader } from "../../shared/ui/calculator-page-header";
+import { CalculatorPageHeader } from "../../shared/ui/calculator-page-header";
 import { NumericField, SelectField, type NumericFieldProps } from "../../shared/ui/form-fields";
 import { NumericDraftReset } from "../../shared/ui/numeric-input";
 import { SiteLayout } from "../../shared/ui/site-layout";
@@ -965,7 +965,6 @@ export const BatteryDrainCalculator = (): ReactElement => {
                     </>}
                 </section>
             </div>
-            <CalculatorLegacyNote href="old/batt" />
         </main>
         </SiteLayout>
     </NumericDraftReset.Provider>;

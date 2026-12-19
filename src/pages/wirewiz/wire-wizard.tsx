@@ -48,7 +48,7 @@ import { createMaterialRepository } from "../../catalogs/materials/repository";
 import { WireWizardGraph } from "./wirewiz-graph";
 import "../../shared/styles/foundation.css";
 import { useRepository } from "../../shared/hooks/use-repository";
-import { CalculatorLegacyNote, CalculatorPageHeader } from "../../shared/ui/calculator-page-header";
+import { CalculatorPageHeader } from "../../shared/ui/calculator-page-header";
 import { CatalogSelectOptions } from "../../shared/ui/catalog-select-options";
 import { EmbeddedConverter } from "../converter/embedded-converter";
 import { SiteLayout } from "../../shared/ui/site-layout";
@@ -1115,7 +1115,6 @@ export const WireWizard = (): ReactElement => {
                             ))}
                     </section>
                 </div>
-                <CalculatorLegacyNote href="old/wirewiz" />
             </main>
         </SiteLayout>
         </NumericDraftReset.Provider>
