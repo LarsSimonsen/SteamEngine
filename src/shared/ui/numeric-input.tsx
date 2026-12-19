@@ -29,6 +29,37 @@ export const useNumericDraft = (value: string | number, resetKey?: unknown) => {
     };
 };
 
+/**
+ * Whether an error may be linked to its input as the input's description. NVDA reads out a description that changes
+ * on the focused input, so together with the alert that announces the error it was spoken twice. An error that
+ * appears while its input has focus, including in the input's blur handler, is linked once focus has moved on.
+ */
+export const useErrorDescription = (shown: boolean) => {
+    const focused = useRef(false);
+    const focusChanges = useRef(0);
+    const [deferred, setDeferred] = useState(false);
+    const [wasShown, setWasShown] = useState(shown);
+    if (shown !== wasShown) {
+        setWasShown(shown);
+        setDeferred(shown && focused.current);
+    }
+    return {
+        linked: shown && !deferred,
+        onFocus: () => {
+            focusChanges.current += 1;
+            focused.current = true;
+        },
+        onBlur: () => {
+            const blur = ++focusChanges.current;
+            window.setTimeout(() => {
+                if (blur !== focusChanges.current) return;
+                focused.current = false;
+                setDeferred(false);
+            });
+        },
+    };
+};
+
 type NumericLimits = {
     readonly min?: string | number;
     readonly max?: string | number;
@@ -86,7 +117,9 @@ export const NumericInput = ({
         // Only a new value from the page clears the error; the limits and draft are read as they are then.
     }, [value]);
     const showMessage = showErrorMessage && invalid && ariaInvalid === undefined;
-    const describedBy = [ariaDescribedBy, showMessage ? errorId : undefined].filter(Boolean).join(" ") || undefined;
+    const errorDescription = useErrorDescription(showMessage);
+    const describedBy = [ariaDescribedBy, errorDescription.linked ? errorId : undefined].filter(Boolean).join(" ")
+        || undefined;
     const valid = (input: HTMLInputElement): boolean => {
         const number = parseNumericInput(input.value);
         // Step controls arrow increments, not the precision users may enter.
@@ -94,8 +127,9 @@ export const NumericInput = ({
             && !input.validity.rangeUnderflow && !input.validity.rangeOverflow;
     };
     const input = <input {...props} required={required} type="number" value={draft.draft}
-        aria-invalid={ariaInvalid ?? (invalid || undefined)} aria-describedby={describedBy}
-        onFocus={(event) => { draft.begin(); onFocus?.(event); }}
+        // Always explicit: without it, Chrome reports a value off the step (0.74 with step 0.1) as invalid.
+        aria-invalid={ariaInvalid ?? invalid} aria-describedby={describedBy}
+        onFocus={(event) => { draft.begin(); errorDescription.onFocus(); onFocus?.(event); }}
         onChange={(event) => {
             draft.change(event.currentTarget.value);
             setInvalid(false);
@@ -103,6 +137,7 @@ export const NumericInput = ({
         }}
         onBlur={(event) => {
             draft.finish();
+            errorDescription.onBlur();
             setInvalid(event.currentTarget.value === "" && !required
                 ? event.currentTarget.validity.badInput : !valid(event.currentTarget));
             onBlur?.(event);

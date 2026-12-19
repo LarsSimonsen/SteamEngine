@@ -175,7 +175,7 @@ describe('OhmCalculator', () => {
             const input = screen.getByLabelText(label);
             fireEvent.change(input, { target: { value: '0' } });
             expect(input).toHaveValue(0);
-            expect(input).not.toHaveAttribute('aria-invalid');
+            expect(input).toHaveAttribute('aria-invalid', 'false');
             fireEvent.blur(input);
             expect(input).toHaveValue(0);
             expect(input).toHaveAttribute('aria-invalid', 'true');
@@ -194,7 +194,7 @@ describe('OhmCalculator', () => {
         fireEvent.change(resistance, { target: { value: '0.' } });
         fireEvent.change(resistance, { target: { value: '0.5' } });
 
-        expect(resistance).not.toHaveAttribute('aria-invalid');
+        expect(resistance).toHaveAttribute('aria-invalid', 'false');
         await waitFor(() => expect(resistance).toHaveValue(0.5));
         await waitFor(() => expect(screen.getByLabelText('Current I')).toHaveValue(7));
     });

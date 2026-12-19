@@ -162,11 +162,46 @@ session, is slower than the other tests, and Narrator has no equivalent.
   text. Put them in their own `npm run test:nvda`, run by hand before releases that change those pages, not
   in the release gate.
 
+### Phase 3 as built (2026-12-19)
+
+- The trial worked on fraktal, with the same speech on repeated runs. `tests/nvda/speech.nvda.spec.ts` has 3 tests,
+  about a minute together, under `playwright.nvda.config.ts` (one worker, a visible Chromium). `npm run test:nvda`
+  runs them; neither `test:e2e` nor `test:a11y` includes them.
+- **Versions:** `@guidepup/playwright` 0.19.1 with `@guidepup/guidepup` 0.41. Later `@guidepup/playwright`
+  releases need Playwright 1.62.1 or newer. Guidepup drives its own NVDA build (2026.3.2), downloaded by
+  `npx @guidepup/setup install nvda` to `%LOCALAPPDATA%\guidepup`, not the installed NVDA; `setup` does nothing
+  on Windows.
+- **Checks:** Ohm's law: the first two headings, then Voltage is read with its name, a valid value's summary is
+  spoken once, and after an invalid value and Tab the error is spoken once, the next field (Current, 1.68 A
+  against a step of 0.1) is not read as invalid, and going back reads Voltage as invalid with its error. Battery
+  drain: the same on Output power. Battery comparison: NVDA finds the Electrical table, and moving between
+  cells reads the row header going down and each battery's name going across.
+- **How it drives NVDA:** typing through Guidepup (`nvda.type`, `nvda.press`) sent Num Lock messages instead of
+  digits and Tab left the page, so input goes through Playwright's keyboard. Guidepup records speech only while
+  one of its own commands runs, so page actions are wrapped in `nvda.capture()`, which must not call `nvda`
+  inside it (the commands share one queue, so it waits forever). Table cells are moved with Ctrl+Alt+arrows
+  through `nvda.perform`.
+- **Found and fixed:**
+  - An error in a number field was spoken twice by NVDA: once as the focused field's changed description and
+    once by the alert. The DOM checks of phase 2 see one change, so they passed. The error is now linked as the
+    description only after focus has left the field (`useErrorDescription` in `numeric-input.tsx`); coming back
+    to the field reads it.
+  - Chrome reported a number field whose value is off its step (a calculated 0.74 with step 0.1) as an invalid
+    entry, so after an error in Voltage NVDA called Current invalid too. `NumericInput` now always sets
+    `aria-invalid`, `false` when its own checks pass; the step only sets arrow-key increments.
+  - Both checks failed against the code without the fixes.
+- **Heard, not changed:** Ohm's law errors read "Voltage greater 0" (the text is "Voltage > 0"); comparison rows
+  that differ read "Rated capacity(Differs)".
+
 ## What stays manual
 
 A listen-through with NVDA and Firefox on English Ohm's law, Coil wrapping, Battery drain, one catalog entry
 and one comparison page, plus `/ar/coil`, about 15 minutes. It is for what no test can judge: a correct but
 confusing label, too much chatter, or an order that feels wrong. Findings become new sub-issues of #51.
+
+Not done with #48 (2026-12-19): a first attempt showed that it needs someone who uses a screen reader regularly,
+so it moved to #63. That attempt found one problem, #62: Firefox ignores `aria-invalid="false"` and reads a
+calculated value that is off the field's step as an invalid entry.
 
 ## Files
 

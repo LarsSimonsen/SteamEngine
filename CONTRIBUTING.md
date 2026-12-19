@@ -35,6 +35,12 @@ Component tests can run the same WCAG rules in jsdom with `axeViolations` from `
 dialog. Render the component in the state to check, then expect `await axeViolations(container)` to equal `[]`.
 jsdom cannot measure colour contrast, so the e2e sweep covers that.
 
+`npm run test:nvda` checks what NVDA says on Ohm's law, Battery drain and a battery comparison
+(`tests/nvda/speech.nvda.spec.ts`, about a minute). It runs on Windows only, needs a signed-in desktop and takes
+it over: NVDA speaks and a browser window has focus while it runs. Download the NVDA build it drives once with
+`npx @guidepup/setup install nvda` (into `%LOCALAPPDATA%\guidepup`; an installed NVDA is left alone). It is not part
+of `test:a11y`; run it by hand before a release that changes those pages or the shared form fields.
+
 ## Catalog data
 
 The battery, coil-material and mod catalogs and the encyclopedia research summaries are generated from a private

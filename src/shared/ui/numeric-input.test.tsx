@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { NumericField } from "./form-fields";
 import { NumericDraftReset, NumericInput } from "./numeric-input";
@@ -40,7 +40,7 @@ describe("NumericInput", () => {
         const input = screen.getByRole("spinbutton");
         fireEvent.change(input, { target: { value: "0.004" } });
         fireEvent.blur(input);
-        expect(input).not.toHaveAttribute("aria-invalid");
+        expect(input).toHaveAttribute("aria-invalid", "false");
         expect(onChange).toHaveBeenCalledTimes(1);
     });
 
@@ -106,11 +106,30 @@ describe("numeric input errors", () => {
 
         view.rerender(field("5"));
         expect(input).toHaveValue(5);
-        expect(input).not.toHaveAttribute("aria-invalid");
+        expect(input).toHaveAttribute("aria-invalid", "false");
         expect(input).not.toHaveAccessibleDescription();
     });
 
-    it("asks for a whole number in the page language", () => {
+    it("links an error that appears in the focused field as its description only once focus has left", async () => {
+        render(<NumericField label="Voltage" value={3.5} min={0} onChange={() => undefined}
+            error={undefined} />);
+        const input = screen.getByRole("spinbutton");
+        fireEvent.focus(input);
+        fireEvent.change(input, { target: { value: "-1" } });
+        fireEvent.keyDown(input, { key: "Enter" });
+
+        // NVDA reads a description that changes on the focused field, which the alert already announces.
+        expect(input).toHaveAttribute("aria-invalid", "true");
+        expect(screen.getByRole("alert")).toHaveTextContent("Enter a number of at least 0.");
+        expect(input).not.toHaveAccessibleDescription();
+
+        fireEvent.blur(input);
+        await waitFor(() => expect(input).toHaveAccessibleDescription("Enter a number of at least 0."));
+        fireEvent.focus(input);
+        expect(input).toHaveAccessibleDescription("Enter a number of at least 0.");
+    });
+
+        it("asks for a whole number in the page language", () => {
         document.body.innerHTML = '<div id="root" data-locale="de"></div>';
         const { unmount } = render(<NumericInput aria-label="Stränge" value={2} min={1} integer validChangesOnly
             onChange={() => undefined} />);
