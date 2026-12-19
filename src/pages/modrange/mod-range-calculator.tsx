@@ -352,14 +352,14 @@ export const ModRangeCalculator = (): ReactElement => {
                 })}
             </section>
             </div>
-            <section className="se-sidebar-layout__output mod-range-output" aria-live="polite"
-                aria-label={messages.results}>
+            {/* The result summary and the status notes announce changes; a live panel would read all of it out. */}
+            <section className="se-sidebar-layout__output mod-range-output" aria-label={messages.results}>
                 {hasFieldErrors && validCalculation !== undefined && <p
                     className="se-alert se-alert--info mod-range-status" role="status">
                     {sharedMessages.resultsUseLastValidValues}
                 </p>}
-                {isUpdating && !hasFieldErrors && <p
-                    className="se-alert se-alert--info mod-range-status" role="status">
+                {/* Not a status: it would be announced on every keystroke, before the result summary. */}
+                {isUpdating && !hasFieldErrors && <p className="se-alert se-alert--info mod-range-status">
                     {messages.calculating}
                 </p>}
                 {!isUpdating && !hasFieldErrors && requestError !== undefined && <p

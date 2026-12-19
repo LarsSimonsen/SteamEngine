@@ -254,6 +254,20 @@ svg.svg-inline--fa {
     border-color: var(--se-button-active-hover);
 }
 
+/* Forced colours (Windows contrast themes) drop the active background, which would leave a pressed or
+   selected button looking like the others; the system highlight colours keep it marked. Switches and
+   legend toggles show their state in their own way. Important, because the pages' own pressed styles are
+   more specific, and forced colours would replace their colours anyway. */
+@media (forced-colors: active) {
+    button[aria-pressed="true"]:not(.encyclopedia-visibility-toggle, .catalog-manager__visibility-toggle,
+        .power-curve-graph__legend-toggle),
+    .se-button[aria-selected="true"] {
+        color: HighlightText !important;
+        background: Highlight !important;
+        border-color: Highlight !important;
+    }
+}
+
 .se-button--primary {
     color: var(--se-button-active-text);
     background: var(--se-button-active);

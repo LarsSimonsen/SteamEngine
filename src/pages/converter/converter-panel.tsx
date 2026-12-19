@@ -92,6 +92,9 @@ export const ConverterPanel = ({
     const [result, setResult] = useState<ConversionResult | undefined>(undefined);
     const [pending, setPending] = useState(true);
     const debouncedCalculation = useMemo(() => createDebouncedRequest<ConversionResult>(200), []);
+    // The calculation uses the draft value, so committing the same value to the settings must not calculate (and
+    // announce) it again.
+    const conversionKey = JSON.stringify({ ...settings, fromValue: undefined });
     useEffect(() => {
         const generation = ++requestGeneration.current;
         setPending(true);
@@ -109,7 +112,8 @@ export const ConverterPanel = ({
             if (requestGeneration.current === generation) requestGeneration.current += 1;
             debouncedCalculation.cancel();
         };
-    }, [debouncedCalculation, draftValue, settings]);
+        // settings is read through conversionKey, which leaves out the committed value.
+    }, [debouncedCalculation, draftValue, conversionKey]);
 
     useEffect(() => {
         if (persistenceKey === undefined) return;
@@ -162,6 +166,8 @@ export const ConverterPanel = ({
     const inputTitleId = `${idPrefix}-input-title`;
     const settingsTitleId = `${idPrefix}-settings-title`;
     const resultTitleId = `${idPrefix}-result-title`;
+    const validationId = `${idPrefix}-validation`;
+    const invalid = !pending && (result?.kind === "invalid" || result?.kind === "out-of-range");
 
     return <div className="converter-layout">
         <section className="se-card se-panel converter-card converter-input-panel" aria-labelledby={inputTitleId}>
@@ -173,6 +179,7 @@ export const ConverterPanel = ({
                         {point.name}
                     </option>)}
                 </select> : <input aria-label={messages.inputValue} type="number" step="any" value={draftValue}
+                    aria-invalid={invalid || undefined} aria-describedby={invalid ? validationId : undefined}
                     onChange={(event) => updateValue(event.target.value)}
                     onBlur={(event) => updateValue(event.currentTarget.value, true)}
                     onKeyDown={(event) => {
@@ -232,8 +239,8 @@ export const ConverterPanel = ({
                 <p><strong>{result.approximation.smaller.name}</strong>
                     ({result.approximation.smallerErrorPercent.toFixed(2)}% {messages.smaller})</p>
             </div>}
-            {!pending && (result?.kind === "invalid" || result?.kind === "out-of-range") &&
-                <p className="se-alert se-alert--warning converter-validation" role="alert">{result.message}</p>}
+            {invalid && <p className="se-alert se-alert--warning converter-validation" id={validationId} role="alert">
+                {result.message}</p>}
             {(pending || result?.kind === "exact") &&
                 <button className="se-button converter-swap" type="button" onClick={swap} disabled={!canSwap}>
                     <FontAwesomeIcon icon={faRightLeft} /> {messages.swap}

@@ -145,7 +145,8 @@ button[aria-expanded="true"] .coil-advanced-caret {
 
 .coil-result-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    /* A wide value with a gauge must not squeeze the label narrower than its longest word. */
+    grid-template-columns: minmax(min-content, 1fr) auto;
     gap: 0.75rem;
     padding: 0.55rem 0;
     border-top: 1px solid var(--se-border);

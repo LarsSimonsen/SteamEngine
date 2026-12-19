@@ -19,10 +19,27 @@ export const ResultAnnouncement = ({
     readonly delay?: number;
 }): ReactElement => {
     const [announcement, setAnnouncement] = useState("");
-    const userChangedInput = useRef(false);
+    // Input events are counted; a summary is announced for input that no announcement has answered yet.
+    const inputs = useRef(0);
+    const answered = useRef(0);
+    const pending = useRef<{ timer: number; summary: string; input: number } | undefined>(undefined);
+    const schedule = (text: string, input: number, wait: number): void => {
+        if (pending.current) window.clearTimeout(pending.current.timer);
+        pending.current = {
+            summary: text,
+            input,
+            timer: window.setTimeout(() => {
+                pending.current = undefined;
+                answered.current = input;
+                setAnnouncement(text);
+            }, wait),
+        };
+    };
     useEffect(() => {
         const markUserInput = (): void => {
-            userChangedInput.current = true;
+            inputs.current += 1;
+            // A results update from an earlier key press waits until typing stops too.
+            if (pending.current) schedule(pending.current.summary, pending.current.input, delay);
         };
         document.addEventListener("input", markUserInput, true);
         document.addEventListener("change", markUserInput, true);
@@ -30,14 +47,14 @@ export const ResultAnnouncement = ({
             document.removeEventListener("input", markUserInput, true);
             document.removeEventListener("change", markUserInput, true);
         };
-    }, []);
+    }, [delay]);
     useEffect(() => {
-        if (summary === undefined || !userChangedInput.current) return;
-        const timer = window.setTimeout(() => {
-            userChangedInput.current = false;
-            setAnnouncement(summary);
-        }, delay);
-        return () => window.clearTimeout(timer);
+        if (summary === undefined || inputs.current === answered.current) return;
+        schedule(summary, inputs.current, delay);
+        return () => {
+            if (pending.current) window.clearTimeout(pending.current.timer);
+            pending.current = undefined;
+        };
     }, [summary, delay]);
-    return <p className="sr-only" role="status">{announcement}</p>;
+    return <p className="sr-only" role="status" data-result-summary="">{announcement}</p>;
 };

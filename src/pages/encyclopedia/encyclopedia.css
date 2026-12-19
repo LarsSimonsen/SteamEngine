@@ -403,6 +403,8 @@
 
 .encyclopedia-source-detail {
     display: block;
+    /* Source details are often bare domains and paths, which have no break opportunities of their own. */
+    overflow-wrap: anywhere;
     margin-top: 0.25rem;
     color: var(--se-muted);
     font-size: 0.85rem;

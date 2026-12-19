@@ -213,6 +213,13 @@
     box-shadow: inset 0.3rem 0 0 var(--se-link);
 }
 
+/* Forced colours drop the shadow; a border in a system colour draws the same bar. */
+@media (forced-colors: active) {
+    .battery-comparison__table .is-different th {
+        border-left: 0.3rem solid Highlight;
+    }
+}
+
 .comparison-value--unknown {
     color: var(--se-muted);
 }
