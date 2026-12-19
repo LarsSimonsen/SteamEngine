@@ -18,7 +18,8 @@ proprietary service that is not part of this repository.
 - Generated catalog data under `src/catalogs/` – curated catalog data produced from a private research
   repository. See [Catalog data](#catalog-data).
 - `advertising/` and `legacy-ad-site/` – the consent-aware advertising runtime and the legacy pages that the
-  build publishes unchanged.
+  build publishes. Advertising and analytics are switched off for now (`src/shared/third-party.ts`); while they are,
+  the build strips them from the legacy pages.
 - `translation-quality/` – translation critique reports and the critique work queue.
 - `tests/` – Playwright end-to-end tests. Unit tests sit next to the code they test.
 - `tools/` – build, validation and translation tooling.

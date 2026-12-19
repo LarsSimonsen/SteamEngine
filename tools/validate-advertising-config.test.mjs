@@ -34,8 +34,23 @@ describe("advertising configuration validation", () => {
 
     it("requires house-ad copy for every published locale", () => {
         const config = JSON.parse(fs.readFileSync(path.resolve("advertising/config.json"), "utf8"));
+        // Production has no house ad; the runtime still supports one, so the validator still checks its copy.
+        const copy = { label: "Label", title: "Title", body: "Body", qualifier: "Qualifier", cta: "Call to action" };
+        const locales = JSON.parse(fs.readFileSync(path.resolve("tools/route-contract.json"), "utf8"))
+            .localization.publishedLocales;
+        config.providers.house = { adapter: "house", ...copy,
+            translations: Object.fromEntries(locales.map((locale) => [locale, copy])) };
+        expect(() => validateAdvertisingConfig(config)).not.toThrow();
         delete config.providers.house.translations.de;
 
         expect(() => validateAdvertisingConfig(config)).toThrow("published locale list");
+    });
+
+    it("accepts placements without a house ad", () => {
+        const config = JSON.parse(fs.readFileSync(path.resolve("advertising/config.json"), "utf8"));
+
+        expect(Object.values(config.placements).flatMap(({ waterfall }) => waterfall)
+            .map(({ provider }) => provider)).not.toContain("house");
+        expect(() => validateAdvertisingConfig(config)).not.toThrow();
     });
 });

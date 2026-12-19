@@ -32,7 +32,6 @@
       - combobox "Changing resistance keeps voltage constant."
     - button "Show detailed locks"
   - heading "About this calculator" [level=2]
-- complementary "Advertisement"
 - contentinfo
   - link "www.steam-engine.org"
   - link "Privacy"

@@ -35,7 +35,6 @@
     - heading "Unit conversions" [level=2]
   - region "Limits of the model"
     - heading "Limits of the model" [level=2]
-  - complementary "Advertisement"
 - contentinfo
   - link "www.steam-engine.org"
   - link "Privacy"

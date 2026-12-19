@@ -21,7 +21,6 @@
   - region "Steam Engine blog"
     - heading "Steam Engine blog" [level=2]
     - heading "Explore the catalog" [level=2]
-- complementary "Advertisement"
 - contentinfo
   - link "www.steam-engine.org"
   - link "Privacy"

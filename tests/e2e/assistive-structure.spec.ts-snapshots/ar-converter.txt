@@ -28,7 +28,6 @@
     - status
     - heading "النتيجة" [level=2]
     - button "تبديل الإدخال والإخراج"
-- complementary "إعلان"
 - contentinfo
   - link "www.steam-engine.org"
   - link "Privacy"

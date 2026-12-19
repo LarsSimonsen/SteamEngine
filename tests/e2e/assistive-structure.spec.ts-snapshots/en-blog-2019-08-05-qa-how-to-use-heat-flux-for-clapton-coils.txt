@@ -15,7 +15,6 @@
     - link "E-liquid"
 - main
   - 'heading "Q&A: How to use heat flux for clapton coils" [level=1]'
-  - complementary "Advertisement"
 - contentinfo
   - link "www.steam-engine.org"
   - link "Privacy"

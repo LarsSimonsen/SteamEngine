@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { BlogBuildOptions, BlogPost, BlogPostMetadata } from "./types";
 import { googleAnalyticsHeadMarkup } from "../shared/ui/google-analytics";
+import { adsAndAnalyticsEnabled } from "../shared/third-party";
 import { googleAdsenseHeadMarkup } from "../shared/ui/google-adsense";
 import { normalizeExternalHtmlLinks } from "../build/normalize-external-links";
 
@@ -45,13 +46,14 @@ const escapeHtml = (value: string): string => value
 
 const attribute = (value: string): string => escapeHtml(value);
 
-const renderAdPlacement = (placement: string): string => `<aside class="ad-slot se-ad-placement text-center"
+const renderAdPlacement = (placement: string): string => !adsAndAnalyticsEnabled ? "" : `<aside class="ad-slot se-ad-placement text-center"
     aria-label="Advertisement" data-ad-placement="${attribute(placement)}"
     style="margin:1.5em auto;min-height:250px"></aside>`;
 
 const paragraphOpeningTag = /<p(?:\s[^>]*)?>/gi;
 
 const insertArticleBanner = (body: string): string => {
+    if (!adsAndAnalyticsEnabled) return body;
     const paragraphs = [...body.matchAll(paragraphOpeningTag)];
     const banner = `\n${renderAdPlacement("blog-article-inline")}\n`;
     if (paragraphs.length < 4) return `${body.trimEnd()}${banner}`;
@@ -334,7 +336,7 @@ export const renderShell = (
         </footer>
     </div>
     ${themeToggleScript}
-    <script async src="advertising/runtime.js"></script>
+    ${adsAndAnalyticsEnabled ? '<script async src="advertising/runtime.js"></script>' : ""}
 </body>
 </html>
 `;
@@ -382,7 +384,7 @@ const renderListing = (
     ${pagination}
 </section>`;
 
-    if (!includeSidebarAd) return listingSection;
+    if (!includeSidebarAd || !adsAndAnalyticsEnabled) return listingSection;
     return `<div class="blog-listing-layout">
     ${listingSection}
     <div class="blog-listing__ad">

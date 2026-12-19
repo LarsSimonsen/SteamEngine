@@ -49,7 +49,6 @@
     - table
     - status: يمكن تحضير هذا المزيج.
   - heading "السلامة" [level=2]
-- complementary "إعلان"
 - contentinfo
   - link "www.steam-engine.org"
   - link "Privacy"

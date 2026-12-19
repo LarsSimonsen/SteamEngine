@@ -5,6 +5,10 @@ import { materials } from "../../catalogs/materials/catalog";
 import { catalogPropertyUnits, materialEncyclopediaRecords } from "../../catalogs/materials/encyclopedia";
 import { EncyclopediaPage } from "./encyclopedia-page";
 
+// The ad and analytics code is kept for when it is switched back on; these tests run it switched on.
+const thirdParty = vi.hoisted(() => ({ enabled: true }));
+vi.mock("../../shared/third-party", () => ({ get adsAndAnalyticsEnabled() { return thirdParty.enabled; } }));
+
 vi.mock("../modrange/api", () => ({
     calculateModRangeFromApi: async () => ({
         calculation: {

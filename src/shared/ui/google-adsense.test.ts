@@ -1,12 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import config from "../../../advertising/config.json";
 import {
     googleAdsenseHeadMarkup,
     googleAdsensePublisherId,
     googleAdsenseScriptUrl,
 } from "./google-adsense";
+
+// The ad and analytics code is kept for when it is switched back on; these tests run it switched on.
+const thirdParty = vi.hoisted(() => ({ enabled: true }));
+vi.mock("../third-party", () => ({ get adsAndAnalyticsEnabled() { return thirdParty.enabled; } }));
 
 describe("Google AdSense page-head configuration", () => {
     it("uses the configured publisher ID in the standard asynchronous AdSense tag", () => {
@@ -23,6 +27,15 @@ describe("Google AdSense page-head configuration", () => {
 
         expect(markup).not.toContain("enable_page_level_ads");
         expect(markup).not.toContain("adsbygoogle.push");
+    });
+
+    it("adds nothing to the page head while ads and analytics are switched off", () => {
+        thirdParty.enabled = false;
+        try {
+            expect(googleAdsenseHeadMarkup()).toBe("");
+        } finally {
+            thirdParty.enabled = true;
+        }
     });
 
     it("tags every ad-bearing legacy page in its head", () => {
