@@ -8332,26 +8332,6 @@
             },
             "confidence": "medium"
         },
-        "messages.calculatorHeader.oldVersionLinkLabel": {
-            "sourceSignature": "499b1c72a14859d0046274837728ec00adb1183eff90173dac7e79c62da1cc42",
-            "translationSignature": "28364e055b86478c139f8ade5e551b955eb827b970b2efa140eeadc4f99dbe05",
-            "state": "machine",
-            "provenance": {
-                "kind": "machine",
-                "method": "Google Translate machine draft with Ukrainian vaping terminology research"
-            },
-            "confidence": "low"
-        },
-        "messages.calculatorHeader.oldVersionNote": {
-            "sourceSignature": "760255faad00da6b2eee6307202a56eb2865bb82f4ac15fd17f37736e563a116",
-            "translationSignature": "4941ae9a560cd69ad1889f40a88aafda2dd56dc7126cf5b927d9977d3a277dd9",
-            "state": "machine",
-            "provenance": {
-                "kind": "machine",
-                "method": "Google Translate machine draft with Ukrainian vaping terminology research"
-            },
-            "confidence": "low"
-        },
         "messages.calculatorVisibility.ariaLabel": {
             "sourceSignature": "2d085ba18b556fa91e88414574534fe30ca3f4045af38f7a771c59a509ae141f",
             "translationSignature": "aa07e64cc1798f5e38f06dcf9519d9a9d58c3a74455f2afd5614a9c1824d8cc9",

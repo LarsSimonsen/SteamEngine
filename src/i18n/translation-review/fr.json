@@ -9032,28 +9032,6 @@
             },
             "confidence": "medium"
         },
-        "messages.calculatorHeader.oldVersionLinkLabel": {
-            "sourceSignature": "499b1c72a14859d0046274837728ec00adb1183eff90173dac7e79c62da1cc42",
-            "translationSignature": "4bf85ce981e6baab007c57998349151f3f8d4e4ed07080efd79f5548e90d0b19",
-            "state": "machine",
-            "provenance": {
-                "kind": "machine",
-                "model": "GPT-6",
-                "method": "Full canonical English-source French critique; selective Spanish/Portuguese comparison and independent reconciliation"
-            },
-            "confidence": "medium"
-        },
-        "messages.calculatorHeader.oldVersionNote": {
-            "sourceSignature": "760255faad00da6b2eee6307202a56eb2865bb82f4ac15fd17f37736e563a116",
-            "translationSignature": "54ad5279a1109d594e4be815dcb1beb6efd5504f834ea9177c60852339939eb7",
-            "state": "machine",
-            "provenance": {
-                "kind": "machine",
-                "model": "GPT-6",
-                "method": "Full canonical English-source French critique; selective Spanish/Portuguese comparison and independent reconciliation"
-            },
-            "confidence": "medium"
-        },
         "messages.calculatorVisibility.ariaLabel": {
             "sourceSignature": "2d085ba18b556fa91e88414574534fe30ca3f4045af38f7a771c59a509ae141f",
             "translationSignature": "24b3b9d356e821e15742f94d4b92b7a534697f36137ad08350810d4898d9840f",

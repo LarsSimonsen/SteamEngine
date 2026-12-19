@@ -811,8 +811,6 @@
         "comparisons.mods.platformUnknown": "Osa laitetyypin ja kennokokoonpanon tiedoista puuttuu, joten niiden yhteensopivuutta ei voi verrata kattavasti.",
         "comparisons.mods.powerLimits": "Tehorajat",
         "comparisons.mods.sameSelection": "Valitsit saman modin tai ohjauskortin molemmille puolille.",
-        "messages.calculatorHeader.oldVersionLinkLabel": "täältä",
-        "messages.calculatorHeader.oldVersionNote": "Löydät tämän laskimen vanhan version",
         "messages.calculatorVisibility.ariaLabel": "Laskimen näkyvyys: __SE_ARG_0__",
         "messages.calculatorVisibility.hidden": "Piilotettu",
         "messages.calculatorVisibility.label": "Laskimen näkyvyys",

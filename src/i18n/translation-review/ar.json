@@ -8135,26 +8135,6 @@
             },
             "confidence": "medium"
         },
-        "messages.calculatorHeader.oldVersionLinkLabel": {
-            "sourceSignature": "499b1c72a14859d0046274837728ec00adb1183eff90173dac7e79c62da1cc42",
-            "translationSignature": "27bc4db90e9473b710cba1d4673c22ece29af8d56faba263450ade3003d1b7cc",
-            "state": "machine",
-            "provenance": {
-                "kind": "machine",
-                "method": "Google Translate draft with contextual Arabic editing"
-            },
-            "confidence": "low"
-        },
-        "messages.calculatorHeader.oldVersionNote": {
-            "sourceSignature": "760255faad00da6b2eee6307202a56eb2865bb82f4ac15fd17f37736e563a116",
-            "translationSignature": "6e16fe5e05db0436cf4f1ca7182364219b313ddbf5ce2de2406e72d7823d6bbd",
-            "state": "machine",
-            "provenance": {
-                "kind": "machine",
-                "method": "Google Translate draft with contextual Arabic editing"
-            },
-            "confidence": "low"
-        },
         "messages.calculatorVisibility.ariaLabel": {
             "sourceSignature": "2d085ba18b556fa91e88414574534fe30ca3f4045af38f7a771c59a509ae141f",
             "translationSignature": "0b58ec19b6020a1f3285e1e7e4dc22a76ea6d6f9590746ba7dceb478d68b6625",

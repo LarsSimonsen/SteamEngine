@@ -45,10 +45,6 @@ export const messages: SharedMessages = {
     "notice": { "dismiss": "Chiudi" },
     "filter": { "matches": (count: number) => `Corrispondenze: ${count}` },
     "comparison": { "differs": "Diverso" },
-    "calculatorHeader": {
-        "oldVersionNote": "Puoi trovare la vecchia versione di questa calcolatrice",
-        "oldVersionLinkLabel": "Qui"
-    },
     "calculatorVisibility": {
         "label": "Visibilità della calcolatrice",
         "ariaLabel": (...args) => "Visibilità del calcolatore per __SE_ARG_0__".replaceAll("__SE_ARG_0__", String(args[0])),

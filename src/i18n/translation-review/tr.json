@@ -9432,30 +9432,6 @@
             },
             "confidence": "medium"
         },
-        "messages.calculatorHeader.oldVersionLinkLabel": {
-            "sourceSignature": "499b1c72a14859d0046274837728ec00adb1183eff90173dac7e79c62da1cc42",
-            "translationSignature": "5cee9969e053420f8e3ef93d6729eca949b86c04175afca7f023ac573877d81a",
-            "state": "approved",
-            "provenance": {
-                "kind": "machine",
-                "method": "Google Translate machine draft with Turkish vaping and electrical terminology research"
-            },
-            "confidence": "low",
-            "reviewer": "Maintainer instruction",
-            "reviewedAt": "2026-08-17"
-        },
-        "messages.calculatorHeader.oldVersionNote": {
-            "sourceSignature": "760255faad00da6b2eee6307202a56eb2865bb82f4ac15fd17f37736e563a116",
-            "translationSignature": "725f0bd9dbbbe3f312ec07c3d8a49386bc3355dfd92adbfc11165b93ebb66a13",
-            "state": "approved",
-            "provenance": {
-                "kind": "machine",
-                "method": "Google Translate machine draft with Turkish vaping and electrical terminology research"
-            },
-            "confidence": "low",
-            "reviewer": "Maintainer instruction",
-            "reviewedAt": "2026-08-17"
-        },
         "messages.calculatorVisibility.ariaLabel": {
             "sourceSignature": "2d085ba18b556fa91e88414574534fe30ca3f4045af38f7a771c59a509ae141f",
             "translationSignature": "4fd74bc77a8c055eaae32664907eba118af8d30d67c5a78dc2df8aa000a63ce7",

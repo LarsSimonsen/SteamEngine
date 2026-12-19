@@ -43,10 +43,6 @@ export const messages =  {
     "notice": { "dismiss": "Zamknij" },
     "filter": { "matches": (count: number) => `Dopasowania: ${count}` },
     "comparison": { "differs": "Różni się" },
-    "calculatorHeader":  {
-        "oldVersionNote": "Możesz znaleźć starą wersję tego kalkulatora",
-        "oldVersionLinkLabel": "tutaj"
-    },
     "calculatorVisibility":  {
         "label": "Widoczność kalkulatora",
         "ariaLabel": (arg0) => "Widoczność kalkulatora dla __SE_ARG_0__".replaceAll("__SE_ARG_0__", String(arg0)),

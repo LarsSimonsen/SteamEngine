@@ -8,10 +8,6 @@ export const messages: SharedMessages = {
         reset: "Restablecer",
         retry: "Reintentar",
     },
-    calculatorHeader: {
-        ...draftMessages.calculatorHeader,
-        oldVersionNote: "Puedes encontrar la versión antigua de esta calculadora",
-    },
     navigation: {
         ...draftMessages.navigation,
         calculators: "Navegación de calculadoras",

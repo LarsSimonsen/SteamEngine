@@ -9299,28 +9299,6 @@
             },
             "confidence": "medium"
         },
-        "messages.calculatorHeader.oldVersionLinkLabel": {
-            "sourceSignature": "499b1c72a14859d0046274837728ec00adb1183eff90173dac7e79c62da1cc42",
-            "translationSignature": "caeff71f6fc38758da194070f6670fcf9aae9dcaeebbb39083c57576d087f333",
-            "state": "machine",
-            "provenance": {
-                "kind": "machine",
-                "method": "Full English-source Finnish rework; independent machine critique and final reconciliation",
-                "model": "GPT-6"
-            },
-            "confidence": "high"
-        },
-        "messages.calculatorHeader.oldVersionNote": {
-            "sourceSignature": "760255faad00da6b2eee6307202a56eb2865bb82f4ac15fd17f37736e563a116",
-            "translationSignature": "e8cd600cff37f97c4f47e699975f28012fd7e4e0c61c240f8aef73845815dba5",
-            "state": "machine",
-            "provenance": {
-                "kind": "machine",
-                "method": "Full English-source Finnish rework; independent machine critique and final reconciliation",
-                "model": "GPT-6"
-            },
-            "confidence": "high"
-        },
         "messages.calculatorVisibility.ariaLabel": {
             "sourceSignature": "2d085ba18b556fa91e88414574534fe30ca3f4045af38f7a771c59a509ae141f",
             "translationSignature": "92c5614f60a6d23d6e8b2b486af769901ae163d27cf769fe5462aaa1eff345f6",
