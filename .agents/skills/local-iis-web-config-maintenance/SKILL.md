@@ -34,7 +34,7 @@ For a change that must apply to both local IIS and the deployed site, use
 The template maps these canonical extensionless paths to generated files:
 
 - `/catalog` -> `catalog.html`
-- `/about`, `/privacy`, `/batt`, `/coil`, `/converter`, `/juice`, `/modrange`,
+- `/about`, `/privacy`, `/accessibility`, `/batt`, `/coil`, `/converter`, `/juice`, `/modrange`,
   `/ohm`, `/tcr`, and `/wirewiz` -> the matching root `.html` file
 - `/compare/batteries`, `/compare/materials`, and `/compare/mods` -> the
   matching `compare/<topic>.html` file

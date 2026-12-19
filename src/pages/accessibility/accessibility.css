@@ -1,0 +1,37 @@
+.accessibility-page {
+    max-width: 800px;
+}
+
+.accessibility-page__header {
+    margin-bottom: 2rem;
+}
+
+.accessibility-page__header h1 {
+    margin: 0 0 0.5rem;
+}
+
+.accessibility-page__header p:last-child {
+    margin: 0;
+    color: var(--se-muted);
+}
+
+.accessibility-page section {
+    padding-top: 1.5rem;
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--se-border);
+}
+
+.accessibility-page section h2 {
+    margin-top: 0;
+    font-size: 1.35rem;
+}
+
+.accessibility-page section p {
+    line-height: 1.65;
+}
+
+
+.accessibility-page section li {
+    line-height: 1.65;
+    margin-bottom: 0.35rem;
+}

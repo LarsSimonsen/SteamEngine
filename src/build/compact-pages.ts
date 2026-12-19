@@ -168,7 +168,7 @@ export const cssAssetsForManifestEntry = (manifest: Manifest, entryPath: string)
 
 const alternateLinksFor = (locale: Locale, route: string): string => {
     const canonical = `<link rel="canonical" href="https://www.steam-engine.org${localizedRoute(locale, route)}">`;
-    if (route === "/about" || route === "/privacy") return canonical;
+    if (route === "/about" || route === "/privacy" || route === "/accessibility") return canonical;
     return [
         canonical,
         ...localeDefinitions.map(({ code, htmlLang }) =>

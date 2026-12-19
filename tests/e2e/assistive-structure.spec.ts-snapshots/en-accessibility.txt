@@ -1,0 +1,36 @@
+- link "Skip to main content"
+- banner
+  - link "Steam Engine home"
+  - navigation "Primary navigation"
+    - link "Catalog"
+    - link "Blog"
+    - button "Switch to light mode"
+    - link "About"
+  - navigation "Calculator navigation"
+    - link "Ohm's law"
+    - link "Coil wrapping"
+    - link "Wire Wizard"
+    - link "Battery drain"
+    - link "Mod range"
+    - link "E-liquid"
+- main
+  - heading "Accessibility" [level=1]
+  - region "In brief"
+    - heading "In brief" [level=2]
+  - region "Conformance status"
+    - heading "Conformance status" [level=2]
+  - region "How the site is tested"
+    - heading "How the site is tested" [level=2]
+  - region "Known limitations"
+    - heading "Known limitations" [level=2]
+  - region "Technologies the site relies on"
+    - heading "Technologies the site relies on" [level=2]
+  - region "Report a problem"
+    - heading "Report a problem" [level=2]
+  - region "How this statement was made"
+    - heading "How this statement was made" [level=2]
+- contentinfo
+  - link "www.steam-engine.org"
+  - link "Privacy"
+  - link "Accessibility"
+  - button "Purge cache"

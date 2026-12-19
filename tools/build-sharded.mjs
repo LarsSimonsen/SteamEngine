@@ -112,7 +112,7 @@ const buildExtras = async (publicRoot) => {
     const sitemapRoutes = [
         ["/", "1.0"], ["/ohm", "0.5"], ["/coil", "0.8"], ["/wirewiz", "0.6"], ["/batt", "0.4"],
         ["/modrange", "0.3"], ["/juice", "0.9"], ["/converter", "0.2"], ["/tcr", "0.2"],
-        ["/about", "0.2"], ["/catalog", "0.8"], ["/compare/batteries", "0.4"], ["/compare/materials", "0.4"],
+        ["/about", "0.2"], ["/accessibility", "0.1"], ["/catalog", "0.8"], ["/compare/batteries", "0.4"], ["/compare/materials", "0.4"],
         ["/compare/mods", "0.4"],
         ...detailRoutes.map((route) => [`/${route}`, "0.3"]),
         ...blog.getBlogSitemapPaths(blogContentDirectory).map((route) => [route, "0.3"]),

@@ -196,6 +196,11 @@ const routeMetadata: Readonly<Record<Locale, Readonly<Record<string, LocalizedRo
             title: "Privacy",
             description: "How Steam Engine uses local storage, analytics, advertising, and service data.",
         },
+        "/accessibility": {
+            route: "/accessibility",
+            title: "Accessibility",
+            description: "How accessible Steam Engine is, how it is tested, what is known not to work, and how to report a problem.",
+        },
         "/tcr": { route: "/tcr", title: "TCR", description: "Compare temperature-coefficient and temperature-factor wire data." },
         "/wirewiz": { route: "/wirewiz", title: "Wire Wizard", description: "Build and analyze complex wires for custom coils." },
     },

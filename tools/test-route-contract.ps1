@@ -111,7 +111,7 @@ $expectedIisRules = @(
     New-IisRuleExpectation "SteamEngineLocalizedComparison" `
         "^($localizedLocalePattern)/compare/(batteries|materials|mods)$" "Rewrite" "{R:1}/compare/{R:2}.html"
     New-IisRuleExpectation "SteamEngineRootPageTrailingSlashUnsupported" `
-        "^(about|privacy|$calculatorPattern)/$" "CustomResponse" "" 404
+        "^(about|privacy|accessibility|$calculatorPattern)/$" "CustomResponse" "" 404
     New-IisRuleExpectation "SteamEngineComparisonTrailingSlashUnsupported" `
         "^compare/(batteries|materials|mods)/$" "CustomResponse" "" 404
     New-IisRuleExpectation "SteamEngineBlogTrailingSlashUnsupported" `
@@ -144,7 +144,7 @@ $expectedIisRules = @(
     New-IisRuleExpectation "SteamEngineSlugPage" `
         "^(catalog/(?:$categoryPattern))/([^/.]+)$" "Rewrite" "{R:1}/{R:2}.html"
     New-IisRuleExpectation "SteamEngineCalculatorPage" `
-        "^(about|privacy|$calculatorPattern)$" "Rewrite" "{R:1}.html"
+        "^(about|privacy|accessibility|$calculatorPattern)$" "Rewrite" "{R:1}.html"
     New-IisRuleExpectation "SteamEngineComparison" `
         "^compare/(batteries|materials|mods)$" "Rewrite" "compare/{R:1}.html"
 )
@@ -424,7 +424,7 @@ function Assert-OriginMatrix {
     Assert-PublicFile "catalog.html"
     Assert-PublicFile "blog/index.html"
     Assert-PublicFile "old/index.html"
-    foreach ($route in @("/about", "/privacy") + @($contract.navigation.routableCalculators)) {
+    foreach ($route in @("/about", "/privacy", "/accessibility") + @($contract.navigation.routableCalculators)) {
         Assert-PublicFile "$($route.TrimStart('/')).html"
     }
 
