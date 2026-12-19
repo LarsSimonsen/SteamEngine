@@ -5,6 +5,10 @@ import { themeStorageKey } from "../theme";
 import { isLocalhost, SiteFooter } from "./site-footer";
 import { SiteLayout } from "./site-layout";
 
+// The ad and analytics code is kept for when it is switched back on; these tests run it switched on.
+const thirdParty = vi.hoisted(() => ({ enabled: true }));
+vi.mock("../third-party", () => ({ get adsAndAnalyticsEnabled() { return thirdParty.enabled; } }));
+
 describe("site layout", () => {
     beforeEach(() => {
         localStorage.clear();
@@ -56,6 +60,24 @@ describe("site layout", () => {
             expect(ad).toHaveAttribute("data-ad-context", route);
             expect(ad.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
             cleanup();
+        }
+    });
+
+    it("renders no ad placement while ads are switched off", () => {
+        thirdParty.enabled = false;
+        // Earlier tests load the ad runtime.
+        document.getElementById("steam-engine-ad-runtime")?.remove();
+        try {
+            render(
+                <SiteLayout basePath="./" currentRoute="ohm" rootHref=".">
+                    <main>Calculator content</main>
+                </SiteLayout>,
+            );
+
+            expect(screen.queryByRole("complementary")).not.toBeInTheDocument();
+            expect(document.getElementById("steam-engine-ad-runtime")).not.toBeInTheDocument();
+        } finally {
+            thirdParty.enabled = true;
         }
     });
 

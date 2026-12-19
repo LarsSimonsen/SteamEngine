@@ -34,7 +34,6 @@
     - region "Properties"
       - heading "Properties" [level=2]
       - table
-  - complementary "Advertisement"
   - region "Supported modes and capabilities"
     - heading "Supported modes and capabilities" [level=2]
   - region "Research summary"

@@ -42,7 +42,6 @@
     - heading "كثافة التدفق الحراري" [level=3]
     - spinbutton "كثافة التدفق الحراري المستهدفة mW/mm²": "200"
     - status
-- complementary "إعلان"
 - contentinfo
   - link "www.steam-engine.org"
   - link "Privacy"

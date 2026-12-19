@@ -83,6 +83,8 @@ files.
 - Keep route names and page/body identifiers stable: `about`, `batt`, `coil`, `converter`, `juice`, `modrange`,
   `ohm`, `tcr`, and `wirewiz`.
 - `legacy-ad-site/` and `advertising/` are published as they are; change them only when the task is about them.
+  While `adsAndAnalyticsEnabled` (`src/shared/third-party.ts`) is `false`, the build strips the AdSense tag, ad slots
+  and analytics from the legacy pages as it copies them.
 - Do not add server-side persistence, telemetry, advertising, another backend, or new third-party services
   without explicit authorization. Preserve the frontend/backend responsibility split and the versioned API
   contracts.

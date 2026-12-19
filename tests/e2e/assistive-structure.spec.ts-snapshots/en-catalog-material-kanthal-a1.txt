@@ -39,7 +39,6 @@
   - region "Temperature resistance curve"
     - heading "Temperature resistance curve" [level=2]
     - table
-  - complementary "Advertisement"
   - region "Research summary"
     - heading "Research summary" [level=2]
     - region "Evidence notes"

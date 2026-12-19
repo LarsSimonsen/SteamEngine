@@ -1,6 +1,7 @@
 import { useEffect, type ReactElement } from "react";
 import { messagesFor } from "../../i18n/messages";
 import { pageLocale } from "../../i18n/page-locale";
+import { adsAndAnalyticsEnabled } from "../third-party";
 
 export type AdPlacementName =
     | "blog-article-inline"
@@ -43,8 +44,9 @@ export const AdPlacement = ({
 }: {
     readonly context?: string;
     readonly placement: AdPlacementName;
-}): ReactElement => {
-    useEffect(ensureRuntime, []);
+}): ReactElement | null => {
+    useEffect(() => { if (adsAndAnalyticsEnabled) ensureRuntime(); }, []);
+    if (!adsAndAnalyticsEnabled) return null;
     return <aside className="ad-slot se-ad-placement text-center"
         aria-label={messagesFor(pageLocale()).footer.advertisement}
         data-ad-context={context} data-ad-placement={placement}

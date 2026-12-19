@@ -1,6 +1,7 @@
 import { useState, type ReactElement } from "react";
 import "../../shared/styles/foundation.css";
 import { contactEmailHref } from "../../shared/contact-email";
+import { adsAndAnalyticsEnabled } from "../../shared/third-party";
 import { SiteLayout } from "../../shared/ui/site-layout";
 import "./privacy.css";
 
@@ -45,16 +46,20 @@ export const PrivacyPage = (): ReactElement => {
             <header className="privacy-page__header">
                 <p className="eyebrow">Steam Engine</p>
                 <h1>Privacy</h1>
-                <p>Last updated: <time dateTime="2026-08-26">26 August 2026</time></p>
+                <p>Last updated: <time dateTime="2026-12-19">19 December 2026</time></p>
             </header>
 
             <section aria-labelledby="privacy-summary">
                 <h2 id="privacy-summary">In brief</h2>
-                <p>
+                {adsAndAnalyticsEnabled ? <p>
                     Steam Engine does not require an account. Some preferences, saved calculator data, and cached
                     service responses are stored in your browser. The site also uses remote services for some
                     calculations, traffic measurement, consent management, advertising, security, and delivery.
-                </p>
+                </p> : <p>
+                    Steam Engine does not require an account. Some preferences, saved calculator data, and cached
+                    service responses are stored in your browser. The site also uses remote services for some
+                    calculations, security, and delivery. It currently shows no advertising and uses no analytics.
+                </p>}
             </section>
 
             <section aria-labelledby="privacy-local-data">
@@ -77,18 +82,17 @@ export const PrivacyPage = (): ReactElement => {
                 </p>
             </section>
 
-            <section aria-labelledby="privacy-measurement">
+            {adsAndAnalyticsEnabled && <section aria-labelledby="privacy-measurement">
                 <h2 id="privacy-measurement">Analytics</h2>
                 <p>
                     Steam Engine uses Google Analytics to understand aggregate traffic and feature use. Depending on
                     your location and privacy choice, Google may receive consent-limited signals or use cookies and
-                    similar identifiers. Aggregate feature events include ad-delivery outcomes and interactions with
-                    Steam Engine's local sponsorship message. Google describes its handling of service data in its{
+                    similar identifiers. Aggregate feature events include ad-delivery outcomes. Google describes its handling of service data in its{
                     " "}<a href="https://policies.google.com/privacy" rel="noopener noreferrer">Privacy Policy</a>.
                 </p>
-            </section>
+            </section>}
 
-            <section aria-labelledby="privacy-advertising">
+            {adsAndAnalyticsEnabled && <section aria-labelledby="privacy-advertising">
                 <h2 id="privacy-advertising">Advertising and consent</h2>
                 <p>
                     Google provides Steam Engine's European consent message and is an advertising provider. Other ad
@@ -104,7 +108,7 @@ export const PrivacyPage = (): ReactElement => {
                 {settingsError && <p className="privacy-page__error" role="alert">
                     Privacy settings could not be opened. Please disable content blocking for this page and try again.
                 </p>}
-            </section>
+            </section>}
 
             <section aria-labelledby="privacy-retention">
                 <h2 id="privacy-retention">Retention, sharing, and international transfers</h2>
@@ -119,20 +123,24 @@ export const PrivacyPage = (): ReactElement => {
 
             <section aria-labelledby="privacy-legal-bases">
                 <h2 id="privacy-legal-bases">Legal bases</h2>
-                <p>
+                {adsAndAnalyticsEnabled ? <p>
                     Where applicable, Steam Engine relies on your consent for optional advertising storage,
                     personalized advertising, and analytics that require consent. It relies on legitimate interests
                     to operate, secure, diagnose, and improve the site, and to prevent fraud and abuse. A legal
                     obligation may require limited processing or disclosure. You can withdraw consent at any time;
                     withdrawal does not affect processing that was lawful before it.
-                </p>
+                </p> : <p>
+                    Steam Engine relies on legitimate interests to operate, secure, diagnose, and improve the site,
+                    and to prevent fraud and abuse. A legal obligation may require limited processing or disclosure.
+                </p>}
             </section>
 
             <section aria-labelledby="privacy-rights">
                 <h2 id="privacy-rights">Your choices and rights</h2>
                 <p>
-                    You can reject or manage optional advertising purposes in the consent message and return to those
-                    choices with the button above. Browser controls can clear local storage, cookies, and cached data.
+                    {adsAndAnalyticsEnabled && <>You can reject or manage optional advertising purposes in the
+                        consent message and return to those choices with the button above. </>}Browser controls can
+                    clear local storage, cookies, and cached data.
                     Depending on where you live, you may have rights to access, correct, delete, restrict, or object to
                     processing of personal data, and to complain to a supervisory authority such as{
                     " "}<a href="https://www.datatilsynet.no/en/" rel="noopener noreferrer">Datatilsynet</a>.

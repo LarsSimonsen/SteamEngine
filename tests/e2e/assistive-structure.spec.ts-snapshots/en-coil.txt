@@ -42,7 +42,6 @@
     - heading "Heat flux" [level=3]
     - spinbutton "Target heat flux mW/mm²": "200"
     - status
-- complementary "Advertisement"
 - contentinfo
   - link "www.steam-engine.org"
   - link "Privacy"

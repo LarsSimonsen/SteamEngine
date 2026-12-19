@@ -32,7 +32,6 @@
     - button "نزّل ملف CSV" [disabled]
   - region "كيف يعمل الحساب"
     - heading "كيف يعمل الحساب" [level=2]
-- complementary "إعلان"
 - contentinfo
   - link "www.steam-engine.org"
   - link "Privacy"

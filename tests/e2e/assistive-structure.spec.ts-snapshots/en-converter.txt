@@ -28,7 +28,6 @@
     - status
     - heading "Result" [level=2]
     - button "Swap input and output"
-- complementary "Advertisement"
 - contentinfo
   - link "www.steam-engine.org"
   - link "Privacy"

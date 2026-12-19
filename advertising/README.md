@@ -4,6 +4,15 @@ This directory contains the stable, first-party advertising runtime and its remo
 Pages render semantic `data-ad-placement` placeholders and load `/advertising/runtime.js`; provider tags do not live
 in page bundles or generated blog HTML.
 
+## Switched off
+
+Advertising and Google Analytics are switched off since December 2026 (`adsAndAnalyticsEnabled` in
+`src/shared/third-party.ts`). While it is `false`, no page loads the AdSense tag, Google Analytics or this runtime,
+and no page renders an ad slot; the build also strips them from the archived `/old` pages it copies from
+`legacy-ad-site/`. Google's consent message came with the AdSense tag and Analytics relied on it, so the two can only
+return together. The files here and `ads.txt` are still published, and their checks still run, so setting the switch
+to `true` brings everything back as described below. The privacy policy follows the switch.
+
 ## Placement contract
 
 - `calculator-footer`

@@ -32,7 +32,6 @@
     - button "Download CSV file" [disabled]
   - region "How the calculation works"
     - heading "How the calculation works" [level=2]
-- complementary "Advertisement"
 - contentinfo
   - link "www.steam-engine.org"
   - link "Privacy"
