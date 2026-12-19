@@ -1,6 +1,6 @@
 import { useId, useState, type ReactElement, type ReactNode } from "react";
 import { normalizeNumericInput } from "../domain/numeric";
-import { NumericInput, numericInputErrorMessage } from "./numeric-input";
+import { NumericInput, numericInputErrorMessage, useErrorDescription } from "./numeric-input";
 
 export type NumericFieldProps = {
     readonly label: ReactNode;
@@ -62,8 +62,10 @@ export const NumericField = ({
     const labelId = `${inputId}-label`;
     const unitId = `${inputId}-unit`;
     const helpId = help !== undefined ? `${inputId}-help` : undefined;
+    const errorDescription = useErrorDescription(shownError !== undefined);
     const errorId = shownError !== undefined ? `${inputId}-error` : undefined;
-    const describedBy = [helpId, errorId].filter(Boolean).join(" ") || undefined;
+    const describedBy = [helpId, errorDescription.linked ? errorId : undefined].filter(Boolean).join(" ")
+        || undefined;
     // An explicit name keeps the help and error text in the label out of the accessible name.
     const labelledBy = ariaLabel === undefined ? [labelId, unit === undefined ? undefined : unitId]
         .filter(Boolean).join(" ") : undefined;
@@ -74,7 +76,11 @@ export const NumericField = ({
         min={min} max={max} step={step} value={normalizeNumericInput(String(value))}
         placeholder={placeholder} required={required} integer={integer}
         disabled={disabled} onChange={(event) => onChange(normalizeNumericInput(event.target.value))}
-        onBlur={onCommit === undefined ? undefined : (event) => onCommit(event.currentTarget.value)}
+        onFocus={errorDescription.onFocus}
+        onBlur={(event) => {
+            errorDescription.onBlur();
+            onCommit?.(event.currentTarget.value);
+        }}
         onKeyDown={onCommit === undefined ? undefined : (event) => {
             if (event.key === "Enter") onCommit(event.currentTarget.value);
         }}

@@ -193,7 +193,7 @@ describe("CoilCalculator thermal results", () => {
         expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
     });
 
-    it("applies a length field's maximum in inches too", () => {
+    it("applies a length field's maximum in inches too", async () => {
         render(<CoilCalculator />);
         fireEvent.click(screen.getByRole("radio", { name: "Imperial units" }));
         const diameter = screen.getByRole("spinbutton", { name: /Wire diameter/ });
@@ -203,7 +203,8 @@ describe("CoilCalculator thermal results", () => {
 
         // 1 in is 25.4 mm, far above the 5 mm maximum.
         expect(diameter).toHaveAttribute("aria-invalid", "true");
-        expect(diameter).toHaveAccessibleDescription("Enter a number from 0.001 to 0.197.");
+        // The error is linked as the description once focus has moved on.
+        await waitFor(() => expect(diameter).toHaveAccessibleDescription("Enter a number from 0.001 to 0.197."));
     });
 
     it("preserves an invalid inner diameter for correction", async () => {
