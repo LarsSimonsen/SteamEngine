@@ -63,7 +63,7 @@ const routeFile = (pathname) => {
     }
 
     if (new RegExp(
-        `^/(?:about|privacy|batt|coil|converter|juice|modrange|ohm|tcr|wirewiz|catalog|${comparisonPattern})$`,
+        `^/(?:about|privacy|accessibility|batt|coil|converter|juice|modrange|ohm|tcr|wirewiz|catalog|${comparisonPattern})$`,
     ).test(pathname)) {
         return `${pathname.slice(1)}.html`;
     }

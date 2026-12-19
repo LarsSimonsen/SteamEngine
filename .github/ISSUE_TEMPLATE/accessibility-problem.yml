@@ -1,0 +1,49 @@
+name: Report an accessibility problem
+description: Something on Steam Engine is hard or impossible to use with your setup.
+title: "[Accessibility]: "
+labels:
+  - accessibility
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Thank you for reporting it. Describe what happened in your own words; you don't need to know which guideline
+        it breaks. Known limitations are listed in the accessibility statement at
+        https://www.steam-engine.org/accessibility.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The page's address or name, for example https://www.steam-engine.org/ohm or Ohm's law.
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: What you were trying to do
+      description: For example, change the coil's wire diameter or compare two batteries.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened
+      description: What you heard, saw or couldn't do, and what you expected instead.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Browser and assistive technology
+      description: >-
+        For example, Firefox 162 with NVDA 2026.2, Safari with VoiceOver on iPhone, Chrome at 200 % zoom, or a
+        keyboard only.
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Page language
+      description: Optional, if the page was not in English.
+    validations:
+      required: false

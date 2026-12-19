@@ -114,6 +114,7 @@
         "localizedCatalogDetails": true,
         "englishOnlyAreas": [
             "/about",
+            "/accessibility",
             "/blog",
             "/old",
             "/privacy"
@@ -212,6 +213,7 @@
             "/blog",
             "/about",
             "/privacy",
+            "/accessibility",
             "/batt",
             "/coil",
             "/converter",
@@ -512,6 +514,20 @@
         },
         {
             "publicPath": "/privacy/",
+            "outcome": {
+                "kind": "unsupported",
+                "status": 404
+            }
+        },
+        {
+            "publicPath": "/accessibility",
+            "outcome": {
+                "kind": "origin",
+                "path": "accessibility.html"
+            }
+        },
+        {
+            "publicPath": "/accessibility/",
             "outcome": {
                 "kind": "unsupported",
                 "status": 404

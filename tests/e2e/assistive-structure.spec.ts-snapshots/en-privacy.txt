@@ -37,4 +37,5 @@
 - contentinfo
   - link "www.steam-engine.org"
   - link "Privacy"
+  - link "Accessibility"
   - button "Purge cache"

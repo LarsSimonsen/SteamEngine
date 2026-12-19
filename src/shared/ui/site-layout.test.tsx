@@ -27,6 +27,7 @@ describe("site layout", () => {
         expect(screen.getByRole("contentinfo")).toBeInTheDocument();
         expect(screen.getByRole("link", { name: "www.steam-engine.org" })).toHaveAttribute("href", ".");
         expect(screen.getByRole("link", { name: "Privacy" })).toHaveAttribute("href", "/privacy");
+        expect(screen.getByRole("link", { name: "Accessibility" })).toHaveAttribute("href", "/accessibility");
     });
 
     it("starts with a localized skip link to the main content", () => {

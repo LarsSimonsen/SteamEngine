@@ -33,8 +33,11 @@ export const SiteFooter = ({ homeHref }: SiteFooterProps): ReactElement => {
                 <a className="site-footer__home-link" href={withoutTrailingSlash(homeHref)}>
                     www.steam-engine.org
                 </a>
-                {/* The privacy policy is published in English only. */}
-                <a className="site-footer__privacy-link" href="/privacy" hrefLang="en" lang="en">Privacy</a>
+                {/* The privacy policy and the accessibility statement are published in English only. */}
+                <a className="site-footer__page-link" href="/privacy" hrefLang="en" lang="en">Privacy</a>
+                <a className="site-footer__page-link" href="/accessibility" hrefLang="en" lang="en">
+                    Accessibility
+                </a>
             </div>
             {localeNeedsTranslationReview(locale) && <p className="site-footer__translation-review">
                 {messages.footer.translationDraft}{" "}{correctionLink}
