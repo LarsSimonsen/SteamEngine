@@ -199,6 +199,10 @@ A listen-through with NVDA and Firefox on English Ohm's law, Coil wrapping, Batt
 and one comparison page, plus `/ar/coil`, about 15 minutes. It is for what no test can judge: a correct but
 confusing label, too much chatter, or an order that feels wrong. Findings become new sub-issues of #51.
 
+Not done with #48 (2026-12-19): a first attempt showed that it needs someone who uses a screen reader regularly,
+so it moved to #63. That attempt found one problem, #62: Firefox ignores `aria-invalid="false"` and reads a
+calculated value that is off the field's step as an invalid entry.
+
 ## Files
 
 - New: `tests/e2e/assistive-structure.spec.ts`, `assistive-announcements.spec.ts`, `assistive-zoom.spec.ts`,
