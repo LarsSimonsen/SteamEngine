@@ -43,7 +43,7 @@ the implementation, and relevant tests in the same change.
 - A current calculator URL ending in `.asp` or `.html` is a compatibility variant and permanently redirects to the same
   calculator path without the implementation suffix. This applies to `batt`, `coil`, `converter`, `juice`, `modrange`,
   `ohm`, `tcr`, and `wirewiz` in English only. Language-prefixed implementation-suffix URLs, along with suffix URLs for
-  catalog, blog, legacy, privacy, and other non-calculator paths, remain unsupported and return 404.
+  catalog, blog, legacy, privacy, accessibility, and other non-calculator paths, remain unsupported and return 404.
 - The historical root paths `/default.asp` and `/index.html` permanently redirect to `/`.
 - The historical root paths `/default.asp` and `/index.html` permanently redirect to `/`.
 
@@ -100,8 +100,9 @@ Route identifiers are language-independent structural identifiers. Each locale o
 navigation label, and descriptive text. A compact navigation label may differ from the page heading. Changing visible
 copy does not rename a route. Every published locale must provide the labels required by every route it exposes.
 
-`/about` and `/privacy` are informational pages rather than calculators. `/catalog`, `/blog`, `/old`, and localized
-home pages are also not calculators. `/privacy` is linked from the shared footer rather than the global header.
+`/about`, `/privacy`, and `/accessibility` are informational pages rather than calculators. `/catalog`, `/blog`,
+`/old`, and localized home pages are also not calculators. `/privacy` and `/accessibility` (the accessibility
+statement) are linked from the shared footer and the blog footer rather than the global header.
 
 ## Main-site navigation
 
@@ -253,8 +254,8 @@ Every published locale has complete parity across the localized current site: it
 battery comparison page, all eight current calculator routes (`batt`, `coil`, `converter`, `juice`, `modrange`, `ohm`,
 `tcr`, and `wirewiz`), and every catalog detail page.
 
-`/about`, `/blog`, `/old`, and `/privacy`, including their descendants, are English-only site areas. Do not construct
-localized versions of those routes.
+`/about`, `/accessibility`, `/blog`, `/old`, and `/privacy`, including their descendants, are English-only site
+areas. Do not construct localized versions of those routes.
 
 Machine-drafted translations awaiting human review remain publicly available and visible in the language selector.
 Their pending-review status must remain clearly disclosed to visitors. Human review improves a published locale; it is
@@ -264,10 +265,9 @@ Switching languages preserves the equivalent route. For example, `/nb/ohm` switc
 `/catalog/battery/<slug>` switches to `/fr/catalog/battery/<slug>`. Full published-locale parity means that an
 equivalent route is expected to exist throughout the localized current site.
 
-The language selector remains present on the English-only `/about`, `/blog`, `/old`, and `/privacy` areas, but it is
-disabled,
-noninteractive, and visually greyed out. It must remain understandable to assistive technology and must not imply that
-a localized version of the current page is available.
+The language selector remains present on the English-only `/about`, `/accessibility`, `/blog`, `/old`, and `/privacy`
+areas, but it is disabled, noninteractive, and visually greyed out. It must remain understandable to assistive
+technology and must not imply that a localized version of the current page is available.
 
 Locale prefixes use exactly the code and casing in the published locale list. In particular, `pt-BR` and `zh-Hans`
 retain their canonical casing. Casing variants such as `/pt-br/ohm` and `/PT-BR/ohm` are unsupported, may return 404,

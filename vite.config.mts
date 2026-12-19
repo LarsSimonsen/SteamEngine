@@ -71,6 +71,7 @@ const sourceFolders = {
     modrange: "modrange",
     ohm: "ohm",
     privacy: "privacy",
+    accessibility: "accessibility",
     tcr: "tcr",
     wirewiz: "wirewiz"
 } as const;
@@ -87,6 +88,7 @@ const routeNames = [
     "modrange",
     "ohm",
     "privacy",
+    "accessibility",
     "tcr",
     "wirewiz",
 ] as const;
@@ -253,6 +255,7 @@ const sitemapRoutesForBuild = () => [
     { path: "/tcr", priority: "0.2" },
     { path: "/about", priority: "0.2" },
     { path: "/privacy", priority: "0.1" },
+    { path: "/accessibility", priority: "0.1" },
     { path: "/catalog", priority: "0.8" },
     { path: "/compare/batteries", priority: "0.4" },
     { path: "/compare/materials", priority: "0.4" },
@@ -587,7 +590,7 @@ const appRouteForLocale = (route: string): { readonly locale: Locale; readonly r
             route: route === localizedDefinition.prefix ? "/" : route.slice(localizedDefinition.prefix.length),
         };
     }
-    const isEnglishOnlyPage = route === "/about" || route === "/privacy";
+    const isEnglishOnlyPage = route === "/about" || route === "/privacy" || route === "/accessibility";
     const isCalculator = /^\/(?:batt|coil|converter|juice|modrange|ohm|tcr|wirewiz)$/.test(route);
     if (route === "/" || route === "/catalog" || isEnglishOnlyPage || isCalculator
         || route.startsWith("/catalog/")) {

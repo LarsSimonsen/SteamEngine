@@ -31,5 +31,6 @@
 - contentinfo
   - link "www.steam-engine.org"
   - link "Privacy"
+  - link "Accessibility"
   - link "اقتراح تصحيح"
   - button "مسح ذاكرة التخزين المؤقت"

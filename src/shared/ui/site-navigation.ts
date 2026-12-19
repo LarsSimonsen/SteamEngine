@@ -10,6 +10,7 @@ export const siteRoutes = [
     "converter",
     "about",
     "privacy",
+    "accessibility",
     "tcr",
 ] as const;
 

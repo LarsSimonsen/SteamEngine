@@ -330,7 +330,8 @@ export const renderShell = (
             <div class="site-footer__inner">
                 <div class="site-footer__links">
                     <a class="site-footer__home-link" href=".">www.steam-engine.org</a>
-                    <a class="site-footer__privacy-link" href="privacy" hreflang="en" lang="en">Privacy</a>
+                    <a class="site-footer__page-link" href="privacy" hreflang="en" lang="en">Privacy</a>
+                    <a class="site-footer__page-link" href="accessibility" hreflang="en" lang="en">Accessibility</a>
                 </div>
             </div>
         </footer>

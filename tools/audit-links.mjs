@@ -63,7 +63,7 @@ const staticFileExists = (pathname) => {
 const routeExists = (pathname) => fs.existsSync(path.join(publicRoot, ...artifactForRoute(pathname).split("/")));
 
 const internalRedirect = (pathname) => {
-    if (/^\/(about|privacy|batt|coil|converter|juice|modrange|ohm|tcr|wirewiz)\/$/.test(pathname)) {
+    if (/^\/(about|privacy|accessibility|batt|coil|converter|juice|modrange|ohm|tcr|wirewiz)\/$/.test(pathname)) {
         return pathname.slice(0, -1);
     }
     if (/^\/old\/[^/.]+\/$/.test(pathname)) return pathname.slice(0, -1);

@@ -95,7 +95,7 @@ export const SiteHeader = ({
                         >
                             {messages.navigation.about}
                         </a>
-                        {currentRoute !== "about" && currentRoute !== "privacy"
+                        {currentRoute !== "about" && currentRoute !== "privacy" && currentRoute !== "accessibility"
                             && <LanguageSwitcher locale={locale} navigation={messages.navigation} />}
                     </div>
                 </nav>

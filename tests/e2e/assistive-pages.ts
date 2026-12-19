@@ -1,6 +1,6 @@
 /**
  * Page families for the assistive-technology checks (#48). They mirror the families in #48: home, the eight
- * calculators, the catalog hub and one entry of each kind, the comparison pages, the blog, about and privacy.
+ * calculators, the catalog hub and one entry of each kind, the comparison pages, the blog, about, privacy and the accessibility statement.
  */
 
 export const calculatorRoutes = [
@@ -28,6 +28,7 @@ export const structureRoutes = [
     "/blog/2019/08/05/qa-how-to-use-heat-flux-for-clapton-coils",
     "/about",
     "/privacy",
+    "/accessibility",
 ] as const;
 
 /** Lists that grow with the catalog and the blog; only their heading and landmark rules are checked. */
@@ -42,6 +43,7 @@ export const englishOnlyRoutes = new Set<string>([
     "/blog/2019/08/05/qa-how-to-use-heat-flux-for-clapton-coils",
     "/about",
     "/privacy",
+    "/accessibility",
 ]);
 
 /** Pages that call the calculation API, so they need the live-API forwarding. */

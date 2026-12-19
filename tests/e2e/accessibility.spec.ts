@@ -29,6 +29,7 @@ const localizedRoutes = [
 const englishOnlyRoutes = [
     "/about",
     "/privacy",
+    "/accessibility",
     "/catalog/battery/lg-18650hg2",
     "/catalog/mod/acesmok-ace50",
     "/catalog/concept/ohms-law",
