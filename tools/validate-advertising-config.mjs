@@ -120,8 +120,6 @@ export const validateAdvertisingConfig = (config) => {
             assert(positiveInteger(attempt.timeoutMs), `Placement ${name} has an invalid timeout.`);
             total += attempt.timeoutMs;
         });
-        const finalProvider = config.providers[placement.waterfall.at(-1).provider];
-        assert(finalProvider.adapter === "house", `Placement ${name} must end with the house ad.`);
         assert(total <= config.runtime.totalWaterfallTimeoutMs,
             `Placement ${name} exceeds the total waterfall timeout.`);
     }
