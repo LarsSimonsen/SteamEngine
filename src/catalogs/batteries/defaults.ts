@@ -3406,4 +3406,32 @@ export const batteryPresets: readonly DefaultBattery[] = [
             }
         },
     },
+    {
+        id: "battery-134",
+        slug: "eve-inr18650-26v",
+        aliases: ["EVE ICR18650/26V", "EVE 26V"],
+        manufacturer: "EVE Energy",
+        model: "ICR18650/26V",
+        formFactor: {
+            "kind": "cylindrical",
+            "sizeCode": "18650",
+            "nominalDiameterMm": 18,
+            "nominalLengthMm": 65,
+            "terminalStyle": "flat-top"
+        },
+        batteryAccess: "removable",
+        protected: false,
+        displayName: "EVE INR18650/26V",
+        weightGrams: 48.0,
+        ratedCapacityMah: 2550,
+        continuousDischargeCurrentAmps: 5,
+        nominalVoltageVolts: 3.6,
+        introduction: {
+            "latest": {
+                "date": "2022",
+                "event": "market-availability",
+                "relation": "no-later-than"
+            }
+        },
+    },
 ];
